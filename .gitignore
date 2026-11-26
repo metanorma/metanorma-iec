@@ -18,3 +18,4 @@ coverage/
 /test.xml
 /test_alt.html
 Gemfile.lock
+/spec/fixtures/sts/inputs/relaton/
