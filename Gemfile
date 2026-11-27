@@ -22,7 +22,7 @@ gem "metanorma-utils", "~> 2.0" # GcBudget
 # house-style language join (pubid#491/#492) needs >= 2.0.0.pre.alpha.27
 
 gem "metanorma-core", "~> 0.2.7" # published flavor/taste table (metanorma-core#18)
-gem "metanorma-iso", github: "metanorma/metanorma-iso", branch: "fix/iso-sts-label-gaps"
+gem "metanorma-iso", github: "metanorma/metanorma-iso", branch: "main"
 
 # kaleidl loads the LADL label-style profile carried as data under lib/
 # (metanorma-document#215 item 5); dev-bundle test dependency only
