@@ -150,7 +150,7 @@ RSpec.describe IsoDoc::Iec do
   </p>
     </foreword></preface><sections><references id="_" obligation="informative" normative="true" displayorder="9"><title id="_">Normative References</title><fmt-title depth="1" id="_"><span class="fmt-caption-label"><semx element="autonum" source="_">1</semx></span><span class="fmt-caption-delim"><tab/></span><semx element="title" source="_">Normative References</semx></fmt-title><fmt-xref-label><span class="fmt-element-name">Clause</span> <semx element="autonum" source="_">1</semx></fmt-xref-label>
     <p>The following documents are referred to in the text in such a way that some or all of their content constitutes requirements of this document. For dated references, only the edition cited applies. For undated references, the latest edition of the referenced document (including any amendments) applies.</p>
-<bibitem id="ISO712" type="standard"><biblio-tag>[1], ISO&#xA0;712, </biblio-tag><formattedref><span class="stddocTitle">Cereals and cereal products</span>.</formattedref>
+<bibitem id="ISO712" type="standard"><biblio-tag>[1], ISO&#xA0;712, </biblio-tag><formattedref><span class="stddocTitle">Cereals and cereal products</span></formattedref>
   <title format="text/plain">Cereals or cereal products</title>
   <title type="main" format="text/plain">Cereals and cereal products</title><docidentifier type="metanorma-ordinal">[1]</docidentifier>
   <docidentifier type="ISO">ISO&#xA0;712</docidentifier>
@@ -163,7 +163,7 @@ RSpec.describe IsoDoc::Iec do
   </contributor>
 </bibitem>
 <bibitem id="ISO16634" type="standard"><biblio-tag>ISO&#xA0;16634:--&#xA0;(all&#xA0;parts)<fn id="_" reference="1" original-reference="1" target="_"><p>Under preparation. (Stage at the time of publication ISO/DIS 16634)</p><fmt-fn-label><span class="fmt-caption-label"><sup><semx element="autonum" source="_">1</semx><span class="fmt-label-delim">)</span></sup></span></fmt-fn-label></fn>
-, </biblio-tag><formattedref><span class="stddocTitle">Cereals, pulses, milled cereal products, oilseeds and animal feeding stuffs</span>.</formattedref>
+, </biblio-tag><formattedref><span class="stddocTitle">Cereals, pulses, milled cereal products, oilseeds and animal feeding stuffs</span></formattedref>
   <title language="x" format="text/plain">Cereals, pulses, milled cereal products, xxxx, oilseeds and animal feeding stuffs</title>
   <title language="en" format="text/plain">Cereals, pulses, milled cereal products, oilseeds and animal feeding stuffs</title>
   <docidentifier type="ISO">ISO&#xA0;16634:--&#xA0;(all&#xA0;parts)</docidentifier><docidentifier scope="biblio-tag">ISO&#xA0;16634:--&#xA0;(all&#xA0;parts)</docidentifier>
@@ -180,7 +180,7 @@ RSpec.describe IsoDoc::Iec do
   </extent>
 
 </bibitem>
-<bibitem id="ISO20483" type="standard"><biblio-tag>ISO&#xA0;20483:2013-2014, </biblio-tag><formattedref><span class="stddocTitle">Cereals and pulses</span>.</formattedref>
+<bibitem id="ISO20483" type="standard"><biblio-tag>ISO&#xA0;20483:2013-2014, </biblio-tag><formattedref><span class="stddocTitle">Cereals and pulses</span></formattedref>
   <title format="text/plain">Cereals and pulses</title>
   <docidentifier type="ISO">ISO&#xA0;20483:2013-2014</docidentifier><docidentifier scope="biblio-tag">ISO&#xA0;20483:2013-2014</docidentifier>
   <date type="published"><from>2013</from><to>2014</to></date>
@@ -229,7 +229,7 @@ RSpec.describe IsoDoc::Iec do
 <note type="display" original-id="_" id="_"><p>This is an annotation of document ISSN.</p></note><note type="display" original-id="_" id="_"><p>This is another annotation of document ISSN.</p></note></bibitem>
 
 
-<bibitem id="ISO3696" type="standard"><biblio-tag>[5]<tab/>ISO&#xA0;3696, </biblio-tag><formattedref><span class="stddocTitle">Water for analytical laboratory use</span>.</formattedref>
+<bibitem id="ISO3696" type="standard"><biblio-tag>[5]<tab/>ISO&#xA0;3696, </biblio-tag><formattedref><span class="stddocTitle">Water for analytical laboratory use</span></formattedref>
   <title format="text/plain">Water for analytical laboratory use</title><docidentifier type="metanorma-ordinal">[5]</docidentifier>
   <docidentifier type="ISO">ISO&#xA0;3696</docidentifier><docidentifier scope="biblio-tag">ISO&#xA0;3696</docidentifier>
   <contributor>
@@ -261,43 +261,41 @@ RSpec.describe IsoDoc::Iec do
     OUTPUT
 
     html = <<~OUTPUT
-
-<html lang="en"><head></head><body lang="en"><div class="title-section"><p> </p></div><br/><div class="prefatory-section"><p> </p></div><br/><div class="main-section"><br/><div id="_" class="TOC"><h1 class="IntroTitle">Contents</h1></div><br/><p class="zzSTDTitle1">INTERNATIONAL ELECTROTECHNICAL COMMISSION</p><p class="zzSTDTitle1">____________</p><p class="zzSTDTitle1"> </p><p class="zzSTDTitle1"><b></b></p><p class="zzSTDTitle1"> </p><div id="_"><h1 class="ForewordTitle">FOREWORD</h1><p id="_">
-  <a href="#ISO712">ISO 712</a>
-  <a href="#ISBN">[3]</a>
-  <a href="#ISSN">[4]</a>
-  <a href="#ISO16634">ISO 16634:--</a>
-  <a href="#ref1">ICC 167</a>
-  <a href="#ref10">[6]</a>
-  <a href="#ref12">[Citn]</a>
-  <a href="#zip_ffs">[2]</a>
-  </p></div><div><h1>1  Normative References</h1>
-    <p>The following documents are referred to in the text in such a way that some or all of their content constitutes requirements of this document. For dated references, only the edition cited applies. For undated references, the latest edition of the referenced document (including any amendments) applies.</p>
-<p id="ISO712" class="NormRef">[1], ISO 712, <span class="stddocTitle">Cereals and cereal products</span>.</p>
-<p id="ISO16634" class="NormRef">ISO 16634:-- (all parts)<a class="FootnoteRef" href="#_"><sup>1)</sup></a>
-, <span class="stddocTitle">Cereals, pulses, milled cereal products, oilseeds and animal feeding stuffs</span>.</p>
-<p id="ISO20483" class="NormRef">ISO 20483:2013-2014, <span class="stddocTitle">Cereals and pulses</span>.</p>
-<p id="ref1" class="NormRef">ICC 167, <span style="font-variant:small-caps;">Standard No I.C.C 167</span>. <i>Determination of the protein content in cereal and cereal products for food and animal feeding stuffs according to the Dumas combustion method</i> (see <a href="http://www.icc.or.at">http://www.icc.or.at</a>)
-</p><div id="_" class="display Note NormRef"><p><span class="note_label">NOTE  </span>This is an annotation of ISO 20483:2013-2014</p></div>
-
-    <p id="zip_ffs" class="NormRef">[2] Title 5</p>
-
-
-</div><br/><div><h1 class="Section3">Bibliography</h1>
-
-<p id="ISBN" class="Biblio">[3]  <i>Chemicals for analytical laboratory use</i>. n.p.: n.d.</p>
-<p id="ISSN" class="Biblio">[4]  <i>Instruments for analytical laboratory use</i>. n.d.
-
-</p><div id="_" class="display Note Biblio"><p><span class="note_label">NOTE 1  </span>This is an annotation of document ISSN.</p></div><div id="_" class="display Note Biblio"><p><span class="note_label">NOTE 2  </span>This is another annotation of document ISSN.</p></div>
-
-
-<p id="ISO3696" class="Biblio">[5]  ISO 3696, <span class="stddocTitle">Water for analytical laboratory use</span>.</p>
-<p id="ref10" class="Biblio">[6]  <span style="font-variant:small-caps;">Standard No I.C.C 167</span>. <i>Determination of the protein content in cereal and cereal products for food and animal feeding stuffs according to the Dumas combustion method</i> (see <a href="http://www.icc.or.at">http://www.icc.or.at</a>)</p>
-<p id="ref11" class="Biblio">[7]  IETF RFC 10, <span class="stddocTitle">Internet Calendaring and Scheduling Core Object Specification (iCalendar)</span>.</p>
-<p id="ref12" class="Biblio">[8]  IETF RFC 20, CitationWorks. 2019. <i>How to cite a reference</i>.</p>
-
-
-</div><aside id="_" class="footnote"><p>Under preparation. (Stage at the time of publication ISO/DIS 16634)</p></aside></div></body></html>
+      <html lang="en"><head></head><body lang="en"><div class="title-section"><p> </p></div><br/><div class="prefatory-section"><p> </p></div><br/><div class="main-section"><br/><div id="_" class="TOC"><h1 class="IntroTitle">Contents</h1></div><br/><p class="zzSTDTitle1">INTERNATIONAL ELECTROTECHNICAL COMMISSION</p><p class="zzSTDTitle1">____________</p><p class="zzSTDTitle1"> </p><p class="zzSTDTitle1"><b></b></p><p class="zzSTDTitle1"> </p><div id="_"><h1 class="ForewordTitle">FOREWORD</h1><p id="_">
+        <a href="#ISO712">ISO 712</a>
+        <a href="#ISBN">[3]</a>
+        <a href="#ISSN">[4]</a>
+        <a href="#ISO16634">ISO 16634:--</a>
+        <a href="#ref1">ICC 167</a>
+        <a href="#ref10">[6]</a>
+        <a href="#ref12">[Citn]</a>
+        <a href="#zip_ffs">[2]</a>
+        </p></div><div><h1>1  Normative References</h1>
+          <p>The following documents are referred to in the text in such a way that some or all of their content constitutes requirements of this document. For dated references, only the edition cited applies. For undated references, the latest edition of the referenced document (including any amendments) applies.</p>
+      <p id="ISO712" class="NormRef">[1], ISO 712, <span class="stddocTitle">Cereals and cereal products</span></p>
+      <p id="ISO16634" class="NormRef">ISO 16634:-- (all parts)<a class="FootnoteRef" href="#_"><sup>1)</sup></a>, <span class="stddocTitle">Cereals, pulses, milled cereal products, oilseeds and animal feeding stuffs</span></p>
+      <p id="ISO20483" class="NormRef">ISO 20483:2013-2014, <span class="stddocTitle">Cereals and pulses</span></p>
+      <p id="ref1" class="NormRef">ICC 167, <span style="font-variant:small-caps;">Standard No I.C.C 167</span>. <i>Determination of the protein content in cereal and cereal products for food and animal feeding stuffs according to the Dumas combustion method</i> (see <a href="http://www.icc.or.at">http://www.icc.or.at</a>)
+      </p><div id="_" class="display Note NormRef"><p><span class="note_label">NOTE  </span>This is an annotation of ISO 20483:2013-2014</p></div>
+      
+          <p id="zip_ffs" class="NormRef">[2] Title 5</p>
+      
+      
+      </div><br/><div><h1 class="Section3">Bibliography</h1>
+      
+      <p id="ISBN" class="Biblio">[3]  <i>Chemicals for analytical laboratory use</i>. n.p.: n.d.</p>
+      <p id="ISSN" class="Biblio">[4]  <i>Instruments for analytical laboratory use</i>. n.d.
+      
+      </p><div id="_" class="display Note Biblio"><p><span class="note_label">NOTE 1  </span>This is an annotation of document ISSN.</p></div><div id="_" class="display Note Biblio"><p><span class="note_label">NOTE 2  </span>This is another annotation of document ISSN.</p></div>
+      
+      
+      <p id="ISO3696" class="Biblio">[5]  ISO 3696, <span class="stddocTitle">Water for analytical laboratory use</span></p>
+      <p id="ref10" class="Biblio">[6]  <span style="font-variant:small-caps;">Standard No I.C.C 167</span>. <i>Determination of the protein content in cereal and cereal products for food and animal feeding stuffs according to the Dumas combustion method</i> (see <a href="http://www.icc.or.at">http://www.icc.or.at</a>)</p>
+      <p id="ref11" class="Biblio">[7]  IETF RFC 10, <span class="stddocTitle">Internet Calendaring and Scheduling Core Object Specification (iCalendar)</span>.</p>
+      <p id="ref12" class="Biblio">[8]  IETF RFC 20, CitationWorks. 2019. <i>How to cite a reference</i>.</p>
+      
+      
+      </div><aside id="_" class="footnote"><p>Under preparation. (Stage at the time of publication ISO/DIS 16634)</p></aside></div></body></html>
     OUTPUT
     pres_output = IsoDoc::Iec::PresentationXMLConvert
       .new(presxml_options)
