@@ -182,11 +182,7 @@ RSpec.describe Metanorma::Iec do
     INPUT
     expect(strip_guid(output)).to be_xml_equivalent_to <<~"OUTPUT"
       <?xml version="1.0" encoding="UTF-8"?>
-<<<<<<< HEAD
-      <metanorma xmlns="https://www.metanorma.org/ns/standoc" type="semantic" version="2.9.5" flavor="iec">
-=======
       <metanorma xmlns="https://www.metanorma.org/ns/standoc" type="semantic" version="2.9.6" flavor="iec">
->>>>>>> origin/main
       <bibdata type="standard"><contributor><role type="author"/><organization>
       <name>International Electrotechnical Commission</name>
       <abbreviation>IEC</abbreviation></organization></contributor><contributor><role type="authorizer"><description>Agency</description></role><organization>
