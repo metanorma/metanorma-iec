@@ -1,6 +1,6 @@
 GIT
   remote: https://github.com/metanorma/metanorma-iso
-  revision: 2db834a158126717fad4024c6dbc357de2f32924
+  revision: 624606056dc7acf6867b1a75a37b62c39d190515
   branch: main
   specs:
     metanorma-iso (3.5.36)
