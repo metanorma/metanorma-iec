@@ -1,11 +1,12 @@
 GIT
   remote: https://github.com/metanorma/metanorma-iso
-  revision: a79c8cc93a4150893d47e9614bc81bf191bcb254
+  revision: 624606056dc7acf6867b1a75a37b62c39d190515
   branch: main
   specs:
-    metanorma-iso (3.5.32)
+    metanorma-iso (3.5.37)
       base64
-      metanorma-document (~> 0.5.15)
+      isodoc (~> 3.7, >= 3.7.21)
+      metanorma-document (~> 0.5.17)
       metanorma-standoc (>= 3.4.2)
       mnconvert (~> 1.14)
       pubid (~> 2.0.3)
@@ -1516,7 +1517,7 @@ CHECKSUMS
   metanorma-core (0.2.11) sha256=0e977856122a9fb5f96db17dbe1b299a9090233f24c049367735d4527e0e6240
   metanorma-document (0.5.17) sha256=ace5e374afddcecc29b159d4fa1c7d230ef2cb5b8f31992c602c0c50ea9f1683
   metanorma-iec (2.9.6)
-  metanorma-iso (3.5.32)
+  metanorma-iso (3.5.37)
   metanorma-mirror (1.0.0) sha256=46bcfd1ea62b5225b031e4f8262ce4917107f65c5939ba45afaccaaf796c24d0
   metanorma-plugin-glossarist (0.5.12) sha256=9ba546a7a6d3b2a9a28ebe7b887b1bd0b91e8b20bd99dac44bcfdb6999566410
   metanorma-plugin-lutaml (0.7.93)
