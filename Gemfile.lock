@@ -420,16 +420,6 @@ GEM
       lutaml-model (~> 0.8)
       moxml (~> 0.6)
       thor (~> 1.3)
-    fontisan (0.4.55-x64-mingw32)
-      base64
-      bindata (~> 2.5)
-      brotli (~> 0.5)
-      leptris (~> 1.9)
-      logger
-      lutaml-model (~> 0.8)
-      moxml (~> 0.6)
-      rb_sys (~> 0.9)
-      thor (~> 1.3)
     fontisan (0.4.55-x86_64-darwin)
       base64
       bindata (~> 2.5)
@@ -627,8 +617,6 @@ GEM
       ffi (~> 1.15)
     leptris (1.9.450.0-x64-mingw-ucrt)
       ffi (~> 1.15)
-    leptris (1.9.450.0-x64-mingw32)
-      ffi (~> 1.15)
     leptris (1.9.450.0-x86_64-darwin)
       ffi (~> 1.15)
     leptris (1.9.450.0-x86_64-linux)
@@ -647,8 +635,6 @@ GEM
     libpng (1.6.58.6-arm64-darwin)
       ffi (~> 1.0)
     libpng (1.6.58.6-x64-mingw-ucrt)
-      ffi (~> 1.0)
-    libpng (1.6.58.6-x64-mingw32)
       ffi (~> 1.0)
     libpng (1.6.58.6-x86_64-darwin)
       ffi (~> 1.0)
@@ -881,8 +867,6 @@ GEM
     parsanol (1.5.27-arm-linux-musl)
     parsanol (1.5.27-arm64-darwin)
     parsanol (1.5.27-x64-mingw-ucrt)
-    parsanol (1.5.27-x64-mingw32)
-      rb_sys (~> 0.9.39)
     parsanol (1.5.27-x86_64-darwin)
     parsanol (1.5.27-x86_64-linux)
     parsanol (1.5.27-x86_64-linux-musl)
@@ -1271,8 +1255,6 @@ GEM
       ffi (~> 1.15)
     yeptris (0.6.91.0-x64-mingw-ucrt)
       ffi (~> 1.15)
-    yeptris (0.6.91.0-x64-mingw32)
-      ffi (~> 1.15)
     yeptris (0.6.91.0-x86_64-darwin)
       ffi (~> 1.15)
     yeptris (0.6.91.0-x86_64-linux)
@@ -1304,7 +1286,6 @@ PLATFORMS
   s390x-linux
   s390x-linux-musl
   x64-mingw-ucrt
-  x64-mingw32
   x86-linux-gnu
   x86-linux-musl
   x86_64-darwin
@@ -1417,7 +1398,6 @@ CHECKSUMS
   fontisan (0.4.55-arm-linux-musl) sha256=7b1b732d5de4c744bcb59fa3e0f8b015874333c428185b2bdf48a91723d27173
   fontisan (0.4.55-arm64-darwin) sha256=b410469d1c41ea7a49d2f4289aabbdd1cb8a7c333c5b457d66342b5280787053
   fontisan (0.4.55-x64-mingw-ucrt) sha256=41038f9b031eada0924aa1de91156a79356255ee8152acbcf7b1b5b7206f6c0f
-  fontisan (0.4.55-x64-mingw32) sha256=b708f73b444a0f91beff1880fdd1efc3e92239f5fab77a185d852099dc4b89df
   fontisan (0.4.55-x86_64-darwin) sha256=91cb44c7ea514f190972874e80a6585ea1d303310ff7f3bfc9223bd8b523ae36
   fontisan (0.4.55-x86_64-linux) sha256=0945a931de97720589ae7a7a08fbe22d1aadfe488067f68921238cc442ddcee3
   fontisan (0.4.55-x86_64-linux-musl) sha256=0b2150163c608e7b8bd3b2d732d1699bbc0290ec073a3fefe572aff57452ff2a
@@ -1474,7 +1454,6 @@ CHECKSUMS
   leptris (1.9.450.0-ppc64le-linux) sha256=b2c5511123c226620b17cdd43b97a300aa663fd212563aa793df8e9cf42d7504
   leptris (1.9.450.0-s390x-linux-musl) sha256=2e02182d70fe75823d535e986c538d1a57e7830a3d86a074e645b7aeab98518b
   leptris (1.9.450.0-x64-mingw-ucrt) sha256=501f73caaf7a66e97be8aca066ba2dd9e9c8c7cdb0fb98b35092871fd4a66a48
-  leptris (1.9.450.0-x64-mingw32) sha256=5e985b86063f779f39da8ca42c33f6838f5ec5c60f4cab1a25c414a824b9174b
   leptris (1.9.450.0-x86_64-darwin) sha256=7b34588a8b1ca00be71c1c11bdc03d95d32fb394739bc3660d8246e52a0f578e
   leptris (1.9.450.0-x86_64-linux) sha256=e6dcb47ab5e355e9a3ddc4a60f7d1ab867187567172c4f71b66399a7e1bb24d6
   leptris (1.9.450.0-x86_64-linux-musl) sha256=f6dd9ea3174eac437c5df3cdfe1ff1562e0bab8108fbfb156c1fbfa645376769
@@ -1484,7 +1463,6 @@ CHECKSUMS
   libpng (1.6.58.6-aarch64-linux-ohos) sha256=3e89965dbee818cec6aeaaf1fea9f22c6d9be1e8f9fad40ca3587263351aef98
   libpng (1.6.58.6-arm64-darwin) sha256=7bb72fe9dae352bd755f423f34501c4c1824e074fc789ba21614c1ed55fc2d08
   libpng (1.6.58.6-x64-mingw-ucrt) sha256=ebf6139dbaa07c9b376dbd85fdd65a6fedd93471181312c5cac458f213bde1e6
-  libpng (1.6.58.6-x64-mingw32) sha256=c9ee49448158fa5412f39db951b0fde51296008000ae62197b9d3ab67b4fe43c
   libpng (1.6.58.6-x86_64-darwin) sha256=cf937ef4031f0c39901121baaf186eccc6334cf3359cde36b99e0465e735ee5a
   libpng (1.6.58.6-x86_64-linux) sha256=50e98e877fae3d7901b1f71906fb4223a4fb3d11413c601561abf0bcbda54b0d
   libpng (1.6.58.6-x86_64-linux-musl) sha256=e386a3f0b3342e864f2636c706dd6034f61e1f3af091a4ca5c0aaae66b38acfc
@@ -1562,7 +1540,6 @@ CHECKSUMS
   parsanol (1.5.27-arm-linux-musl) sha256=41ce9dc245af30f28a3c7de8150988c41ba75aab23a55af010c0a2bce2b384e5
   parsanol (1.5.27-arm64-darwin) sha256=955e514ab82f887ad52a407cd72e2e0343a330f513658c07b98d4a154dfbf0d7
   parsanol (1.5.27-x64-mingw-ucrt) sha256=b804e9f014f7cf5a4526f6c6629da603bf20dc2f5db685604186bb5f2af91760
-  parsanol (1.5.27-x64-mingw32) sha256=84da200795b022bcc6237509996d44cd66f2c7d9f8d156d4f3196df709c445be
   parsanol (1.5.27-x86_64-darwin) sha256=92495200da251a3af60589cebf4f14a55e209c1179aeead5a43d71bd0991f442
   parsanol (1.5.27-x86_64-linux) sha256=3ffd8bced9ae860610aa551b6d89bffe2d230ac10e5926a4dedec371bb9bc81a
   parsanol (1.5.27-x86_64-linux-musl) sha256=9748e12940e81b5444564f68075adca147ab0641d4966f9209797b9b6f2b7981
@@ -1707,7 +1684,6 @@ CHECKSUMS
   yeptris (0.6.91.0-riscv64-linux-gnu) sha256=cfa4b75dd0eeda332446a21d8fe9f293fa358ddcb9488f33d24cf9dce1dd3570
   yeptris (0.6.91.0-s390x-linux) sha256=1852f1d675f84fa11ae5cf35f9de8d12c718e2259dde224a008aadda26f9cae1
   yeptris (0.6.91.0-x64-mingw-ucrt) sha256=95c763b13f6f91470cb5c369a146a9f02f72212c89d1909bfbbe08680fdf63ed
-  yeptris (0.6.91.0-x64-mingw32) sha256=addc7b590190c770a017071c3ba0838988972d9f45cfe6dbe740ffe974e26665
   yeptris (0.6.91.0-x86_64-darwin) sha256=3add961661c8d385884350e3206811df0f417288a526261075e624d88ec73802
   yeptris (0.6.91.0-x86_64-linux) sha256=3f93b13ef95bd2cb12cb733169366dc7202416a1dcfb759109682563bd107705
   yeptris (0.6.91.0-x86_64-linux-musl) sha256=36f58b7109f2db3dce013795a5415deb9fcc6b7be2d11e27fbcc1f0d3c0a36c8
