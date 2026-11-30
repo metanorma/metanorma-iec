@@ -24,6 +24,10 @@ gem "metanorma-utils", "~> 2.0" # GcBudget
 gem "metanorma-core", "~> 0.2.7" # published flavor/taste table (metanorma-core#18)
 gem "metanorma-iso", github: "metanorma/metanorma-iso", branch: "main"
 
+# kaleidl loads the LADL label-style profile carried as data under lib/
+# (metanorma-document#215 item 5); dev-bundle test dependency only
+gem "kaleidl", "~> 0.1"
+
 gem "metanorma-standoc", "~> 3.5.7" # Standoc::Document rename
 gem "metanorma-document", "~> 0.5.15"
 gem "isodoc", "~> 3.7.9"
