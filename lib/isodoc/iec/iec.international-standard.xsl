@@ -1655,7 +1655,7 @@ les coordonnées ci-après ou contactez le Comité national de l'IEC de votre pa
 	<!-- ============================= -->
 
 	<!-- element with title -->
-	<xsl:template match="*[mn:title or mn:fmt-title]" mode="contents">
+	<xsl:template match="*[mn:title or mn:fmt-title]" mode="contents" name="title_contents">
 		<xsl:variable name="level">
 			<xsl:call-template name="getLevel">
 				<xsl:with-param name="depth" select="mn:fmt-title/@depth | mn:title/@depth"/>
@@ -4027,6 +4027,13 @@ les coordonnées ci-après ou contactez le Comité national de l'IEC de votre pa
 	<xsl:template name="cover-pages">
 		<xsl:param name="num"/>
 		<xsl:call-template name="cover-page">
+			<xsl:with-param name="num" select="$num"/>
+		</xsl:call-template>
+	</xsl:template>
+
+	<xsl:template name="inner-cover-pages">
+		<xsl:param name="num"/>
+		<xsl:call-template name="inner-cover-page">
 			<xsl:with-param name="num" select="$num"/>
 		</xsl:call-template>
 	</xsl:template>
