@@ -53,9 +53,9 @@ RSpec.describe IsoDoc::Iec do
             </iso-standard>
       INPUT
     html = File.read("test.html", encoding: "utf-8")
-    expect(html).to match(%r[\bpre[^{]+\{[^{]+font-family: Andale Mono;]m)
-    expect(html).to match(%r[blockquote[^{]+\{[^{]+font-family: Zapf Chancery;]m)
-    expect(html).to match(%r[\.h2Annex[^{]+\{[^{]+font-family: Comic Sans;]m)
+    expect(html).to match(%r[\bpre[^{]+\{[^{]+font-family: "?Andale Mono"?;]m)
+    expect(html).to match(%r[blockquote[^{]+\{[^{]+font-family: "?Zapf Chancery"?;]m)
+    expect(html).to match(%r[\.h2Annex[^{]+\{[^{]+font-family: "?Comic Sans"?;]m)
   end
 
   it "processes isodoc as ISO: Word output" do
