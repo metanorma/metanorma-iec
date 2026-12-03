@@ -33,4 +33,9 @@ gem "metanorma-document", "~> 0.5.15"
 gem "isodoc", "~> 3.7.9"
 gem "pubid", "~> 2.0"
 
+group :development do
+  gem "rubocop-rake"
+  gem "rubocop-rspec"
+end
+
 eval_gemfile("Gemfile.devel") rescue nil
