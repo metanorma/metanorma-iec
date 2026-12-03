@@ -2,10 +2,12 @@ source "https://rubygems.org"
 git_source(:github) { |repo| "https://github.com/#{repo}" }
 
 gemspec
-gem "relaton-render", "~> 3.0"
-
-# main carries the CitationStyle port: no lib/relaton load paths, so the
-# relaton-render facade autoload cannot be stolen at boot
+# The CitationStyle facade (lib/metanorma/iec/citation_style.rb) serves
+# from relaton's consolidated copy: require "relaton/render" resolves to
+# the relaton gem itself, and the retired standalone relaton-render gem
+# must NOT be in the bundle - its lib/relaton/render.rb shadows the
+# consolidated one without defining Relaton::Render::Unrenderable, which
+# the validate lane requires.
 
 # TEMPORARY: cross-PR branch pins so CI can resolve the in-flight
 # metanorma-standoc namespace rename (Metanorma::Standoc::Document)
@@ -22,9 +24,13 @@ gem "metanorma-utils", "~> 2.0" # GcBudget
 gem "metanorma-core", "~> 0.2.7" # published flavor/taste table (metanorma-core#18)
 gem "metanorma-iso", github: "metanorma/metanorma-iso", branch: "main"
 
+# kaleidl loads the LADL label-style profile carried as data under lib/
+# (metanorma-document#215 item 5); dev-bundle test dependency only
+gem "kaleidl", "~> 0.1"
+
 gem "metanorma-standoc", "~> 3.5.7" # Standoc::Document rename
-gem "metanorma-document", "~> 0.5.4"
-gem "isodoc", "~> 3.7.4"
+gem "metanorma-document", "~> 0.5.15"
+gem "isodoc", "~> 3.7.9"
 gem "pubid", "~> 2.0"
 
 eval_gemfile("Gemfile.devel") rescue nil
