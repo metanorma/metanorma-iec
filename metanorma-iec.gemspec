@@ -31,9 +31,10 @@ Gem::Specification.new do |spec|
   spec.required_ruby_version = Gem::Requirement.new(">= 3.3.0")
 
   spec.add_dependency "metanorma-iso", "~> 3.5.32" # the shared STS engine line (metanorma-iso#1760)
-  spec.add_dependency "metanorma-document", "~> 0.5.15"
+  spec.add_dependency "metanorma-document", "~> 0.5.17" # fn-spacing + xref-label engine fixes (metanorma-document#202)
   spec.add_dependency "lutaml-model", ">= 0.8.182"
   spec.add_dependency "ladl", "~> 0.1"
+  spec.add_dependency "metanorma-standoc", ">= 3.5.7", "< 3.5.34" # 3.5.34 splits complex ordered lists (spec/metanorma/lists_spec.rb:141)
   spec.add_dependency "pubid", "~> 2.0.3"
 
   spec.add_development_dependency "debug"
