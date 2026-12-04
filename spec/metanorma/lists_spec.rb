@@ -294,7 +294,9 @@ RSpec.describe Metanorma::Iec do
       </li>
       <li><p id="_">Sixth</p>
       </li>
-      <li><p id="_">A</p>
+      </ol>
+
+      <ol id="_"><li><p id="_">A</p>
       </li>
       <li><p id="_">B</p>
       <ol id="_"><li><p id="_">C</p>

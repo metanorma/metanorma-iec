@@ -28,7 +28,7 @@ gem "metanorma-iso", github: "metanorma/metanorma-iso", branch: "main"
 # (metanorma-document#215 item 5); dev-bundle test dependency only
 gem "kaleidl", "~> 0.1"
 
-gem "metanorma-standoc", "~> 3.5.7" # Standoc::Document rename
+gem "metanorma-standoc", "~> 3.5.42"
 gem "metanorma-document", "~> 0.5.15"
 gem "isodoc", "~> 3.7.9"
 gem "pubid", "~> 2.0"
