@@ -33,13 +33,17 @@ RSpec.describe "IEC-owned HTML theme" do
   end
 
   let(:themes_dir) { File.expand_path("../lib/metanorma/iec/themes", __dir__) }
+  let(:iec_cover_logo) do
+    { publisher: "IEC", use: "cover", style: "color-light",
+      file: "iec-logo.svg" }
+  end
 
   it "registers the IEC theme from this gem" do
     theme = Metanorma::Html::Theme.load(:iec)
 
     expect(theme).to have_attributes(
       theme_dir: File.join(themes_dir, "iec"), publisher_name: "IEC",
-      publishers: ["IEC"], logos_light: { "IEC" => "iec-logo.svg" },
+      publishers: ["IEC"], logos: [have_attributes(iec_cover_logo)]
     )
   end
 
