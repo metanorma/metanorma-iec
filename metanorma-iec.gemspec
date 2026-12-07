@@ -33,7 +33,7 @@ Gem::Specification.new do |spec|
   spec.add_dependency "metanorma-iso", "~> 3.5.32" # the shared STS engine line (metanorma-iso#1760)
   spec.add_dependency "metanorma-document", "~> 0.5.17" # fn-spacing + xref-label engine fixes (metanorma-document#202)
   spec.add_dependency "ladl", "~> 0.1"
-  spec.add_dependency "metanorma-standoc", "~> 3.5.42"
+  spec.add_dependency "metanorma-standoc", "~> 3.5.48"
   spec.add_dependency "pubid", "~> 2.0.3"
 
   spec.add_development_dependency "debug"
