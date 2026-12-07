@@ -37,10 +37,10 @@ RSpec.describe "Metanorma::Iec::Html::Renderer" do
     expect(entry.renderers[:html].call(nil)).to eq(Metanorma::Iec::Html::Renderer)
   end
 
-  it "renders the metanorma-document IEC theme", :aggregate_failures do
+  it "renders the IEC theme", :aggregate_failures do
     page = Nokogiri::HTML(Metanorma::Html::Generator.generate(rice_model))
 
-    expect(page.css("style").text).to include("--mn-primary: #004a83;")
+    expect(page.css("style").text).to include("--mn-primary: #0060aa;")
     expect(page.at('[aria-label="IEC logo"]')).not_to be_nil
     expect(page.at('[aria-label="ISO logo"]')).to be_nil
   end

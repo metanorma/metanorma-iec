@@ -924,20 +924,38 @@ RSpec.describe IsoDoc do
       .sub(%r{<br clear="all" style="page-break-before:left;mso-break-type:section-break"/>.*$}m, "")
     expect(strip_guid(word))
       .to be_xml_equivalent_to <<~OUTPUT
-      <div class="WordSection3">
-            <div>
-              <a name="_" id="_"></a>
-              <h1 class="main">1<span style="mso-tab-count:1">&#xA0; </span>Terms and definitions</h1>
-              <p class="MsoNormal">
-                <br clear="all" style="mso-special-character:line-break;page-break-before:always"/>
-              </p>
-              <div><a name="_" id="_"></a><h2 class="zzSTDTitle2"><b>192-01 General</b></h2>
-      <p class="TermNum"><a name="paddy1" id="paddy1"></a>192-01-01</p><p class="Terms" style="text-align:left;"><b>paddy</b></p>
-      <p class="Definition" style="margin-top:12.0pt;"><a name="_" id="_"></a>rice retaining its husk after threshing</p>
-      <p class="MsoNormal">SOURCE: ISO 7301:2011, 3.1, modified &#x2014; The term "cargo rice" is shown as deprecated, and Note 1 to entry is not included here</p>
-      </div>
-            </div>
-          </div>
+        <div class='WordSection3'>
+             <div>
+               <a name='_' id='_'></a>
+               <h1 class='main'>
+                 1
+                 <span style='mso-tab-count:1'>&#xA0; </span>
+                 Terms and definitions
+               </h1>
+               <p class='MsoNormal'>
+                 <br clear='all' style='mso-special-character:line-break;page-break-before:always'/>
+               </p>
+               <div>
+                 <a name='_' id='_'></a>
+                 <h2 class='zzSTDTitle2'>
+                   <b>192-01 General</b>
+                 </h2>
+                 <p class='TermNum'>
+                   <a name='paddy1' id='paddy1'></a>
+                   192-01-01
+                 </p>
+                 <p class='Terms' style='text-align:left;'><b>paddy</b></p>
+                 <p class='Definition' style='margin-top:12.0pt;'>
+                   <a name='_' id='_'></a>
+                   rice retaining its husk after threshing
+                 </p>
+                 <p class='MsoNormal'>
+                   SOURCE: ISO 7301:2011, 3.1, modified &#x2014; The term "cargo rice" is shown as deprecated, and
+                   Note 1 to entry is not included here
+                 </p>
+               </div>
+             </div>
+           </div>
       OUTPUT
   end
 
