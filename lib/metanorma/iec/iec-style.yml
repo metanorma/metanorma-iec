@@ -3,6 +3,8 @@
 # declared case; standards carry the stddocTitle emphasis, with ISO and
 # IEC documents treated as the flavor's home.
 name: "IEC citation style"
+types:
+  standard: report
 scheme:
   system: name-date
   nameForm:
