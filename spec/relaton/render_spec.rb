@@ -196,7 +196,7 @@ RSpec.describe Metanorma::Iec::CitationStyle do
       </bibitem>
     INPUT
     output = <<~OUTPUT
-      <formattedref><smallcap>Ramsey J.K., & McGrew W.C.</smallcap>. <em>Object play in great apes: Studies in nature and captivity</em>. <em>The nature of play: Great apes and humans</em> (eds. Pellegrini, A.D., & P.K. Smith). Third edition. New York, NY: Guilford Press. 2005. pp. 89–112. [viewed: September 3, 2019].</formattedref>
+      <formattedref><smallcap>Ramsey J.K., & McGrew W.C.</smallcap>. <em>Object play in great apes: Studies in nature and captivity</em>. <smallcap>Pellegrini A.D., & Smith P.K.</smallcap> (eds.). <em>The nature of play: Great apes and humans</em>. 2005. pp. 89–112. [viewed: September 3, 2019].</formattedref>
     OUTPUT
     p = renderer
     expect(p.render(input))
@@ -282,7 +282,7 @@ RSpec.describe Metanorma::Iec::CitationStyle do
       </bibitem>
     INPUT
     output = <<~OUTPUT
-      <formattedref><smallcap>Aluffi P., Anderson D., Hering M., Mustaţă M., & Payne S.</smallcap> (eds.). <em>Facets of Algebraic Geometry: A Collection in Honor of William Fulton's 80th Birthday</em>. <em>London Mathematical Society Lecture Note Series</em> (N.S.). 2022, vol. 1 no. 7, pp. 89–112.</formattedref>
+      <formattedref><smallcap>Aluffi P., Anderson D., Hering M., Mustaţă M., & Payne S.</smallcap> (eds.). <em>Facets of Algebraic Geometry: A Collection in Honor of William Fulton's 80th Birthday</em>. <em>London Mathematical Society Lecture Note Series</em> (N.S.). 2022, vol. 1, no. 7, pp. 89–112.</formattedref>
     OUTPUT
     p = renderer
     expect(p.render(input))
@@ -554,7 +554,7 @@ RSpec.describe Metanorma::Iec::CitationStyle do
       </bibitem>
     INPUT
     output = <<~OUTPUT
-      <formattedref><smallcap>Portes A., &#x26; Rumbaut R.G.</smallcap>. <em>Children of Immigrants. Longitudinal Sudy (CILS) 1991–2006 ICPSR20520</em>. Version 2. Dataset. 2012. Available at: <span class='biburl'><fmt-link target='https://doi.org/10.3886/ICPSR20520.v2'>https://doi.org/10.3886/ICPSR20520.v2</fmt-link></span>. 501 GB. [viewed: May 6, 2018].</formattedref>
+      <formattedref><smallcap>Portes A., & Rumbaut R.G.</smallcap>. <em>Children of Immigrants. Longitudinal Sudy (CILS) 1991–2006 ICPSR20520</em>. Version 2. [dataset]. 2012. Available at: <span class='biburl'><fmt-link target='https://doi.org/10.3886/ICPSR20520.v2'>https://doi.org/10.3886/ICPSR20520.v2</fmt-link></span>. 501 GB.</formattedref>
     OUTPUT
     p = renderer
     expect(p.render(input))
@@ -621,7 +621,7 @@ RSpec.describe Metanorma::Iec::CitationStyle do
       </bibitem>
     INPUT
     output = <<~OUTPUT
-      <formattedref><smallcap>Jenkins, &#x26; Ruostekoski J.</smallcap>. <em>Controlled manipulation of light by cooperativeresponse of atoms in an optical lattice</em>. Preprint. 2012. Available at: <span class='biburl'><fmt-link target='https://eprints.soton.ac.uk/338797/'>https://eprints.soton.ac.uk/338797/</fmt-link></span>. [viewed: June 24, 2020].</formattedref>
+      <formattedref><smallcap>Jenkins, & Ruostekoski J.</smallcap>. <em>Controlled manipulation of light by cooperativeresponse of atoms in an optical lattice</em> [preprint]. 2012. Available at: <span class='biburl'><fmt-link target='https://eprints.soton.ac.uk/338797/'>https://eprints.soton.ac.uk/338797/</fmt-link></span>. [viewed: June 24, 2020].</formattedref>
     OUTPUT
     p = renderer
     expect(p.render(input))
@@ -653,7 +653,7 @@ RSpec.describe Metanorma::Iec::CitationStyle do
       </bibitem>
     INPUT
     output = <<~OUTPUT
-      <formattedref><smallcap>Jenkins, &#x26; Ruostekoski J.</smallcap>. <em>Controlled manipulation of light by cooperativeresponse of atoms in an optical lattice</em>. Preprint. 2020. Available at: <span class='biburl'><fmt-link target='https://eprints.soton.ac.uk/338797/'>https://eprints.soton.ac.uk/338797/</fmt-link></span>. [viewed: June 2020].</formattedref>
+      <formattedref><smallcap>Jenkins, & Ruostekoski J.</smallcap>. <em>Controlled manipulation of light by cooperativeresponse of atoms in an optical lattice</em> [preprint]. 2020. Available at: <span class='biburl'><fmt-link target='https://eprints.soton.ac.uk/338797/'>https://eprints.soton.ac.uk/338797/</fmt-link></span>. [viewed: June 2020].</formattedref>
     OUTPUT
     p = renderer
     expect(p.render(input))
