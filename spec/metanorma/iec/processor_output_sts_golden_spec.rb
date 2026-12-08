@@ -84,7 +84,18 @@ RSpec.describe Metanorma::Iec::Processor, "#output" do
     skip "golden captured; rerun without STS_GOLDEN_CAPTURE to compare"
   end
 
-  %w[iec-rice-en iec-rice-fr synthetic-techreport].each do |slug|
+  # ISO #1908 emits typed warnings and explicitly marks unnumbered formulae.
+  rice_findings = {
+    "iso-gdg-4.4.2-5" => 1, "iso-gdg-6.2.2-1" => 1, "iso-gdg-10.1.6-1" => 1
+  }.freeze
+
+  {
+    "iec-rice-en" => rice_findings,
+    "iec-rice-fr" => rice_findings,
+    "synthetic-techreport" => {
+      "iso-gdg-4.4.2-2" => 1, "iso-gdg-4.4.2-3" => 1, "iso-gdg-4.4.2-8" => 1
+    },
+  }.each do |slug, expected_findings|
     describe slug do
       let(:source) { fixture("inputs", "#{slug}.adoc") }
       let(:golden_path) { fixture("golden", "#{slug}.sts.xml") }
@@ -102,30 +113,14 @@ RSpec.describe Metanorma::Iec::Processor, "#output" do
       it "validates against the NISO STS extended XSD" do
         doc = Nokogiri::XML(compile_sts(source))
         findings = schema.validate(doc).map(&:to_s)
-        known = findings.grep(/Element 'processing-meta': This element is not expected/)
-        expect(known.size).to eq(1)
-        expect(findings - known).to be_empty
-      end
-
-      # Known content findings, listed explicitly per rule. Anything beyond
-      # this list (a new rule, or a count change) fails the example.
-      let(:known_findings) do
-        {
-        "iec-rice-en" => { "iso-gdg-4.4.2-5" => 1, "iso-gdg-5.6-2" => 1,
-                           "iso-gdg-6.2.2-1" => 1, "iso-gdg-10.1.6-1" => 1 },
-        "iec-rice-fr" => { "iso-gdg-4.4.2-5" => 1, "iso-gdg-5.6-2" => 1,
-                           "iso-gdg-6.2.2-1" => 1, "iso-gdg-10.1.6-1" => 1,
-                           "iso-gdg-7.1-2" => 2 },
-        "synthetic-techreport" => { "iso-gdg-4.4.2-2" => 1,
-                                    "iso-gdg-4.4.2-3" => 1,
-                                    "iso-gdg-4.4.2-8" => 1 },
-        }.fetch(slug)
+        expected = /Element 'processing-meta': This element is not expected/
+        expect(findings).to contain_exactly(a_string_matching(expected))
       end
 
       it "reports only the known content validator findings" do
         report = Metanorma::Iec::Sts.validate(compile_sts(source))
         tally = report.errors.group_by(&:rule_id).transform_values(&:size)
-        expect(tally).to eq(known_findings)
+        expect(tally).to eq(expected_findings)
       end
     end
   end

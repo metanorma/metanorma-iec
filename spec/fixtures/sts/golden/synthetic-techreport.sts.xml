@@ -40,10 +40,10 @@
         <title>Sub-clause</title>
         <p id="_29465ec4-33d8-1e29-a8a2-95a3dceb46cc">Nested clause text with a list:</p>
         <list list-type="bullet">
-          <list-item>
+          <list-item id="_2c0faac7-fd2d-be09-1c5c-5ee882362ced">
             <p id="_ddb95574-6156-0a82-d20a-a4ed875f252c">item one</p>
           </list-item>
-          <list-item>
+          <list-item id="_c71302ec-a5fd-0e61-c223-1ce7ff869cf7">
             <p id="_e9dd3f09-12cc-14ca-f708-84e11b6960ad">item two</p>
           </list-item>
         </list>

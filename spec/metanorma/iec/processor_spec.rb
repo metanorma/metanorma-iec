@@ -15,24 +15,32 @@ RSpec.describe Metanorma::Iec::Processor do
     enabled = routing.select { |_, presentation| presentation }.keys
     expect(enabled).to contain_exactly(:html, :doc, :pdf)
   end
-end
 
-RSpec.describe Metanorma::Iec::Processor, "#output sts leg" do
-  subject(:processor) { described_class.new }
+  describe "#output sts leg" do
+    let(:dir) { Dir.mktmpdir }
+    let(:presentation) { File.join(dir, "doc.presentation.xml") }
+    let(:output) { File.join(dir, "doc.sts.xml") }
 
-  it "converts presentation XML with the native STS transformer, not mnconvert" do
-    Dir.mktmpdir do |dir|
-      pres = File.join(dir, "doc.presentation.xml")
-      out = File.join(dir, "doc.sts.xml")
-      File.write(pres, "<iec-standard/>")
+    after { FileUtils.remove_entry(dir) }
+
+    before do
+      File.write(presentation, "<iec-standard/>")
       allow(Metanorma::Iec::Sts).to receive(:convert).and_return("<standard/>")
-      expect(IsoDoc::Iso::StsConvert).not_to receive(:new)
+      allow(IsoDoc::Iso::StsConvert).to receive(:new)
+      processor.output(nil, presentation, output, :sts)
+    end
 
-      processor.output(nil, pres, out, :sts)
-
+    it "passes the presentation XML to the native STS transformer" do
       expect(Metanorma::Iec::Sts).to have_received(:convert)
         .with("<iec-standard/>")
-      expect(File.read(out, encoding: "utf-8")).to eq("<standard/>")
+    end
+
+    it "does not instantiate the mnconvert adapter" do
+      expect(IsoDoc::Iso::StsConvert).not_to have_received(:new)
+    end
+
+    it "writes the transformed STS to the output file" do
+      expect(File.read(output, encoding: "utf-8")).to eq("<standard/>")
     end
   end
 end
