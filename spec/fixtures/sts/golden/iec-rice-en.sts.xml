@@ -14,9 +14,9 @@
         <originator>IEC</originator>
         <doc-type>IS</doc-type>
         <doc-number>17301</doc-number>
+        <part-number>1</part-number>
         <edition>2</edition>
         <version>1</version>
-        <part-number>1</part-number>
       </std-ident>
       <std-org std-org-type="sdo">
         <std-org-abbrev>IEC</std-org-abbrev>
@@ -40,26 +40,26 @@
       <p id="_1ecc9a0d-56b2-cfc7-5519-fba77fa87a4f">This document has been drafted in accordance with the ISO/IEC Directives, Part 2.</p>
       <p id="_79f2cd91-3e44-5341-e452-53bcb70e2185">The committee has decided that the contents of this document will remain unchanged until the stability date indicated on the IEC website under “<ext-link ext-link-type="uri" xlink:href="http://webstore.iec.ch"></ext-link>” in the data related to the specific document. At this date, the document will be</p>
       <list list-type="alpha-lower">
-        <list-item>
+        <list-item id="_8d092840-2c2b-16e5-8b17-1569bcf6d091">
           <label>a)</label>
           <p id="_80c3a04b-25b9-e7b2-dd7a-a481d4f88174">updated normative references;</p>
         </list-item>
-        <list-item>
+        <list-item id="_fb1460aa-9be7-cd23-20fb-983a4e6625da">
           <label>b)</label>
           <p id="_26c35cdf-63e6-27e3-d5dd-27e78724b8b5">deletion of 4.3.</p>
         </list-item>
       </list>
       <list list-type="bullet">
-        <list-item>
+        <list-item id="_271b9f18-6dc9-5323-5791-f9493697b45c">
           <p id="_9e4c27f9-e2d4-93b9-0e24-be33bd51a77a">reconfirmed,</p>
         </list-item>
-        <list-item>
+        <list-item id="_de50a67d-b4c3-df7e-234a-3c2b88a3c85f">
           <p id="_f570832c-59de-adb3-8736-0732e715e14f">withdrawn,</p>
         </list-item>
-        <list-item>
+        <list-item id="_6f85ab50-f8b8-eef5-aa22-d70106bd42cf">
           <p id="_a4118e54-1774-10f5-8315-c64e42d33fc2">replaced by a revised edition, or</p>
         </list-item>
-        <list-item>
+        <list-item id="_0838dac8-e7e0-a5b0-fb1e-bbaefe335091">
           <p id="_f7368d4b-165a-fb1e-5f58-09edab9348d0">amended.</p>
         </list-item>
       </list>
@@ -79,7 +79,7 @@
           </tbody>
         </table>
       </table-wrap>
-      <non-normative-note>
+      <non-normative-note content-type="warning">
         <label>WARNING</label>
         <p id="_0b882cc5-4a54-0405-070d-6c83da921985">The National Committees are requested to note that for this document the stability date is 2025.</p>
         <p id="_efb45347-c247-f5cf-0213-9882fdb3e776">THIS TEXT IS INCLUDED FOR THE INFORMATION OF THE NATIONAL COMMITTEES AND WILL BE DELETED AT THE PUBLICATION STAGE.</p>
@@ -105,63 +105,63 @@
       <p id="_8c6e23a2-4690-3b5a-7b0d-09eae18c174f">It is applicable to husked rice, husked parboiled rice, milled rice and milled parboiled rice, suitable for human consumption, directly or after reconditioning.</p>
       <p id="_00b96019-1d2b-95b6-4703-2dc837355630">It is not applicable to cooked rice products.</p>
     </sec>
-    <sec id="_90d3b918-d3d8-b002-2cf9-61fcf0ff1a6e" sec-type="norm-refs">
+    <sec id="_4d58c980-9db1-2da4-0955-5ecb15a2cbe1" sec-type="norm-refs">
       <label>2</label>
       <title>Normative references</title>
       <p id="_49996d2b-65c1-916b-9bbf-42b933aa0025">The following documents are referred to in the text in such a way that some or all of their content constitutes requirements of this document. For dated references, only the edition cited applies. For undated references, the latest edition of the referenced document (including any amendments) applies.</p>
       <ref-list content-type="norm-refs">
         <ref id="ISO712">
-          <mixed-citation>ISO 712, Cereals and cereal products — Determination of moisture content — Reference method.</mixed-citation>
+          <mixed-citation>ISO 712, Cereals and cereal products — Determination of moisture content — Reference method</mixed-citation>
           <std type="undated">
             <std-ref type="undated">ISO 712</std-ref>
-            <title>Cereals and cereal products — Determination of moisture content — Reference method.</title>
+            <title>Cereals and cereal products — Determination of moisture content — Reference method</title>
             <std-id std-id-link-type="urn" std-id-type="undated">urn:iso:std:iso:712:stage-95.99</std-id>
           </std>
         </ref>
         <ref id="ISO6646">
-          <mixed-citation>ISO 6646, Rice — Determination of the potential milling yield from paddy and from husked rice.</mixed-citation>
+          <mixed-citation>ISO 6646, Rice — Determination of the potential milling yield from paddy and from husked rice</mixed-citation>
           <std type="undated">
             <std-ref type="undated">ISO 6646</std-ref>
-            <title>Rice — Determination of the potential milling yield from paddy and from husked rice.</title>
+            <title>Rice — Determination of the potential milling yield from paddy and from husked rice</title>
             <std-id std-id-link-type="urn" std-id-type="undated">urn:iso:std:iso:6646:stage-90.93</std-id>
           </std>
         </ref>
         <ref id="ISO8351-1">
-          <mixed-citation>ISO 8351-1:1994, Packaging — Method of specification for sacks — Part 1: Paper sacks.</mixed-citation>
+          <mixed-citation>ISO 8351-1:1994, Packaging — Method of specification for sacks — Part 1: Paper sacks</mixed-citation>
           <std type="dated">
             <std-ref type="dated">ISO 8351-1:1994</std-ref>
-            <title>Packaging — Method of specification for sacks — Part 1: Paper sacks.</title>
+            <title>Packaging — Method of specification for sacks — Part 1: Paper sacks</title>
             <std-id std-id-link-type="urn" std-id-type="dated">urn:iso:std:iso:8351:-1:stage-90.92</std-id>
           </std>
         </ref>
         <ref id="ISO8351-2">
-          <mixed-citation>ISO 8351-2, Packaging — Method of specification for sacks — Part 2: Sacks made from thermoplastic flexible film.</mixed-citation>
+          <mixed-citation>ISO 8351-2, Packaging — Method of specification for sacks — Part 2: Sacks made from thermoplastic flexible film</mixed-citation>
           <std type="undated">
             <std-ref type="undated">ISO 8351-2</std-ref>
-            <title>Packaging — Method of specification for sacks — Part 2: Sacks made from thermoplastic flexible film.</title>
+            <title>Packaging — Method of specification for sacks — Part 2: Sacks made from thermoplastic flexible film</title>
             <std-id std-id-link-type="urn" std-id-type="undated">urn:iso:std:iso:8351:-2:stage-90.93</std-id>
           </std>
         </ref>
         <ref id="ISO16634">
-          <mixed-citation>ISO 16634:—, Cereals, pulses, milled cereal products, oilseeds and animal feeding stuffs — Determination of the total nitrogen content by combustion according to the Dumas principle and calculation of the crude protein content.</mixed-citation>
+          <mixed-citation>ISO 16634:—, Cereals, pulses, milled cereal products, oilseeds and animal feeding stuffs — Determination of the total nitrogen content by combustion according to the Dumas principle and calculation of the crude protein content</mixed-citation>
           <std type="undated">
             <std-ref type="undated">ISO 16634:—</std-ref>
-            <title>Cereals, pulses, milled cereal products, oilseeds and animal feeding stuffs — Determination of the total nitrogen content by combustion according to the Dumas principle and calculation of the crude protein content.</title>
+            <title>Cereals, pulses, milled cereal products, oilseeds and animal feeding stuffs — Determination of the total nitrogen content by combustion according to the Dumas principle and calculation of the crude protein content</title>
           </std>
         </ref>
         <ref id="ISO20483">
-          <mixed-citation>ISO 20483:2013, Cereals and pulses — Determination of the nitrogen content and calculation of the crude protein content — Kjeldahl method.</mixed-citation>
+          <mixed-citation>ISO 20483:2013, Cereals and pulses — Determination of the nitrogen content and calculation of the crude protein content — Kjeldahl method</mixed-citation>
           <std type="dated">
             <std-ref type="dated">ISO 20483:2013</std-ref>
-            <title>Cereals and pulses — Determination of the nitrogen content and calculation of the crude protein content — Kjeldahl method.</title>
+            <title>Cereals and pulses — Determination of the nitrogen content and calculation of the crude protein content — Kjeldahl method</title>
             <std-id std-id-link-type="urn" std-id-type="dated">urn:iso:std:iso:20483:stage-90.93</std-id>
           </std>
         </ref>
         <ref id="ISO24333">
-          <mixed-citation>ISO 24333:2009, Cereals and cereal products — Sampling.</mixed-citation>
+          <mixed-citation>ISO 24333:2009, Cereals and cereal products — Sampling</mixed-citation>
           <std type="dated">
             <std-ref type="dated">ISO 24333:2009</std-ref>
-            <title>Cereals and cereal products — Sampling.</title>
+            <title>Cereals and cereal products — Sampling</title>
             <std-id std-id-link-type="urn" std-id-type="dated">urn:iso:std:iso:24333:stage-90.92</std-id>
           </std>
         </ref>
@@ -173,20 +173,20 @@
       <p id="_dcc01114-4d03-3550-1347-4ba901bda94c">For the purposes of this document, the following terms and definitions apply.</p>
       <p id="_77b51957-be19-38cb-071e-3d7f60e4a0a3">ISO and IEC maintain terminological databases for use in standardization at the following addresses:</p>
       <list list-type="bullet">
-        <list-item>
+        <list-item id="_2312160d-aa4d-0ebe-aa37-e8674feb3c56">
           <p id="_aab5b2be-801d-c67a-1ee1-27d7b707c32f">IEC Electropedia: available at <ext-link ext-link-type="uri" xlink:href="http://www.electropedia.org"></ext-link></p>
         </list-item>
-        <list-item>
+        <list-item id="_5cb5c7e9-f94a-1342-7360-8d0afe3c053f">
           <p id="_e5ff82a8-30af-8ff4-7a0b-b9352906c4e5">ISO Online browsing platform: available at <ext-link ext-link-type="uri" xlink:href="http://www.iso.org/obp"></ext-link></p>
         </list-item>
       </list>
       <p id="_9bcb5fe1-17a6-d4fc-01b8-bd4cfa278b0e">For the purposes of this document, the following terms and definitions apply.</p>
       <p id="_1287d0cd-c30b-1dd5-3a13-dddae92ab869">ISO and IEC maintain terminological databases for use in standardization at the following addresses:</p>
       <list list-type="bullet">
-        <list-item>
+        <list-item id="_dc3c066e-862b-2ec0-a86c-8e0f5bb9a10a">
           <p id="_11088179-93c0-ea59-ea92-9930eb789f8a">ISO Online browsing platform: available at <ext-link ext-link-type="uri" xlink:href="http://www.iso.org/obp"></ext-link></p>
         </list-item>
-        <list-item>
+        <list-item id="_c23c9e18-a456-72f4-d7fa-654830734a1d">
           <p id="_16ae05f7-b516-eef1-cafb-ad97cd00665f">IEC Electropedia: available at <ext-link ext-link-type="uri" xlink:href="http://www.electropedia.org"></ext-link></p>
         </list-item>
       </list>
@@ -386,7 +386,7 @@
         <tbx:termEntry id="term_3.14">
           <tbx:langSet xml:lang="en">
             <tbx:definition>
-  <italic>gel state</italic>time necessary for 90 % of the kernels to pass from their natural state to the <xref ref-type="custom" custom-type="term-entry" rid="term_3.13">3.13</xref> (<inline-formula><mml:math><mml:mstyle displaystyle="false"><mml:msub><mml:mi>t</mml:mi><mml:mn>90</mml:mn></mml:msub></mml:mstyle></mml:math></inline-formula>)</tbx:definition>
+  <italic>gel state</italic>time necessary for 90 % of the kernels to pass from their natural state to the <xref ref-type="custom" custom-type="term-entry" rid="term_3.13">3.13</xref> (<inline-formula><mml:math displaystyle="false"><mml:msub><mml:mi>t</mml:mi><mml:mn>90</mml:mn></mml:msub></mml:math></inline-formula>)</tbx:definition>
             <tbx:source>ISO 14864:1998</tbx:source>
             <tbx:tig>
               <tbx:term>gelatinization time</tbx:term>
@@ -395,7 +395,7 @@
         </tbx:termEntry>
       </term-sec>
     </sec>
-    <sec id="_52847267-0635-af74-d567-183048968400">
+    <sec id="_3adb93f9-94a5-2050-94f5-c7f989d466f6">
       <label>4</label>
       <title>Specifications</title>
       <sec id="_74033a4a-a850-b432-8702-cf549bd25a82">
@@ -405,19 +405,19 @@
         <p id="_d2b3bf27-ee2b-b31f-ff9d-e7e6197a7f8c">The levels of additives and pesticide residues and other contaminants shall not exceed the maximum limits permitted in the country of destination.</p>
         <p id="_fdbc3e00-5ec1-e938-bc08-effdd0cab4aa">The presence of living insects which are visible to the naked eye is not permitted. This should be determined before separating the bulk sample into test samples.</p>
       </sec>
-      <sec id="_6b132db7-dd6f-c507-85f8-69b108fa29da">
+      <sec id="_b0522ce7-f1cb-b1b5-ebcd-9b3ca4622445">
         <label>4.2</label>
         <title>Physical and chemical characteristics</title>
         <sec id="_070c6fa9-f66c-42df-9604-7b63972bbbac">
           <label>4.2.1</label>
-          <p id="_e7a145e1-2411-8c0b-0592-8a08fe929945">The mass fraction of moisture, determined in accordance with <std type="undated"><std-ref type="undated">ISO 712</std-ref><std-id std-id-link-type="urn" std-id-type="undated">urn:iso:std:iso:712:stage-95.99</std-id></std><fn id="_485c4207-f953-2886-f6ff-94ae17ffca0f"><label>3</label><p>3)Withdrawn.</p></fn>, using an oven complying with the requirements of <xref ref-type="bibr" rid="IEC61010-2">IEC 61010-2</xref>, shall not be greater than 15 %.<fn id="_78c9e484-c90d-a200-d5dd-1a0766edae4c"><label>4</label><p>4)Formerly denoted as 15 % (m/m).</p></fn></p>
+          <p id="_e7a145e1-2411-8c0b-0592-8a08fe929945">The mass fraction of moisture, determined in accordance with <std type="undated"><std-ref type="undated">ISO 712</std-ref><std-id std-id-link-type="urn" std-id-type="undated">urn:iso:std:iso:712:stage-95.99</std-id></std><fn id="_485c4207-f953-2886-f6ff-94ae17ffca0f"><label>3</label><p>3) Withdrawn.</p></fn>, using an oven complying with the requirements of <xref ref-type="bibr" rid="IEC61010-2">IEC 61010-2</xref>, shall not be greater than 15 %.<fn id="_78c9e484-c90d-a200-d5dd-1a0766edae4c"><label>4</label><p>4) Formerly denoted as 15 % (m/m).</p></fn></p>
           <p id="_052d11a7-08ce-04e4-c769-330ebbee183d">The mass fraction of extraneous matter and defective kernels in husked and milled rice, whether or not parboiled, determined in accordance with <xref ref-type="app" rid="sec_A">Annex A</xref>, shall not be greater than the values specified in <xref ref-type="table" rid="table1">Table 1</xref>.</p>
           <non-normative-note>
             <label>NOTE</label>
             <p id="_8b3c079f-3be6-3ee5-de97-b12d1556a110">Lower mass fractions of moisture are sometimes needed for certain destinations depending on the climate, duration of transport and storage. For further details, see <xref ref-type="bibr" rid="ISO6322-1">ISO 6322-1</xref>, <xref ref-type="bibr" rid="ISO6322-2">ISO 6322-2</xref> and <xref ref-type="bibr" rid="ISO6322-3">ISO 6322-3</xref>.</p>
           </non-normative-note>
         </sec>
-        <sec id="_d5f76d83-c0e5-a6f1-6128-57d3a50e2edf">
+        <sec id="_2b0ede87-270d-065c-1317-d1351fcc2c1d">
           <label>4.2.2</label>
           <p id="_f805e9d9-f7bd-d127-8a24-c153de14ffab">The defect tolerance for the categories considered, and determined in accordance with the method given in <xref ref-type="app" rid="sec_A">Annex A</xref>, shall not exceed the limits given in <xref ref-type="table" rid="table1">Table 1</xref>.</p>
           <table-wrap id="table1">
@@ -430,7 +430,7 @@
                 <tr>
                   <th>Defect</th>
                   <th>Maximum permissible mass fraction of defects in husked rice
-<inline-formula><mml:math><mml:mstyle displaystyle="false"><mml:msub><mml:mi>w</mml:mi><mml:mrow><mml:mo rspace="thickmathspace"></mml:mo><mml:mi>max</mml:mi></mml:mrow></mml:msub></mml:mstyle></mml:math></inline-formula></th>
+<inline-formula><mml:math displaystyle="false"><mml:msub><mml:mi>w</mml:mi><mml:mrow><mml:mo rspace="0.2778em"></mml:mo><mml:mi>max</mml:mi></mml:mrow></mml:msub></mml:math></inline-formula></th>
                 </tr>
                 <tr>
                   <th>in husked rice</th>
@@ -575,7 +575,7 @@
       <title>Sampling</title>
       <p id="_0d1afb3a-2cdf-f79a-1ef2-696c7d317263">Sampling shall be carried out in accordance with <std type="dated"><std-ref type="dated">ISO 24333:2009</std-ref><std-id std-id-link-type="urn" std-id-type="dated">urn:iso:std:iso:24333:stage-90.92</std-id></std>,  Article 5</p>
     </sec>
-    <sec id="_71cb56fc-e172-2e68-8d1b-a4e27172745d">
+    <sec id="_26979831-de88-34f7-d007-73438f446e34">
       <label>6</label>
       <title>Test methods</title>
       <sec id="_1bc21869-b02e-a448-9186-58f4850156e8">
@@ -591,28 +591,28 @@
       <sec id="_262e8fe5-9ade-e3c2-981f-bd39b3bdca2f">
         <label>6.3</label>
         <title>Nitrogen content and crude protein content</title>
-        <p id="_fd472464-cfe9-3e77-4712-eb2bad67b261">Determine the nitrogen content and crude protein content in accordance with either <xref ref-type="bibr" rid="ISO16634">ISO 16634:—,  Article 9</xref><fn id="_13c135e9-7240-1bc4-0c68-d76353a2d84f"><label>5</label><p>5)Under preparation. (Stage at the time of publication ISO/DIS 16634)</p></fn>, or <std type="dated"><std-ref type="dated">ISO 20483:2013</std-ref><std-id std-id-link-type="urn" std-id-type="dated">urn:iso:std:iso:20483:stage-90.93</std-id></std>. For details on the determination of protein content using the Kjeldahl method, see Reference Référence <xref ref-type="bibr" rid="ref12">[10]</xref> in the Bibliography. For details concerning the use of the Dumas method, see References Référence <xref ref-type="bibr" rid="ref10">[15]</xref> and Référence <xref ref-type="bibr" rid="ref16">[16]</xref>.</p>
+        <p id="_fd472464-cfe9-3e77-4712-eb2bad67b261">Determine the nitrogen content and crude protein content in accordance with either <xref ref-type="bibr" rid="ISO16634">ISO 16634:—,  Article 9</xref><fn id="_13c135e9-7240-1bc4-0c68-d76353a2d84f"><label>5</label><p>5) Under preparation. (Stage at the time of publication ISO/DIS 16634)</p></fn>, or <std type="dated"><std-ref type="dated">ISO 20483:2013</std-ref><std-id std-id-link-type="urn" std-id-type="dated">urn:iso:std:iso:20483:stage-90.93</std-id></std>. For details on the determination of protein content using the Kjeldahl method, see Reference Référence <xref ref-type="bibr" rid="ref12">[10]</xref> in the Bibliography. For details concerning the use of the Dumas method, see References Référence <xref ref-type="bibr" rid="ref10">[15]</xref> and Référence <xref ref-type="bibr" rid="ref16">[16]</xref>.</p>
         <p id="_1e3ccb0a-5890-aaae-100a-6a260839d93c">Calculate the crude protein content of the dry product by multiplying the value of the nitrogen content by the conversion factor specified in <std type="dated"><std-ref type="dated">ISO 20483:2013</std-ref><std-id std-id-link-type="urn" std-id-type="dated">urn:iso:std:iso:20483:stage-90.93</std-id></std>,  Annexe C and Table C.1, that is adapted to the type of cereals or pulses Référence <sup></sup>Référence <sup></sup> and to their use.</p>
       </sec>
-      <sec id="_6c9ccfbd-04a1-5f51-1205-eb10e34a3326">
+      <sec id="_e64bfb34-a254-b2b0-9062-2096a8cab868">
         <label>6.4</label>
         <title>Gelatinization time</title>
-        <p id="_6ba2b76d-00b4-3340-38fc-9a8c0ad2764f">Determine the gelatinization time, <inline-formula><mml:math><mml:mstyle displaystyle="false"><mml:msub><mml:mi>t</mml:mi><mml:mn>90</mml:mn></mml:msub></mml:mstyle></mml:math></inline-formula>, for rice kernels during cooking. An example of a typical curve is given in <xref ref-type="fig" rid="fig_2">Figure C.1</xref>. Three typical stages of gelatinization are shown in <xref ref-type="fig" rid="fig_3">Figure C.2</xref>.</p>
+        <p id="_8c6a5c9f-a772-fd9d-04f9-9a12b9fdbe99">Determine the gelatinization time, <inline-formula><mml:math displaystyle="false"><mml:msub><mml:mi>t</mml:mi><mml:mn>90</mml:mn></mml:msub></mml:math></inline-formula>, for rice kernels during cooking. An example of a typical curve is given in <xref ref-type="fig" rid="fig_2">Figure C.1</xref>. Three typical stages of gelatinization are shown in <xref ref-type="fig" rid="fig_3">Figure C.2</xref>.</p>
         <p id="_a14c60b7-41ad-d101-50d6-30b316d2640b">Report the results as specified in <xref ref-type="sec" rid="clause7">Clause 7</xref>.</p>
       </sec>
-      <sec id="_60141726-1c72-78df-f70b-6eaf7c0081ae">
+      <sec id="_24d490da-1d35-39e0-5181-718bc48a0aae">
         <label>6.5</label>
         <title>Husked rice yield</title>
         <sec id="_4df15db5-f815-3fd8-6922-2a930087c60c">
           <label>6.5.1</label>
           <title>Determination</title>
-          <non-normative-note>
-            <label>CAUTION</label>
+          <non-normative-note content-type="warning">
+            <label>WARNING</label>
             <p id="_8d79b732-f261-f21c-77cd-8eb78889b594">Only use paddy or parboiled rice for the determination of husked rice yield.</p>
           </non-normative-note>
           <p id="_20dd0870-2ac3-cf23-fca7-96786831041b">Determine the husked rice yield in accordance with <std type="undated"><std-ref type="undated">ISO 6646</std-ref><std-id std-id-link-type="urn" std-id-type="undated">urn:iso:std:iso:6646:stage-90.93</std-id></std>.</p>
         </sec>
-        <sec id="_2be8095d-654b-f54f-a88f-ba2680501801">
+        <sec id="_f6eabdf0-513a-ceb9-05c9-ac2c6551bb4e">
           <label>6.5.2</label>
           <title>Precision</title>
           <sec id="_1394e2c3-70e8-5b01-1317-2f3b0ba0e89d">
@@ -620,35 +620,31 @@
             <title>Interlaboratory test</title>
             <p id="_f21b05fc-8302-753c-a3a8-93508d71e17a">The results of an interlaboratory test are given in <xref ref-type="app" rid="sec_D">Annex D</xref> for information</p>
           </sec>
-          <sec id="_579f5b2c-751e-3593-b1a7-35c0f92a71e0">
+          <sec id="_1c8d5cfe-9f6e-d5d2-02e2-cc82c800f558">
             <label>6.5.2.2</label>
             <title>Repeatability</title>
-            <p id="_702de51c-c512-5a0c-b8d2-708525795d77">The absolute difference between two independent single test results, obtained using the same method on identical test material in the same laboratory by the same operator using the same equipment within a short interval of time, shall not exceed the arithmetic mean of the values for <inline-formula><mml:math><mml:mstyle displaystyle="false"><mml:mi>r</mml:mi></mml:mstyle></mml:math></inline-formula> obtained from the interlaboratory study for husked rice in more than 5 % of cases:</p>
-            <disp-formula id="_a775f843-7baa-74cf-9a5d-6344e0d888b9">
+            <p id="_c09d6226-be20-5fcb-0351-e79747a12391">The absolute difference between two independent single test results, obtained using the same method on identical test material in the same laboratory by the same operator using the same equipment within a short interval of time, shall not exceed the arithmetic mean of the values for <inline-formula><mml:math displaystyle="false"><mml:mi>r</mml:mi></mml:math></inline-formula> obtained from the interlaboratory study for husked rice in more than 5 % of cases:</p>
+            <disp-formula id="_0ae68bf4-c950-9613-5105-8e1033dca09f">
               <label>(1)</label>
-              <mml:math>
-                <mml:mstyle displaystyle="true">
-                  <mml:mi>r</mml:mi>
-                  <mml:mo>=</mml:mo>
-                  <mml:mn>1</mml:mn>
-                  <mml:mi>%</mml:mi>
-                </mml:mstyle>
+              <mml:math displaystyle="true">
+                <mml:mi>r</mml:mi>
+                <mml:mo>=</mml:mo>
+                <mml:mn>1</mml:mn>
+                <mml:mi>%</mml:mi>
               </mml:math>
             </disp-formula>
           </sec>
-          <sec id="_994e1552-045f-ca34-8e33-04226e36bdac">
+          <sec id="_f784a244-accb-e6b2-ac8d-b36ef8fe6356">
             <label>6.5.2.3</label>
             <title>Reproducibility</title>
-            <p id="_e90e6279-cbaf-bf9f-3532-29d76934ae40">The absolute difference between two single test results, obtained using the same method on identical test material in different laboratories by different operators using different equipment, shall not exceed the arithmetic mean of the values for <inline-formula><mml:math><mml:mstyle displaystyle="false"><mml:mi>R</mml:mi></mml:mstyle></mml:math></inline-formula> obtained from the interlaboratory study in more than 5 % of cases:</p>
-            <disp-formula id="_65e1a3ef-2ef2-adb9-ff46-37264554c6ea">
+            <p id="_25a2f6cc-505f-53be-1292-2c3408832d21">The absolute difference between two single test results, obtained using the same method on identical test material in different laboratories by different operators using different equipment, shall not exceed the arithmetic mean of the values for <inline-formula><mml:math displaystyle="false"><mml:mi>R</mml:mi></mml:math></inline-formula> obtained from the interlaboratory study in more than 5 % of cases:</p>
+            <disp-formula id="_65d99919-b943-59ee-3b66-5891e56b316c">
               <label>(2)</label>
-              <mml:math>
-                <mml:mstyle displaystyle="true">
-                  <mml:mi>R</mml:mi>
-                  <mml:mo>=</mml:mo>
-                  <mml:mn>3</mml:mn>
-                  <mml:mi>%</mml:mi>
-                </mml:mstyle>
+              <mml:math displaystyle="true">
+                <mml:mi>R</mml:mi>
+                <mml:mo>=</mml:mo>
+                <mml:mn>3</mml:mn>
+                <mml:mi>%</mml:mi>
               </mml:math>
             </disp-formula>
           </sec>
@@ -660,35 +656,35 @@
       <title>Test report</title>
       <p id="_4769478e-e607-a5a9-e382-8bed770bb5ec">For each test method, the test report shall specify the following:</p>
       <list list-type="alpha-lower">
-        <list-item>
+        <list-item id="_b5247e17-67ea-94da-c75f-2cd3b849b54c">
           <label>a)</label>
           <p id="_c6fea1a8-9ffd-6847-c478-af58d8b4203f">all information necessary for the complete identification of the sample;</p>
         </list-item>
-        <list-item>
+        <list-item id="_d234a438-466a-c224-3b1f-3a1df48d11b0">
           <label>b)</label>
           <p id="_380f8a13-ccbe-b928-e8eb-3a9be412fe12">a reference to this document (i.e. ISO 17301-1);</p>
         </list-item>
-        <list-item>
+        <list-item id="_786e0cff-d7b9-1aab-c3aa-ec537f85a745">
           <label>c)</label>
           <p id="_7c5b8b23-4a40-85fc-5b0d-4b5358b84608">the sampling method used;</p>
         </list-item>
-        <list-item>
+        <list-item id="_926ea8ab-e528-fd75-c98f-669e29fb45f8">
           <label>d)</label>
           <p id="_37ae48eb-68bc-16a6-acc6-ead30ea4c801">the test method used;</p>
         </list-item>
-        <list-item>
+        <list-item id="_755eb2ff-edf6-5702-57cd-d7f20524007c">
           <label>e)</label>
           <p id="_52eb5767-23dd-56dc-189a-a7f7b77fdf3b">the test result(s) obtained or, if the repeatability has been checked, the final quoted result obtained;</p>
         </list-item>
-        <list-item>
+        <list-item id="_792c36d9-2a6e-a187-7200-734e7f3968ba">
           <label>f)</label>
           <p id="_278c159f-e1d3-f358-c677-4b0c38b978e1">all operating details not specified in this document, or regarded as optional, together with details of any incidents which may have influenced the test result(s);</p>
         </list-item>
-        <list-item>
+        <list-item id="_5b6743a4-7f56-1c17-e40a-727e0657e25f">
           <label>g)</label>
           <p id="_d173bc21-c02a-bff9-2689-9b948e4d212d">any unusual features (anomalies) observed during the test;</p>
         </list-item>
-        <list-item>
+        <list-item id="_10337ac9-c2b1-a875-108f-444af7ebf29a">
           <label>h)</label>
           <p id="_b4d0d862-48f8-6cbc-b4d9-bdd568844524">the date of the test.</p>
         </list-item>
@@ -781,27 +777,25 @@
           <p id="_346e5c44-3e58-0970-8f78-28a3ac752ded">Weigh, to the nearest 0,1 g, one of the test samples obtained in accordance with <xref ref-type="sec" rid="AnnexA-4-1">A.4.1</xref> and separate the different defects into the bowls (<xref ref-type="sec" rid="AnnexA-2-6">A.2.6</xref>). When a kernel has several defects, classify it in the defect category for which the maximum permissible value is the lowest (see <xref ref-type="table" rid="table1">Table 1</xref>).</p>
           <p id="_15559154-025b-bb8c-674d-4cf760f70599">Weigh, to the nearest 0,01 g, the fractions so obtained.</p>
         </sec>
-        <sec id="_8c633381-7abb-a958-c88c-6c8c17c86a93">
+        <sec id="_e8410753-1d44-1697-268d-e95c4eb6c377">
           <label>A.6</label>
           <title>Calculation</title>
           <p id="_9556446c-4e01-2cf5-c119-aacc8816d2a9">Express the mass fraction of each defect using <xref ref-type="disp-formula" rid="formulaA-1">Equation (A.1)</xref>:</p>
           <disp-formula id="formulaA-1">
             <label>(A.1)</label>
-            <mml:math>
-              <mml:mstyle displaystyle="true">
-                <mml:mi>w</mml:mi>
-                <mml:mo>=</mml:mo>
-                <mml:mfrac>
-                  <mml:msub>
-                    <mml:mi>m</mml:mi>
-                    <mml:mi>D</mml:mi>
-                  </mml:msub>
-                  <mml:msub>
-                    <mml:mi>m</mml:mi>
-                    <mml:mi>s</mml:mi>
-                  </mml:msub>
-                </mml:mfrac>
-              </mml:mstyle>
+            <mml:math displaystyle="true">
+              <mml:mi>w</mml:mi>
+              <mml:mo>=</mml:mo>
+              <mml:mfrac>
+                <mml:msub>
+                  <mml:mi>m</mml:mi>
+                  <mml:mi>D</mml:mi>
+                </mml:msub>
+                <mml:msub>
+                  <mml:mi>m</mml:mi>
+                  <mml:mi>s</mml:mi>
+                </mml:msub>
+              </mml:mfrac>
             </mml:math>
           </disp-formula>
         </sec>
@@ -819,7 +813,7 @@
           <title>Principle</title>
           <p id="_c46b5a80-734c-aa9d-a45b-2c7520908959">Waxy rice kernels have a reddish brown colour when stained in an iodine solution, while non-waxy rice kernels show a dark blue colour.</p>
         </sec>
-        <sec id="_9187d98b-81fb-1f3e-fba7-855c253e8c1b">
+        <sec id="_24c0d9a4-13f8-ea2b-2bd0-3827794e1744">
           <label>B.2</label>
           <title>Apparatus</title>
           <p id="_0c0158c8-0adc-cfa7-5b46-61a31758a2ec">The usual laboratory apparatus and, in particular, the following.</p>
@@ -841,7 +835,7 @@
           <sec id="AnnexB-2-4">
             <label>B.2.4</label>
             <title>Wire sieve,</title>
-            <p id="_9c062275-689a-8d48-b2ca-4ad5a4f4e2e6">with long rounded apertures of (1 mm <inline-formula><mml:math><mml:mstyle displaystyle="false"><mml:mrow><mml:mo></mml:mo><mml:mtable columnalign="left"><mml:mtr><mml:mtd><mml:mo>+</mml:mo><mml:mn>0,02</mml:mn></mml:mtd></mml:mtr><mml:mtr><mml:mtd><mml:mn>0</mml:mn></mml:mtd></mml:mtr></mml:mtable><mml:mo></mml:mo></mml:mrow></mml:mstyle></mml:math></inline-formula> mm) × (20 mm <inline-formula><mml:math><mml:mstyle displaystyle="false"><mml:mrow><mml:mo></mml:mo><mml:mtable columnalign="left"><mml:mtr><mml:mtd><mml:mo>+</mml:mo><mml:mn>2</mml:mn></mml:mtd></mml:mtr><mml:mtr><mml:mtd><mml:mo>−</mml:mo><mml:mn>1</mml:mn></mml:mtd></mml:mtr></mml:mtable><mml:mo></mml:mo></mml:mrow></mml:mstyle></mml:math></inline-formula> mm).</p>
+            <p id="_cc4135cb-26e5-edc9-8cd5-686da1d0c3cd">with long rounded apertures of (1 mm <inline-formula><mml:math displaystyle="false"><mml:mrow><mml:mo></mml:mo><mml:mtable columnalign="left"><mml:mtr><mml:mtd><mml:mo>+</mml:mo><mml:mn>0,02</mml:mn></mml:mtd></mml:mtr><mml:mtr><mml:mtd><mml:mn>0</mml:mn></mml:mtd></mml:mtr></mml:mtable><mml:mo></mml:mo></mml:mrow></mml:math></inline-formula> mm) × (20 mm <inline-formula><mml:math displaystyle="false"><mml:mrow><mml:mo></mml:mo><mml:mtable columnalign="left"><mml:mtr><mml:mtd><mml:mo>+</mml:mo><mml:mn>2</mml:mn></mml:mtd></mml:mtr><mml:mtr><mml:mtd><mml:mo>−</mml:mo><mml:mn>1</mml:mn></mml:mtd></mml:mtr></mml:mtable><mml:mo></mml:mo></mml:mrow></mml:math></inline-formula> mm).</p>
           </sec>
           <sec id="AnnexB-2-5">
             <label>B.2.5</label>
@@ -859,7 +853,7 @@
         <sec id="_2d52366e-36b1-8286-d47b-ea70833f8071">
           <label>B.3</label>
           <title>Reagents</title>
-          <non-normative-note>
+          <non-normative-note content-type="warning">
             <label>WARNING</label>
             <p id="_b8fc6086-0ceb-d138-70ce-6deebb0360ec">Direct contact of iodine with skin can cause lesions so care should be taken in handling iodine. Iodine vapour is very irritating to eyes and mucous membranes.</p>
           </non-normative-note>
@@ -871,7 +865,7 @@
           <sec id="AnnexB-3-2">
             <label>B.3.2</label>
             <title>Iodine stock solution,</title>
-            <p id="_b88191a4-92c7-6671-7e46-f7b6dc3d5874">containing a mass fraction of 4,1 % iodine and 6,3 % potassium iodide in deionized water such as Lugols.<fn id="_24c2c962-296c-05c0-8989-5839d32bc379"><label>6</label><p>6)Lugols is an example of a suitable product available commercially. This information is given for the convenience of users of this document and does not constitute an endorsement by ISO of this product.</p></fn></p>
+            <p id="_b88191a4-92c7-6671-7e46-f7b6dc3d5874">containing a mass fraction of 4,1 % iodine and 6,3 % potassium iodide in deionized water such as Lugols.<fn id="_24c2c962-296c-05c0-8989-5839d32bc379"><label>6</label><p>6) Lugols is an example of a suitable product available commercially. This information is given for the convenience of users of this document and does not constitute an endorsement by ISO of this product.</p></fn></p>
           </sec>
           <sec id="AnnexB-3-3">
             <label>B.3.3</label>
@@ -885,7 +879,7 @@
           <title>Sampling</title>
           <p id="_060f4663-ea13-c561-e713-3a3c80154b2d">Sampling shall be carried out in accordance with <xref ref-type="sec" rid="clause5">Clause 5</xref>.</p>
         </sec>
-        <sec id="_08a52d9b-633f-70bf-7b2c-67f5278b0ad8">
+        <sec id="_8f917001-3250-d9c3-fef0-4ec0ada7b9d3">
           <label>B.5</label>
           <title>Determination</title>
           <sec id="_45def8a1-f00e-2103-e430-954d98d7bf2a">
@@ -904,48 +898,46 @@
             <label>B.5.4</label>
             <p id="_52e73dcb-fc57-4336-a618-af0452ed32fe">Pour the stained kernels into a bowl (<xref ref-type="sec" rid="AnnexB-2-3">B.2.3</xref>). Using tweezers or forceps (<xref ref-type="sec" rid="AnnexB-2-6">B.2.6</xref>), separate the reddish brown kernels of waxy rice from the dark blue kernels of non-waxy rice.</p>
           </sec>
-          <sec id="_7e950e7a-28a5-6455-a189-fd3f9ff0520e">
+          <sec id="_8d949c83-2884-5fd0-1067-e93afc5e53d9">
             <label>B.5.5</label>
-            <p id="_0c102967-eefe-b9b9-a9b5-35ecc54a914f">Weigh the waxy rice portion (<inline-formula><mml:math><mml:mstyle displaystyle="false"><mml:msub><mml:mi>m</mml:mi><mml:mn>1</mml:mn></mml:msub></mml:mstyle></mml:math></inline-formula>) and the non-waxy rice portion (<inline-formula><mml:math><mml:mstyle displaystyle="false"><mml:msub><mml:mi>m</mml:mi><mml:mn>2</mml:mn></mml:msub></mml:mstyle></mml:math></inline-formula>) to the nearest 0,1 g.</p>
+            <p id="_d846b0cd-b774-c7c0-967d-f0bebcf12edb">Weigh the waxy rice portion (<inline-formula><mml:math displaystyle="false"><mml:msub><mml:mi>m</mml:mi><mml:mn>1</mml:mn></mml:msub></mml:math></inline-formula>) and the non-waxy rice portion (<inline-formula><mml:math displaystyle="false"><mml:msub><mml:mi>m</mml:mi><mml:mn>2</mml:mn></mml:msub></mml:math></inline-formula>) to the nearest 0,1 g.</p>
           </sec>
         </sec>
-        <sec id="_9582295c-7e67-63b3-40d4-493f8c6de195">
+        <sec id="_34fabe5d-874b-b9de-1ebd-0a02e1c88514">
           <label>B.6</label>
           <title>Calculation</title>
-          <p id="_1aca552c-9eb4-e78c-3d7b-852ad2e271f1">Calculate the mass fraction, expressed as a percentage, of the waxy rice, <inline-formula><mml:math><mml:mstyle displaystyle="false"><mml:msub><mml:mi>w</mml:mi><mml:mrow><mml:mi>w</mml:mi><mml:mi>a</mml:mi><mml:mi>x</mml:mi></mml:mrow></mml:msub></mml:mstyle></mml:math></inline-formula>, using <xref ref-type="disp-formula" rid="formulaB-1">Equation (B.1)</xref>:</p>
+          <p id="_d2808abd-0e85-37e0-eced-b06969d8e246">Calculate the mass fraction, expressed as a percentage, of the waxy rice, <inline-formula><mml:math displaystyle="false"><mml:msub><mml:mi>w</mml:mi><mml:mrow><mml:mi>w</mml:mi><mml:mi>a</mml:mi><mml:mi>x</mml:mi></mml:mrow></mml:msub></mml:math></inline-formula>, using <xref ref-type="disp-formula" rid="formulaB-1">Equation (B.1)</xref>:</p>
           <disp-formula id="formulaB-1">
             <label>(B.1)</label>
-            <mml:math>
-              <mml:mstyle displaystyle="true">
-                <mml:msub>
+            <mml:math displaystyle="true">
+              <mml:msub>
+                <mml:mi>w</mml:mi>
+                <mml:mrow>
                   <mml:mi>w</mml:mi>
-                  <mml:mrow>
-                    <mml:mi>w</mml:mi>
-                    <mml:mi>a</mml:mi>
-                    <mml:mi>x</mml:mi>
-                  </mml:mrow>
+                  <mml:mi>a</mml:mi>
+                  <mml:mi>x</mml:mi>
+                </mml:mrow>
+              </mml:msub>
+              <mml:mo>=</mml:mo>
+              <mml:mfrac>
+                <mml:msub>
+                  <mml:mi>m</mml:mi>
+                  <mml:mn>1</mml:mn>
                 </mml:msub>
-                <mml:mo>=</mml:mo>
-                <mml:mfrac>
+                <mml:mrow>
                   <mml:msub>
                     <mml:mi>m</mml:mi>
                     <mml:mn>1</mml:mn>
                   </mml:msub>
-                  <mml:mrow>
-                    <mml:msub>
-                      <mml:mi>m</mml:mi>
-                      <mml:mn>1</mml:mn>
-                    </mml:msub>
-                    <mml:mo>+</mml:mo>
-                    <mml:msub>
-                      <mml:mi>m</mml:mi>
-                      <mml:mn>2</mml:mn>
-                    </mml:msub>
-                  </mml:mrow>
-                </mml:mfrac>
-                <mml:mo>×</mml:mo>
-                <mml:mn>100</mml:mn>
-              </mml:mstyle>
+                  <mml:mo>+</mml:mo>
+                  <mml:msub>
+                    <mml:mi>m</mml:mi>
+                    <mml:mn>2</mml:mn>
+                  </mml:msub>
+                </mml:mrow>
+              </mml:mfrac>
+              <mml:mo>×</mml:mo>
+              <mml:mn>100</mml:mn>
             </mml:math>
           </disp-formula>
         </sec>
@@ -991,7 +983,7 @@
       <app id="sec_D" content-type="informative">
         <label>Annex D</label>
         <title>Results of interlaboratory test for husked rice yields</title>
-        <p id="_3c96179c-70c2-1f2d-13ba-cfeb69f8d8b9">An interlaboratory test Référence <xref ref-type="bibr" rid="ref15">[14]</xref> was carried out by the ENR [Rice Research Centre (Italy)] in accordance with <xref ref-type="bibr" rid="ISO5725-1">ISO 5725-1</xref> and <xref ref-type="bibr" rid="ISO5725-2">ISO 5725-2</xref><fn id="_cae36db6-153f-c69d-6610-770b69cf6a2e"><label>3</label><p>3)Withdrawn.</p></fn>, with the participation of 15 laboratories. Each laboratory carried out three determinations on four different types of kernel. The statistical results are shown in <xref ref-type="table" rid="tableD-1">Table D.1</xref>.</p>
+        <p id="_3c96179c-70c2-1f2d-13ba-cfeb69f8d8b9">An interlaboratory test Référence <xref ref-type="bibr" rid="ref15">[14]</xref> was carried out by the ENR [Rice Research Centre (Italy)] in accordance with <xref ref-type="bibr" rid="ISO5725-1">ISO 5725-1</xref> and <xref ref-type="bibr" rid="ISO5725-2">ISO 5725-2</xref><fn id="_cae36db6-153f-c69d-6610-770b69cf6a2e"><label>3</label><p>3) Withdrawn.</p></fn>, with the participation of 15 laboratories. Each laboratory carried out three determinations on four different types of kernel. The statistical results are shown in <xref ref-type="table" rid="tableD-1">Table D.1</xref>.</p>
         <table-wrap id="tableD-1">
           <label>Table D.1</label>
           <caption>
@@ -1026,7 +1018,7 @@
                 <td>77,7</td>
               </tr>
               <tr>
-                <td>Standard deviation of repeatability, <inline-formula><mml:math><mml:mstyle displaystyle="false"><mml:msub><mml:mi>s</mml:mi><mml:mi>r</mml:mi></mml:msub></mml:mstyle></mml:math></inline-formula>, g/100 g</td>
+                <td>Standard deviation of repeatability, <inline-formula><mml:math displaystyle="false"><mml:msub><mml:mi>s</mml:mi><mml:mi>r</mml:mi></mml:msub></mml:math></inline-formula>, g/100 g</td>
                 <td>0,41</td>
                 <td>0,15</td>
                 <td>0,31</td>
@@ -1040,14 +1032,14 @@
                 <td>0,7</td>
               </tr>
               <tr>
-                <td>Repeatability limit, <inline-formula><mml:math><mml:mstyle displaystyle="false"><mml:mi>r</mml:mi></mml:mstyle></mml:math></inline-formula> (= 2,83 <inline-formula><mml:math><mml:mstyle displaystyle="false"><mml:msub><mml:mi>s</mml:mi><mml:mi>r</mml:mi></mml:msub></mml:mstyle></mml:math></inline-formula>)</td>
+                <td>Repeatability limit, <inline-formula><mml:math displaystyle="false"><mml:mi>r</mml:mi></mml:math></inline-formula> (= 2,83 <inline-formula><mml:math displaystyle="false"><mml:msub><mml:mi>s</mml:mi><mml:mi>r</mml:mi></mml:msub></mml:math></inline-formula>)</td>
                 <td>1,16</td>
                 <td>0,42</td>
                 <td>0,88</td>
                 <td>1,50</td>
               </tr>
               <tr>
-                <td>Standard deviation of reproducibility, <inline-formula><mml:math><mml:mstyle displaystyle="false"><mml:msub><mml:mi>s</mml:mi><mml:mi>R</mml:mi></mml:msub></mml:mstyle></mml:math></inline-formula>, g/100 g</td>
+                <td>Standard deviation of reproducibility, <inline-formula><mml:math displaystyle="false"><mml:msub><mml:mi>s</mml:mi><mml:mi>R</mml:mi></mml:msub></mml:math></inline-formula>, g/100 g</td>
                 <td>1,02</td>
                 <td>0,20</td>
                 <td>0,80</td>
@@ -1061,7 +1053,7 @@
                 <td>2,7</td>
               </tr>
               <tr>
-                <td>Reproducibility limit, <inline-formula><mml:math><mml:mstyle displaystyle="false"><mml:mi>R</mml:mi></mml:mstyle></mml:math></inline-formula> (= 2,83 <inline-formula><mml:math><mml:mstyle displaystyle="false"><mml:msub><mml:mi>s</mml:mi><mml:mi>R</mml:mi></mml:msub></mml:mstyle></mml:math></inline-formula>)</td>
+                <td>Reproducibility limit, <inline-formula><mml:math displaystyle="false"><mml:mi>R</mml:mi></mml:math></inline-formula> (= 2,83 <inline-formula><mml:math displaystyle="false"><mml:msub><mml:mi>s</mml:mi><mml:mi>R</mml:mi></mml:msub></mml:math></inline-formula>)</td>
                 <td>2,89</td>
                 <td>0,57</td>
                 <td>2,26</td>
@@ -1087,82 +1079,82 @@
       <title>Bibliography</title>
       <ref id="ISO3696">
         <label>[1]</label>
-        <mixed-citation>ISO 3696, Water for analytical laboratory use — Specification and test methods.</mixed-citation>
+        <mixed-citation>ISO 3696, Water for analytical laboratory use — Specification and test methods</mixed-citation>
         <std type="undated">
           <std-ref type="undated">ISO 3696</std-ref>
-          <title>Water for analytical laboratory use — Specification and test methods.</title>
+          <title>Water for analytical laboratory use — Specification and test methods</title>
           <std-id std-id-link-type="urn" std-id-type="undated">urn:iso:std:iso:3696:stage-90.93</std-id>
         </std>
       </ref>
       <ref id="ISO5725-1">
         <label>[2]</label>
-        <mixed-citation>ISO 5725-1, Accuracy (trueness and precision) of measurement methods and results — Part 1: General principles and definitions.</mixed-citation>
+        <mixed-citation>ISO 5725-1, Accuracy (trueness and precision) of measurement methods and results — Part 1: General principles and definitions</mixed-citation>
         <std type="undated">
           <std-ref type="undated">ISO 5725-1</std-ref>
-          <title>Accuracy (trueness and precision) of measurement methods and results — Part 1: General principles and definitions.</title>
+          <title>Accuracy (trueness and precision) of measurement methods and results — Part 1: General principles and definitions</title>
           <std-id std-id-link-type="urn" std-id-type="undated">urn:iso:std:iso:5725:-1:stage-95.99</std-id>
         </std>
       </ref>
       <ref id="ISO5725-2">
         <label>[3]</label>
-        <mixed-citation>ISO 5725-2, Accuracy (trueness and precision) of measurement methods and results — Part 2: Basic method for the determination of repeatability and reproducibility of a standard measurement method.</mixed-citation>
+        <mixed-citation>ISO 5725-2, Accuracy (trueness and precision) of measurement methods and results — Part 2: Basic method for the determination of repeatability and reproducibility of a standard measurement method</mixed-citation>
         <std type="undated">
           <std-ref type="undated">ISO 5725-2</std-ref>
-          <title>Accuracy (trueness and precision) of measurement methods and results — Part 2: Basic method for the determination of repeatability and reproducibility of a standard measurement method.</title>
+          <title>Accuracy (trueness and precision) of measurement methods and results — Part 2: Basic method for the determination of repeatability and reproducibility of a standard measurement method</title>
           <std-id std-id-link-type="urn" std-id-type="undated">urn:iso:std:iso:5725:-2:stage-95.99</std-id>
         </std>
       </ref>
       <ref id="ISO6322-1">
         <label>[4]</label>
-        <mixed-citation>ISO 6322-1, Storage of cereals and pulses — Part 1: General recommendations for the keeping of cereals.</mixed-citation>
+        <mixed-citation>ISO 6322-1, Storage of cereals and pulses — Part 1: General recommendations for the keeping of cereals</mixed-citation>
         <std type="undated">
           <std-ref type="undated">ISO 6322-1</std-ref>
-          <title>Storage of cereals and pulses — Part 1: General recommendations for the keeping of cereals.</title>
+          <title>Storage of cereals and pulses — Part 1: General recommendations for the keeping of cereals</title>
           <std-id std-id-link-type="urn" std-id-type="undated">urn:iso:std:iso:6322:-1:stage-90.92</std-id>
         </std>
       </ref>
       <ref id="ISO6322-2">
         <label>[5]</label>
-        <mixed-citation>ISO 6322-2, Storage of cereals and pulses — Part 2: Practical recommendations.</mixed-citation>
+        <mixed-citation>ISO 6322-2, Storage of cereals and pulses — Part 2: Practical recommendations</mixed-citation>
         <std type="undated">
           <std-ref type="undated">ISO 6322-2</std-ref>
-          <title>Storage of cereals and pulses — Part 2: Practical recommendations.</title>
+          <title>Storage of cereals and pulses — Part 2: Practical recommendations</title>
           <std-id std-id-link-type="urn" std-id-type="undated">urn:iso:std:iso:6322:-2:stage-90.93</std-id>
         </std>
       </ref>
       <ref id="ISO6322-3">
         <label>[6]</label>
-        <mixed-citation>ISO 6322-3, Storage of cereals and pulses — Part 3: Control of attack by pests.</mixed-citation>
+        <mixed-citation>ISO 6322-3, Storage of cereals and pulses — Part 3: Control of attack by pests</mixed-citation>
         <std type="undated">
           <std-ref type="undated">ISO 6322-3</std-ref>
-          <title>Storage of cereals and pulses — Part 3: Control of attack by pests.</title>
+          <title>Storage of cereals and pulses — Part 3: Control of attack by pests</title>
           <std-id std-id-link-type="urn" std-id-type="undated">urn:iso:std:iso:6322:-3:stage-90.93</std-id>
         </std>
       </ref>
       <ref id="ISO7301">
         <label>[7]</label>
-        <mixed-citation>ISO 7301:2011, Rice — Specification.</mixed-citation>
+        <mixed-citation>ISO 7301:2011, Rice — Specification</mixed-citation>
         <std type="dated">
           <std-ref type="dated">ISO 7301:2011</std-ref>
-          <title>Rice — Specification.</title>
+          <title>Rice — Specification</title>
           <std-id std-id-link-type="urn" std-id-type="dated">urn:iso:std:iso:7301:stage-95.99</std-id>
         </std>
       </ref>
       <ref id="ISO14864">
         <label>[8]</label>
-        <mixed-citation>ISO 14864:1998, Rice — Evaluation of gelatinization time of kernels during cooking.</mixed-citation>
+        <mixed-citation>ISO 14864:1998, Rice — Evaluation of gelatinization time of kernels during cooking</mixed-citation>
         <std type="dated">
           <std-ref type="dated">ISO 14864:1998</std-ref>
-          <title>Rice — Evaluation of gelatinization time of kernels during cooking.</title>
+          <title>Rice — Evaluation of gelatinization time of kernels during cooking</title>
           <std-id std-id-link-type="urn" std-id-type="dated">urn:iso:std:iso:14864:stage-90.93</std-id>
         </std>
       </ref>
       <ref id="IEC61010-2">
         <label>[9]</label>
-        <mixed-citation>IEC 61010-2, Safety requirements for electric equipment for measurement, control, and laboratory use — Part 2: Particular requirements for laboratory equipment for the heating of material.</mixed-citation>
+        <mixed-citation>IEC 61010-2, Safety requirements for electric equipment for measurement, control, and laboratory use — Part 2: Particular requirements for laboratory equipment for the heating of material</mixed-citation>
         <std type="undated">
           <std-ref type="undated">IEC 61010-2</std-ref>
-          <title>Safety requirements for electric equipment for measurement, control, and laboratory use — Part 2: Particular requirements for laboratory equipment for the heating of material.</title>
+          <title>Safety requirements for electric equipment for measurement, control, and laboratory use — Part 2: Particular requirements for laboratory equipment for the heating of material</title>
         </std>
       </ref>
       <ref id="ref12">
