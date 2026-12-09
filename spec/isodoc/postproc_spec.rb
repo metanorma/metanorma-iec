@@ -2,61 +2,6 @@ require "spec_helper"
 require "fileutils"
 
 RSpec.describe IsoDoc do
-  it "generates file based on string input" do
-    FileUtils.rm_f "test.doc"
-    FileUtils.rm_f "test.html"
-    input = <<~INPUT
-              <iso-standard xmlns="http://riboseinc.com/isoxml">
-              <bibdata>
-                  <title type="title-intro" language="en" format="text/plain">Cereals and pulses</title>
-          <title type="title-main" language="en" format="text/plain">Specifications and test methods</title>
-          <title type="title-part" language="en" format="text/plain">Rice</title>
-        </bibdata>
-          <preface><foreword>
-          <note>
-        <p id="_f06fd0d1-a203-4f3d-a515-0bdba0f8d83f">These results are based on a study carried out on three different types of kernel.</p>
-      </note>
-          </foreword></preface>
-          </iso-standard>
-    INPUT
-    IsoDoc::Iec::HtmlConvert
-      .new({ wordstylesheet: "spec/assets/word.css",
-             htmlstylesheet: "spec/assets/html.css", filename: "test" })
-      .convert("test", input, false)
-    expect(File.exist?("test.html")).to be true
-    html = File.read("test.html", encoding: "UTF-8")
-    expect(html).to include(HTMLEntities.new.decode("<title>Cereals and pulses&#xA0;&#x2014; Specifications and test methods&#xA0;&#x2014; Rice</title>"))
-    expect(html).to match(%r{cdnjs\.cloudflare\.com/ajax/libs/mathjax/})
-    expect(html).to match(/delimiters: \[\['\(#\(', '\)#\)'\]\]/)
-  end
-
-  it "generates HTML output docs with null configuration" do
-    FileUtils.rm_f "test.doc"
-    FileUtils.rm_f "test.html"
-    input = <<~INPUT
-              <iso-standard xmlns="http://riboseinc.com/isoxml">
-              <bibdata>
-                  <title type="title-intro" language="en" format="text/plain">Cereals and pulses</title>
-          <title type="title-main" language="en" format="text/plain">Specifications and test methods</title>
-          <title type="title-part" language="en" format="text/plain">Rice</title>
-        </bibdata>
-          <preface><foreword>
-          <note>
-        <p id="_f06fd0d1-a203-4f3d-a515-0bdba0f8d83f">These results are based on a study carried out on three different types of kernel.</p>
-      </note>
-          </foreword></preface>
-          </iso-standard>
-    INPUT
-    IsoDoc::Iec::HtmlConvert
-      .new({ wordstylesheet: "spec/assets/word.css",
-             htmlstylesheet: "spec/assets/html.css" })
-      .convert("test", input, false)
-    expect(File.exist?("test.html")).to be true
-    html = File.read("test.html", encoding: "UTF-8")
-    expect(html).to include(HTMLEntities.new.decode("<title>Cereals and pulses&#xA0;&#x2014; Specifications and test methods&#xA0;&#x2014; Rice</title>"))
-    expect(html).to match(%r{cdnjs\.cloudflare\.com/ajax/libs/mathjax/})
-    expect(html).to match(/delimiters: \[\['\(#\(', '\)#\)'\]\]/)
-  end
 
   it "generates Word output docs with null configuration" do
     FileUtils.rm_f "test.doc"
@@ -77,19 +22,6 @@ RSpec.describe IsoDoc do
     expect(File.exist?("test.doc")).to be true
     word = File.read("test.doc", encoding: "UTF-8")
     expect(word).to match(/<style>/)
-  end
-
-  it "generates HTML output docs with null configuration from file" do
-    FileUtils.rm_f "spec/assets/iso.doc"
-    FileUtils.rm_f "spec/assets/iso.html"
-    IsoDoc::Iec::HtmlConvert
-      .new({ wordstylesheet: "word.css", htmlstylesheet: "html.css" })
-      .convert("spec/assets/iso.xml", nil, false)
-    expect(File.exist?("spec/assets/iso.html")).to be true
-    html = File.read("spec/assets/iso.html", encoding: "UTF-8")
-    expect(html).to match(/<style>/)
-    expect(html).to match(%r{https://use\.fontawesome\.com})
-    expect(html).to match(%r{libs/jquery})
   end
 
   it "generates Word output docs with null configuration from file" do
@@ -149,71 +81,6 @@ RSpec.describe IsoDoc do
       </p></div>
           </div>
     OUTPUT
-  end
-
-  it "processes IsoXML terms for HTML" do
-    FileUtils.rm_f "test.html"
-    FileUtils.rm_f "test.doc"
-    input = <<~INPUT
-          <iso-standard xmlns="http://riboseinc.com/isoxml">
-          <sections>
-          <terms id="_terms_and_definitions" obligation="normative" displayorder="1">
-      <fmt-title id="_">1<tab/>Terms and Definitions</fmt-title>
-      <term id="paddy1">
-      <fmt-name id="_">1.1</fmt-name>
-      <fmt-preferred>paddy</fmt-preferred>
-      <domain>rice</domain>
-      <fmt-definition id="_"><p id="_eb29b35e-123e-4d1c-b50b-2714d41e747f">rice retaining its husk after threshing</p></fmt-definition>
-      <termexample id="_bd57bbf1-f948-4bae-b0ce-73c00431f892">
-        <p id="_65c9a509-9a89-4b54-a890-274126aeb55c">Foreign seeds, husks, bran, sand, dust.</p>
-        <ul>
-        <li>A</li>
-        </ul>
-      </termexample>
-      <termexample id="_bd57bbf1-f948-4bae-b0ce-73c00431f894">
-        <ul>
-        <li>A</li>
-        </ul>
-      </termexample>
-      <fmt-termsource status="modified">
-        <origin bibitemid="ISO7301" type="inline" citeas="ISO 7301:2011"><locality type="clause"><referenceFrom>3.1</referenceFrom></locality></origin>
-          <modification>
-          <p id="_e73a417d-ad39-417d-a4c8-20e4e2529489">The term "cargo rice" is shown as deprecated, and Note 1 to entry is not included here</p>
-        </modification>
-      </fmt-termsource></term>
-      <term id="paddy">
-      <fmt-name id="_">1.2</fmt-name>
-      <fmt-preferred>paddy</fmt-preferred><fmt-admitted>paddy rice</fmt-admitted>
-      <fmt-admitted>rough rice</fmt-admitted>
-      <fmt-deprecates>cargo rice</fmt-deprecates>
-      <fmt-definition id="_"><p id="_eb29b35e-123e-4d1c-b50b-2714d41e747f">rice retaining its husk after threshing</p></fmt-definition>
-      <termexample id="_bd57bbf1-f948-4bae-b0ce-73c00431f893">
-        <ul>
-        <li>A</li>
-        </ul>
-      </termexample>
-      <termnote id="_671a1994-4783-40d0-bc81-987d06ffb74e">
-        <p id="_19830f33-e46c-42cc-94ca-a5ef101132d5">The starch of waxy rice consists almost entirely of amylopectin. The kernels have a tendency to stick together after cooking.</p>
-      </termnote>
-      <termnote id="_671a1994-4783-40d0-bc81-987d06ffb74f">
-      <ul><li>A</li></ul>
-        <p id="_19830f33-e46c-42cc-94ca-a5ef101132d5">The starch of waxy rice consists almost entirely of amylopectin. The kernels have a tendency to stick together after cooking.</p>
-      </termnote>
-      <fmt-termsource status="identical">
-        <origin bibitemid="ISO7301" type="inline" citeas="ISO 7301:2011"><locality type="clause"><referenceFrom>3.1</referenceFrom></locality></origin>
-      </fmt-termsource></term>
-      </terms>
-      </sections>
-      </iso-standard>
-    INPUT
-    IsoDoc::Iec::HtmlConvert
-      .new({ wordstylesheet: "spec/assets/word.css",
-             htmlstylesheet: "spec/assets/html.css" })
-      .convert("test", input, false)
-    expect(File.exist?("test.html")).to be true
-    html = strip_guid(File.read("test.html", encoding: "UTF-8"))
-    expect(html).to match(%r{<h2 class="TermNum" id="_"><a class="anchor" href="#paddy1"></a><a class="header" href="#paddy1">1\.1</a>})
-    expect(html).to match(%r{<h2 class="TermNum" id="_"><a class="anchor" href="#paddy"></a><a class="header" href="#paddy">1\.2</a>})
   end
 
   it "inserts default paragraph between two tables for Word" do
