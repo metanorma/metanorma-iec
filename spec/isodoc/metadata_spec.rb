@@ -3,7 +3,7 @@ require "nokogiri"
 
 RSpec.describe IsoDoc::Iec::Metadata do
   it "processes IsoXML metadata #1" do
-    c = IsoDoc::Iec::HtmlConvert.new({})
+    c = IsoDoc::Iec::WordConvert.new({})
     c.convert_init(<<~INPUT, "test", false)
       <iec-standard xmlns="http://riboseinc.com/isoxml">
     INPUT
@@ -203,7 +203,7 @@ RSpec.describe IsoDoc::Iec::Metadata do
   end
 
   it "processes IsoXML metadata #2" do
-    c = IsoDoc::Iec::HtmlConvert.new({})
+    c = IsoDoc::Iec::WordConvert.new({})
     c.convert_init(<<~INPUT, "test", false)
       <iso-standard xmlns="http://riboseinc.com/isoxml">
     INPUT

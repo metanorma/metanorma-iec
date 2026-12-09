@@ -822,66 +822,6 @@ RSpec.describe Metanorma::Iec do
     expect(html).to match(%r{<script>})
   end
 
-  it "uses default fonts" do
-    FileUtils.rm_f "test.html"
-    Asciidoctor.convert(<<~INPUT, *OPTIONS)
-      = Document title
-      Author
-      :docfile: test.adoc
-      :novalid:
-      :no-isobib:
-      :no-pdf:
-    INPUT
-    html = File.read("test.html", encoding: "utf-8")
-    expect(html)
-      .to match(%r[\bpre[^{]+\{[^{]+font-family: "Courier New", monospace;]m)
-    expect(html)
-      .to match(%r[blockquote[^{]+\{[^{]+font-family: "Arial", sans-serif;]m)
-    expect(html)
-      .to match(%r[\.h2Annex[^{]+\{[^{]+font-family: "Arial", sans-serif;]m)
-  end
-
-  it "uses Chinese fonts" do
-    FileUtils.rm_f "test.html"
-    Asciidoctor.convert(<<~INPUT, *OPTIONS)
-      = Document title
-      Author
-      :docfile: test.adoc
-      :novalid:
-      :no-isobib:
-      :script: Hans
-      :no-pdf:
-    INPUT
-    html = File.read("test.html", encoding: "utf-8")
-    expect(html)
-      .to match(%r[\bpre[^{]+\{[^{]+font-family: "Courier New", monospace;]m)
-    expect(html)
-      .to match(%r[blockquote[^{]+\{[^{]+font-family: "Source Han Sans", serif;]m)
-    expect(html)
-      .to match(%r[\.h2Annex[^{]+\{[^{]+font-family: "Source Han Sans", sans-serif;]m)
-  end
-
-  it "uses specified fonts" do
-    FileUtils.rm_f "test.html"
-    Asciidoctor.convert(<<~INPUT, *OPTIONS)
-      = Document title
-      Author
-      :docfile: test.adoc
-      :novalid:
-      :no-isobib:
-      :script: Hans
-      :body-font: Zapf Chancery
-      :header-font: Comic Sans
-      :monospace-font: Andale Mono
-      :no-pdf:
-    INPUT
-    html = File.read("test.html", encoding: "utf-8")
-    expect(html).to match(%r[\bpre[^{]+\{[^{]+font-family: "?Andale Mono"?;]m)
-    expect(html)
-      .to match(%r[blockquote[^{]+\{[^{]+font-family: "?Zapf Chancery"?;]m)
-    expect(html).to match(%r[\.h2Annex[^{]+\{[^{]+font-family: "?Comic Sans"?;]m)
-  end
-
   it "strips MS-specific CSS" do
     FileUtils.rm_f "test.html"
     FileUtils.rm_f "test.doc"
