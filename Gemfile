@@ -27,13 +27,16 @@ gem "metanorma-document", "~> 0.5.15"
 gem "isodoc", "~> 3.7.9"
 gem "pubid", "~> 2.0"
 
-# Native Collection consolidation is needed for bilingual title groups
-# (lutaml-model#1174, released in 0.8.182).
-gem "lutaml-model", ">= 0.8.182"
-
-group :development do
+group :development, :test do
+  gem "canon", "~> 0.3"
+  gem "iev", "~> 0.3.0"
+  gem "rake", "~> 13.0"
+  gem "rspec", "~> 3.6"
+  gem "rubocop", "~> 1"
+  gem "rubocop-performance"
   gem "rubocop-rake"
   gem "rubocop-rspec"
+  gem "simplecov", "~> 0.15"
 end
 
 eval_gemfile("Gemfile.devel") rescue nil
