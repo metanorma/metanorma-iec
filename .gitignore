@@ -11,6 +11,7 @@ coverage/
 /spec/assets/iso.pdf
 /test.doc
 /test.err
+/test.err.html
 /test.html
 /test.pdf
 /test.presentation.xml

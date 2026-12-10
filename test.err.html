@@ -10,7 +10,17 @@ thead th { font-weight: bold; background-color: aqua; }
 </head><body><h1>./test.err.html errors</h1>
 <ul><li><p><b><a href="#Suppression">Suppression</a></b>: Severity 3: <b>1</b> error</p></li>
 
-<li><p><b><a href="#Punctuation">Punctuation</a></b>: Severity 1: <b>1</b> error</p></li>
+<li><p><b><a href="#Punctuation">Punctuation</a></b>: Severity 1: <b>3</b> errors</p></li>
+
+<li><p><b><a href="#Style">Style</a></b>: Severity 1: <b>2</b> errors; Severity 2: <b>2</b> errors</p></li>
+
+<li><p><b><a href="#Document_structure">Document structure</a></b>: Severity 1: <b>1</b> error</p></li>
+
+<li><p><b><a href="#Plain_language">Plain language</a></b>: Severity 1: <b>9</b> errors</p></li>
+
+<li><p><b><a href="#Grammar">Grammar</a></b>: Severity 1: <b>1</b> error</p></li>
+
+<li><p><b><a href="#Numbers__values_and_dates">Numbers, values and dates</a></b>: Severity 1: <b>1</b> error</p></li>
 
 <li><p><b><a href="#Metanorma_XML_Syntax">Metanorma XML Syntax</a></b>: Severity 2: <b>4</b> errors</p></li>
 </ul>
@@ -21,7 +31,7 @@ thead th { font-weight: bold; background-color: aqua; }
 <tbody>
 <tr class="severity3">
 <td></td><th><code>--</code></th><td>STANDOC_68</td>
-<td>Validation suppression active: sources: /Users/​hassan/.rvm/​gems/ruby-3.4.8/​bundler/gems/​metanorma-iso-8f9153c3d3fd/lib/​metanorma/​iso/​validation_policy/​metanorma.​yml; code rules: 121 (off: 0, reclassified: 121)</td><td><pre></pre></td><td>3</td></tr>
+<td>Validation suppression active: sources: /Users/​hassan/.rvm/​gems/ruby-3.4.8/​bundler/gems/​metanorma-iso-0f51914adc3d/lib/​metanorma/​iso/​validation_policy/​metanorma.​yml; code rules: 121 (off: 0, reclassified: 121)</td><td><pre></pre></td><td>3</td></tr>
 </tbody></table>
 <h2 id="Punctuation">Punctuation</h2>
 <table border="1">
@@ -29,12 +39,96 @@ thead th { font-weight: bold; background-color: aqua; }
 <th width="20%">Message</th><th width="40%">Context</th><th width="5%">Severity</th></thead>
 <tbody>
 <tr class="severity1">
+<td></td><th><code>Content­Section#_​3e759cc3-e6c8-530f-c8fd-f08179a0511b</code></th><td>ISO_69</td>
+<td>style: might (ambiguous modal verb) (ISO House Style (2026), Punctuation > Use of /; Spelling and wording > IT terms; Spelling and wording > Need to; Spelling and wording > Might and could)</td><td><pre></pre></td><td>1</td></tr>
+<tr class="severity1">
+<td></td><th><code>ListItem</code></th><td>ISO_102</td>
+<td>nested parentheses: rewrite using square brackets outside or commas (ISO House Style (2026), Punctuation > Parentheses)</td><td><pre></pre></td><td>1</td></tr>
+<tr class="severity1">
 <td>000015</td><th><code><a href='./test.html#_1c26943c-54cb-fb47-84f6-f6c8d9d6fb3d'>_1c26943c-54cb-fb47-84f6-f6c8d9d6fb3d</a></code></th><td>ISO_138</td>
 <td>All lists must be preceded by colon or full stop: www.iec.​ch (ISO House Style (2026), Punctuation > Lists)</td><td><pre>&lt;ol id=&quot;_1c26943c-54cb-fb47-84f6-f6c8d9d6fb3d&quot; type=&quot;arabic&quot;&gt; &lt;li&gt; &lt;p id=&quot;_790fdfde-bdc9-8d71-f20c-edbd7f459bf9&quot;&gt;The International Electrotechnical Commission (IEC) is a worldwide organization for standardization comprising all national electrotechnical committees (IEC National Committees). The object of IEC is to promote international co-operation on all questions concerning standardization in the electrical and electronic fields. To this end and in addition to other activities, IEC publishes International Standards, Technical Specifications, Technical Reports, Publicly Available Specifications (PAS) and Guides (hereafter referred to as “IEC Publication(s)”). Their preparation is entrusted to technical committees; any IEC National Committee interested in the subject dealt with may participate in this preparatory work. International, governmental and non-governmental organizations liaising with the IEC also participate in this preparation. IEC collaborates closely with the International Organization for Standardization (ISO) in accordance with conditions determined by agreement between the two organizations.&lt;/p&gt;
 &lt;/li&gt;
 &lt;li&gt; &lt;p id=&quot;_7ae6906d-2775-f9a3-9f17-563223c6eab2&quot;&gt;The formal decisions or agreements of IEC on technical matters express, as nearly as possible, an international consensus of opinion on the relevant subjects since each technical committee has representation from all interested IEC National Committees.&lt;/p&gt;
 &lt;/li&gt;
 &lt;li&gt; &lt;p id=&quot;_fe4cf1b5-46dd-16ea-97ac-783227276906&quot;&gt;IEC Publications have the form of recommendations for international use and are accepted by IEC National Committees in that sense. While all reasonable efforts are made to ensure that the technical content of IEC Publications is accurate, IEC cannot be held responsible for the way in which they are used or for any misinterpretation by any end user.&lt;/p&gt;</pre></td><td>1</td></tr>
+</tbody></table>
+<h2 id="Style">Style</h2>
+<table border="1">
+<thead><th width="5%">Line</th><th width="20%">ID</th><th width="10%">Error</th>
+<th width="20%">Message</th><th width="40%">Context</th><th width="5%">Severity</th></thead>
+<tbody>
+<tr class="severity2">
+<td></td><th><code>--</code></th><td>ISO_32</td>
+<td>Document must contain at least one clause</td><td><pre></pre></td><td>2</td></tr>
+<tr class="severity2">
+<td></td><th><code>--</code></th><td>ISO_36</td>
+<td>Only annexes and references can follow clauses</td><td><pre></pre></td><td>2</td></tr>
+<tr class="severity1">
+<td></td><th><code>Iso­Sections</code></th><td>ISO_29</td>
+<td>Scope clause missing</td><td><pre></pre></td><td>1</td></tr>
+<tr class="severity1">
+<td></td><th><code>Iso­Sections</code></th><td>ISO_31</td>
+<td>Terms & definitions missing</td><td><pre></pre></td><td>1</td></tr>
+</tbody></table>
+<h2 id="Document_structure">Document structure</h2>
+<table border="1">
+<thead><th width="5%">Line</th><th width="20%">ID</th><th width="10%">Error</th>
+<th width="20%">Message</th><th width="40%">Context</th><th width="5%">Severity</th></thead>
+<tbody>
+<tr class="severity1">
+<td></td><th><code>Iso­Sections</code></th><td>ISO_87</td>
+<td>empty clause: no content beyond the title; House Style forbids empty clauses and annexes (ISO House Style (2026), Document structure)</td><td><pre></pre></td><td>1</td></tr>
+</tbody></table>
+<h2 id="Plain_language">Plain language</h2>
+<table border="1">
+<thead><th width="5%">Line</th><th width="20%">ID</th><th width="10%">Error</th>
+<th width="20%">Message</th><th width="40%">Context</th><th width="5%">Severity</th></thead>
+<tbody>
+<tr class="severity1">
+<td></td><th><code>Content­Section#_​2bfe31ac-53e3-7867-6f9f-a67263c6d2f2</code></th><td>ISO_93</td>
+<td>style: 'you' (use impersonal wording) (ISO House Style (2026), Plain language)</td><td><pre></pre></td><td>1</td></tr>
+<tr class="severity1">
+<td></td><th><code>Content­Section#_​2bfe31ac-53e3-7867-6f9f-a67263c6d2f2</code></th><td>ISO_93</td>
+<td>style: 'your' (use impersonal wording) (ISO House Style (2026), Plain language)</td><td><pre></pre></td><td>1</td></tr>
+<tr class="severity1">
+<td></td><th><code>Content­Section#_​3e759cc3-e6c8-530f-c8fd-f08179a0511b</code></th><td>ISO_93</td>
+<td>style: 'you' (use impersonal wording) (ISO House Style (2026), Plain language)</td><td><pre></pre></td><td>1</td></tr>
+<tr class="severity1">
+<td></td><th><code>Content­Section#_​893b7ae5-f547-f556-8cb6-1f9ff6d4bdbf</code></th><td>ISO_93</td>
+<td>style: 'you' (use impersonal wording) (ISO House Style (2026), Plain language)</td><td><pre></pre></td><td>1</td></tr>
+<tr class="severity1">
+<td></td><th><code>Content­Section#_​893b7ae5-f547-f556-8cb6-1f9ff6d4bdbf</code></th><td>ISO_93</td>
+<td>style: 'your' (use impersonal wording) (ISO House Style (2026), Plain language)</td><td><pre></pre></td><td>1</td></tr>
+<tr class="severity1">
+<td></td><th><code>ParagraphBlock#_​24987bb7-f72c-f978-4202-69b50bdeb390</code></th><td>ISO_93</td>
+<td>style: 'they' (use impersonal wording) (ISO House Style (2026), Plain language)</td><td><pre></pre></td><td>1</td></tr>
+<tr class="severity1">
+<td></td><th><code>ParagraphBlock#_​5b465e3c-da6f-8594-d044-2bc2e766ea08</code></th><td>ISO_93</td>
+<td>style: 'their' (use impersonal wording) (ISO House Style (2026), Plain language)</td><td><pre></pre></td><td>1</td></tr>
+<tr class="severity1">
+<td></td><th><code>ParagraphBlock#_​790fdfde-bdc9-8d71-f20c-edbd7f459bf9</code></th><td>ISO_93</td>
+<td>style: 'Their' (use impersonal wording) (ISO House Style (2026), Plain language)</td><td><pre></pre></td><td>1</td></tr>
+<tr class="severity1">
+<td></td><th><code>ParagraphBlock#_​fe4cf1b5-46dd-16ea-97ac-783227276906</code></th><td>ISO_93</td>
+<td>style: 'they' (use impersonal wording) (ISO House Style (2026), Plain language)</td><td><pre></pre></td><td>1</td></tr>
+</tbody></table>
+<h2 id="Grammar">Grammar</h2>
+<table border="1">
+<thead><th width="5%">Line</th><th width="20%">ID</th><th width="10%">Error</th>
+<th width="20%">Message</th><th width="40%">Context</th><th width="5%">Severity</th></thead>
+<tbody>
+<tr class="severity1">
+<td></td><th><code>ParagraphBlock#_​790fdfde-bdc9-8d71-f20c-edbd7f459bf9</code></th><td>ISO_110</td>
+<td>style: '(s)' pluralization (use the plural, or 'one or more') (ISO House Style (2026), Grammar > Use of (s))</td><td><pre></pre></td><td>1</td></tr>
+</tbody></table>
+<h2 id="Numbers__values_and_dates">Numbers, values and dates</h2>
+<table border="1">
+<thead><th width="5%">Line</th><th width="20%">ID</th><th width="10%">Error</th>
+<th width="20%">Message</th><th width="40%">Context</th><th width="5%">Severity</th></thead>
+<tbody>
+<tr class="severity1">
+<td></td><th><code>Content­Section#_​2bfe31ac-53e3-7867-6f9f-a67263c6d2f2</code></th><td>ISO_114</td>
+<td>style: sentence starts with a numeral ('3,') (write the number as a word) (ISO House Style (2026), Numbers, values and dates > Numbers)</td><td><pre></pre></td><td>1</td></tr>
 </tbody></table>
 <h2 id="Metanorma_XML_Syntax">Metanorma XML Syntax</h2>
 <table border="1">
