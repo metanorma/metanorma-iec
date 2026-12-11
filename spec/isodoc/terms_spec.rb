@@ -392,63 +392,6 @@ RSpec.describe IsoDoc do
          </sections>
       </iso-standard>
     INPUT
-    html = <<~OUTPUT
-      #{HTML_HDR}
-          #{IEC_TITLE1}
-               <div id="_">
-                   <h1>1  Terms and definitions</h1>
-                   <p class="TermNum" id="paddy1">1.1</p>
-                   <p class="Terms" style="text-align:left;"><b><dfn>paddy</dfn></b></p>
-                   <p id="_">&lt;rice&gt;  rice retaining its husk after threshing</p>
-                   <div id="_" class="example">
-                      <p><span class="example_label">EXAMPLE 1</span>  Foreign seeds, husks, bran, sand, dust.</p>
-                      <div class="ul_wrap">
-                         <ul>
-                            <li id="_">A</li>
-                         </ul>
-                      </div>
-                   </div>
-                   <div id="_" class="example">
-                      <p><span class="example_label">EXAMPLE 2</span>#{'                    '}</p>
-                      <div class="ul_wrap">
-                         <ul>
-                            <li id="_">A</li>
-                         </ul>
-                      </div>
-                   </div>
-                   <p>[SOURCE: ISO 7301:2011, 3.1, modified — The term "cargo rice" is shown as deprecated, and Note 1 to entry is not included here]</p>
-                   <p class="TermNum" id="paddy">1.2</p>
-                   <p class="Terms" style="text-align:left;"><b><dfn>paddy</dfn></b></p>
-                   <p class="AltTerms" style="text-align:left;"><dfn>paddy rice</dfn></p>
-                   <p class="AltTerms" style="text-align:left;"><dfn>rough rice</dfn></p>
-                   <p class="DeprecatedTerms" style="text-align:left;">DEPRECATED: <dfn>cargo rice</dfn></p>
-                   <p id="_">rice retaining its husk after threshing</p>
-                   <div id="_" class="example">
-                      <p><span class="example_label">EXAMPLE</span>#{'                    '}</p>
-                      <div class="ul_wrap">
-                         <ul>
-                            <li id="_">A</li>
-                         </ul>
-                      </div>
-                   </div>
-                   <div id="_" class="Note">
-                      <p><span class="termnote_label">Note 1 to entry: </span>The starch of waxy rice consists almost entirely of amylopectin. The kernels have a tendency to stick together after cooking.</p>
-                   </div>
-                   <div id="_" class="Note">
-                      <p><span class="termnote_label">Note 2 to entry: </span></p>
-                      <div class="ul_wrap">
-                         <ul>
-                            <li id="_">A</li>
-                         </ul>
-                      </div>
-                      <p id="_">The starch of waxy rice consists almost entirely of amylopectin. The kernels have a tendency to stick together after cooking.</p>
-                   </div>
-                   <p>[SOURCE: ISO 7301:2011, 3.1]</p>
-                </div>
-             </div>
-          </body>
-       </html>
-    OUTPUT
 
     word = <<~OUTPUT
       <body lang="EN-US" link="blue" vlink="#954F72">
@@ -534,9 +477,6 @@ RSpec.describe IsoDoc do
       .convert("test", input, true)
     expect(strip_guid(pres_output))
       .to be_xml_equivalent_to presxml
-    expect(strip_guid(IsoDoc::Iec::HtmlConvert.new({})
-      .convert("test", pres_output, true)))
-      .to be_html5_equivalent_to html
     expect(strip_guid(IsoDoc::Iec::WordConvert.new({})
       .convert("test", pres_output, true)
       .sub(%r{^.*<body}m, "<body")

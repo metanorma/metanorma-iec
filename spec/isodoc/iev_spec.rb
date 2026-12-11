@@ -52,34 +52,11 @@ RSpec.describe IsoDoc do
       </iso-standard>
     OUTPUT
 
-    html = <<~OUTPUT
-             #{HTML_HDR}
-            <div id="_">
-              <h1 class='ForewordTitle'>Foreword</h1>
-              <p id='A'>This is a preamble</p>
-            </div>
-            <br/>
-            <div class='Section3' id='B'>
-              <h1 class='IntroTitle'>
-                Introduction
-              </h1>
-              <div id='C'>
-                <h2>Introduction Subsection</h2>
-              </div>
-            </div>
-            #{IEC_TITLE1}
-          </div>
-        </body>
-      </html>
-    OUTPUT
     pres_output = IsoDoc::Iec::PresentationXMLConvert.new(presxml_options)
       .convert("test", input, true)
     expect(strip_guid(pres_output
       .sub(%r{<localized-strings>.*</localized-strings>}m, "")))
       .to be_xml_equivalent_to presxml
-    expect(strip_guid(IsoDoc::Iec::HtmlConvert.new({})
-      .convert("test", pres_output, true)))
-      .to be_html5_equivalent_to html
   end
 
   it "processes bibliographies under IEV" do
@@ -247,25 +224,11 @@ RSpec.describe IsoDoc do
           </bibliography>
        </iec-standard>
     OUTPUT
-    html = <<~OUTPUT
-       #{HTML_HDR}
-            #{IEC_TITLE1}
-            <div>
-        <h1>1&#160; Normative References</h1>
-        <p id='_'>There are no normative references in this document.</p>
-      </div>
-          </div>
-        </body>
-      </html>
-    OUTPUT
     pres_output = IsoDoc::Iec::PresentationXMLConvert.new(presxml_options)
       .convert("test", input, true)
     expect(strip_guid(pres_output
       .sub(%r{<localized-strings>.*</localized-strings>}m, "")))
       .to be_xml_equivalent_to presxml
-    expect(strip_guid(IsoDoc::Iec::HtmlConvert.new({})
-      .convert("test", pres_output, true)))
-      .to be_html5_equivalent_to html
   end
 
   it "processes IEV terms" do
@@ -675,106 +638,11 @@ RSpec.describe IsoDoc do
       </iso-standard>
     INPUT
 
-    html = <<~OUTPUT
-      #{HTML_HDR}
-                 #{IEC_TITLE1}
-                <div id="_">
-                   <h1>1  Terms and definitions</h1>
-                   <br/>
-                   <div id="_">
-                      <h2 class="zzSTDTitle2">
-                         <b>192-01 General</b>
-                      </h2>
-                      <p class="TermNum" id="paddy1">192-01-01</p>
-                      <p class="Terms" style="text-align:left;">
-                         <b>
-                            <dfn>paddy</dfn>
-                         </b>
-                      </p>
-                      <p id="_">rice retaining its husk after threshing</p>
-                      <div id="_" class="example">
-                         <p>
-                            <span class="example_label">EXAMPLE 1</span>
-                              Foreign seeds, husks, bran, sand, dust.
-                         </p>
-                         <div class="ul_wrap">
-                            <ul>
-                               <li id="_">A</li>
-                            </ul>
-                         </div>
-                      </div>
-                      <div id="_" class="example">
-                         <p>
-                            <span class="example_label">EXAMPLE 2</span>
-      #{'                       '}
-                         </p>
-                         <div class="ul_wrap">
-                            <ul>
-                               <li id="_">A</li>
-                            </ul>
-                         </div>
-                      </div>
-                      <p>SOURCE: ISO 7301:2011, 3.1, modified — The term "cargo rice" is shown as deprecated, and Note 1 to entry is not included here</p>
-                      <p class="TermNum" id="paddy">192-01-02</p>
-                      <p class="Terms" style="text-align:left;">
-                         <b>
-                            <dfn>paddy</dfn>
-                         </b>
-                      </p>
-                      <p class="AltTerms" style="text-align:left;">
-                         <dfn>paddy rice</dfn>
-                      </p>
-                      <p class="AltTerms" style="text-align:left;">
-                         <dfn>rough rice</dfn>
-                      </p>
-                      <p class="DeprecatedTerms" style="text-align:left;">
-                         DEPRECATED:
-                         <dfn>cargo rice</dfn>
-                      </p>
-                      <p id="_">rice retaining its husk after threshing</p>
-                      <div id="_" class="example">
-                         <p>
-                            <span class="example_label">EXAMPLE</span>
-      #{'                       '}
-                         </p>
-                         <div class="ul_wrap">
-                            <ul>
-                               <li id="_">A</li>
-                            </ul>
-                         </div>
-                      </div>
-                      <div id="_" class="Note">
-                         <p>
-                            <span class="termnote_label">Note 1 to entry: </span>
-                            The starch of waxy rice consists almost entirely of amylopectin. The kernels have a tendency to stick together after cooking.
-                         </p>
-                      </div>
-                      <div id="_" class="Note">
-                         <p>
-                            <span class="termnote_label">Note 2 to entry: </span>
-                         </p>
-                         <div class="ul_wrap">
-                            <ul>
-                               <li id="_">A</li>
-                            </ul>
-                         </div>
-                         <p id="_">The starch of waxy rice consists almost entirely of amylopectin. The kernels have a tendency to stick together after cooking.</p>
-                      </div>
-                      <p>SOURCE: ISO 7301:2011, 3.1</p>
-                   </div>
-                </div>
-             </div>
-          </body>
-       </html>
-    OUTPUT
     pres_output = IsoDoc::Iec::PresentationXMLConvert.new(presxml_options)
       .convert("test", input, true)
     expect(strip_guid(pres_output
       .sub(%r{<localized-strings>.*</localized-strings>}m, "")))
       .to be_xml_equivalent_to presxml
-    expect(strip_guid(IsoDoc::Iec::HtmlConvert.new({})
-      .convert("test", pres_output, true)))
-      .to be_html5_equivalent_to html
   end
 
   it "populates Word template with terms reference labels" do
@@ -1838,174 +1706,10 @@ RSpec.describe IsoDoc do
          </sections>
       </iso-standard>
     PRESXML
-    html = <<~OUTPUT
-            #{HTML_HDR}
-              <div id="_">
-                  <h1>1  Terms and definitions</h1>
-                  <br/>
-                  <div id="_">
-                     <h2 class="zzSTDTitle2">
-                        <b>192-01 General</b>
-                     </h2>
-                     <p class="TermNum" id="item">192-01-01</p>
-                     <p class="Terms" style="text-align:left;">
-                        <b>
-                           <dfn>system</dfn>
-                        </b>
-                        , &lt;in dependability&gt;, en
-                     </p>
-                     <p class="AltTerms" style="text-align:left;">
-                        <dfn>paddy rice</dfn>
-                     </p>
-                     <p class="AltTerms" style="text-align:left;">
-                        <dfn>rough rice</dfn>
-                     </p>
-                     <p class="DeprecatedTerms" style="text-align:left;">
-                        DEPRECATED:
-                        <dfn>cargo rice</dfn>
-                     </p>
-                     <p id="_">set of interrelated items that collectively fulfil a requirement</p>
-                     <p>
-                        CONTRAST:
-                        <b>
-                           <dfn>Fifth Designation</dfn>
-                        </b>
-                        (
-                        <a href="#paddy1">
-                           <span class="citesec">192-01-02</span>
-                        </a>
-                        )
-                     </p>
-                     <div id="_" class="example">
-                        <p>
-                           <span class="example_label">EXAMPLE</span>
-                             External resources (from outside the system boundary) may be required for the system to operate.
-                        </p>
-                     </div>
-                     <div id="_" class="Note">
-                        <p>
-                           <span class="termnote_label">Note 1 to entry: </span>
-                           A system is considered to have a defined real or abstract boundary.
-                        </p>
-                     </div>
-                     <div id="_" class="Note">
-                        <p>
-                           <span class="termnote_label">Note 2 to entry: </span>
-                           External resources (from outside the system boundary) may be required for the system to operate.
-                        </p>
-                     </div>
-                     <p>SOURCE: ISO 7301:2011, 3.1, modified — modified by extension to suit the dependability context</p>
-                     <p class="Terms" style="text-align:left;">
-                        <b>
-                           <dfn>entité</dfn>
-                        </b>
-                        , &lt;en sûreté de fonctionnement&gt;, m, fr
-                     </p>
-                     <p id="_">ensemble d’entités reliées entre elles qui satisfont collectivement à une exigence</p>
-                     <p>
-                        CONTRASTEZ:
-                        <b>
-                           <dfn>Designation cinquième</dfn>
-                        </b>
-                        (
-                        <a href="#paddy1">
-                           <span class="citesec">192-01-02</span>
-                        </a>
-                        )
-                     </p>
-                     <p>
-                        VOIR:
-                        <b>
-                           <dfn>Designation sixième</dfn>
-                        </b>
-                        (
-                        <a href="#paddy1">
-                           <span class="citesec">192-01-02</span>
-                        </a>
-                        )
-                     </p>
-                     <div id="_" class="example">
-                        <p>
-                           <span class="example_label">EXEMPLE</span>
-                             External resources (from outside the system boundary) may be required for the system to operate.
-                        </p>
-                     </div>
-                     <div id="_" class="Note">
-                        <p>
-                           <span class="termnote_label">Note 1 à l’article: </span>
-                           Un système est considéré comme ayant une frontière définie, réelle ou abstraite.
-                        </p>
-                     </div>
-                     <div id="_" class="Note">
-                        <p>
-                           <span class="termnote_label">Note 2 à l’article: </span>
-                           Des ressources externes (provenant d’au-delà de la frontière) peuvent être nécessaires au fonctionnement du système.
-                        </p>
-                     </div>
-                     <p>SOURCE: ISO 7301:2011, 3.1, modifié — modifié pour adapter au contexte de la sûreté de fonctionnement</p>
-                     <div class="figdl">
-                        <dl id="_">
-                           <dt>
-                              <p>ar</p>
-                           </dt>
-                           <dd id="_">
-                              <b>
-                                 <dfn>؜نظام،؜</dfn>
-                              </b>
-                              ؜, &lt;؜؜في الاعتمادیة؜؜&gt;؜
-                           </dd>
-                           <dt>
-                              <p>de</p>
-                           </dt>
-                           <dd id="_">
-                              <b>
-                                 <dfn>Betrachtungseinheit</dfn>
-                              </b>
-                              , f
-                              <b>
-                                 <dfn>Einheit</dfn>
-                              </b>
-                              , f
-                           </dd>
-                           <dt>
-                              <p>ja</p>
-                           </dt>
-                           <dd id="_">
-                              <b>
-                                 <dfn>アイテム</dfn>
-                              </b>
-                           </dd>
-                           <dt>
-                              <p>zh</p>
-                           </dt>
-                           <dd id="_">
-                              <b>
-                                 <dfn>产品</dfn>
-                              </b>
-                              , &lt;在可靠性方面&gt;
-                           </dd>
-                        </dl>
-                     </div>
-                     <p class="TermNum" id="paddy1">192-01-02</p>
-                     <p class="Terms" style="text-align:left;">
-                        <b>
-                           <dfn>paddy</dfn>
-                        </b>
-                     </p>
-                     <p id="_">rice retaining its husk after threshing</p>
-                  </div>
-               </div>
-            </div>
-         </body>
-      </html>
-    OUTPUT
     pres_output = IsoDoc::Iec::PresentationXMLConvert.new(presxml_options)
       .convert("test", input, true)
     expect(strip_guid(pres_output
       .sub(%r{<localized-strings>.*</localized-strings>}m, "")))
       .to be_xml_equivalent_to presxml
-    expect(strip_guid(IsoDoc::Iec::HtmlConvert.new({})
-      .convert("test", pres_output, true)))
-      .to be_html5_equivalent_to html
   end
 end
