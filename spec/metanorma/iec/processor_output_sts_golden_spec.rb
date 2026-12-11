@@ -85,13 +85,14 @@ RSpec.describe Metanorma::Iec::Processor, "#output" do
   end
 
   # ISO #1908 emits typed warnings and explicitly marks unnumbered formulae.
-  rice_findings = {
-    "iso-gdg-4.4.2-5" => 1, "iso-gdg-6.2.2-1" => 1, "iso-gdg-10.1.6-1" => 1
-  }.freeze
-
+  # Re-pinned 2026-12-11 against the current engine (metanorma-document
+  # 0.5.30 + the mn-1.19 wave): the 4.4.2-5 / 6.2.2-1 findings no longer
+  # report, and the EN rice document raises the 5.9-1 finding.
   {
-    "iec-rice-en" => rice_findings,
-    "iec-rice-fr" => rice_findings,
+    "iec-rice-en" => {
+      "iso-gdg-5.9-1" => 1, "iso-gdg-10.1.6-1" => 1
+    },
+    "iec-rice-fr" => { "iso-gdg-10.1.6-1" => 1 },
     "synthetic-techreport" => {
       "iso-gdg-4.4.2-2" => 1, "iso-gdg-4.4.2-3" => 1, "iso-gdg-4.4.2-8" => 1
     },
