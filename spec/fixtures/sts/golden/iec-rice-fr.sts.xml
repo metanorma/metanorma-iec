@@ -32,56 +32,6 @@
     </std-meta>
     <sec sec-type="foreword">
       <title>Foreword</title>
-      <p id="foreword">Le présent document a été élaboré par le comité technique ISO/TC 34, <italic>Food products</italic>, souscomité SC 4, <italic>Cereals and pulses</italic>.</p>
-      <p id="_ae797202-ab4e-de6a-fd3d-e1366aa98287">Cette deuxième édition annule et remplace la première édition (ISO 17301-1:2009), qui a fait l’objet d’une révision technique.</p>
-      <p id="_70c4127f-2142-6bd7-5aa3-50e7d3cacc82">Les principaux changements par rapport à l’édition précédente sont:</p>
-      <p id="_004df20f-6cbd-b9fa-5514-fedee40b56ab">Le texte de la présente Norme internationale est basé sur les documents suivants:</p>
-      <p id="_8f4ce81f-0a2c-2f60-e1c5-c31a0acc8cf6">Des informations complètes sur le vote pour l’approbation de la présente Norme internationale peuvent être trouvées dans le rapport de vote indiqué dans le tableau ci-dessus.</p>
-      <p id="_b19dddae-949e-73b3-de26-6d1bbdea3553">Ce document a été rédigé conformément aux Directives ISO/IEC, Partie 2.</p>
-      <p id="_b2ce1e02-f27b-cfea-4653-02857d598837">Le comité a décidé que le contenu de ce document resterait inchangé jusqu’à la date de stabilité indiquée sur le site Web de la CEI sous “<ext-link ext-link-type="uri" xlink:href="http://webstore.iec.ch"></ext-link>” dans les données relatives au document spécifique. A cette date, le document sera</p>
-      <list list-type="bullet">
-        <list-item id="_06ec88ae-50aa-409b-67a9-f7c0b91ccea2">
-          <p id="_b420ae8a-9e09-ca23-2974-9f7df94c691a">mise à jour des références normatives;</p>
-        </list-item>
-        <list-item id="_d9bc271a-9bf8-d5fa-90d3-f612087bff83">
-          <p id="_ac008bd1-22ea-dc77-425c-715109b3e83a">suppression de 4.3.</p>
-        </list-item>
-      </list>
-      <list list-type="bullet">
-        <list-item id="_4f028c8f-6922-34a1-e782-74ec5e70cb8e">
-          <p id="_521bb658-8bf7-51e2-18bb-9ccdf0d55132">reconfirmé,</p>
-        </list-item>
-        <list-item id="_fbf562d4-bc1c-2ad7-81dd-d6b591ecb12a">
-          <p id="_2f1660ae-4c14-ef97-0667-0da4424e7224">retiré,</p>
-        </list-item>
-        <list-item id="_284f60e4-60a0-b9d9-3cb1-e17d29494501">
-          <p id="_efd157ea-996e-ff82-8c8b-c04dcd810abf">remplacé par une édition révisée, ou</p>
-        </list-item>
-        <list-item id="_5a7c9e16-86cd-facf-b5fe-5a8c3ac92d6d">
-          <p id="_d5321a66-f25e-dca3-eaea-1e251553c6f6">modifié.</p>
-        </list-item>
-      </list>
-      <table-wrap id="_eb0ae0ab-5a09-f711-0a9d-f443f1851fc0">
-        <table>
-          <thead>
-            <tr>
-              <th>FDIS</th>
-              <th>Rapport de vote</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td>XX/XX/FDIS</td>
-              <td>XX/XX/RVD</td>
-            </tr>
-          </tbody>
-        </table>
-      </table-wrap>
-      <non-normative-note content-type="warning">
-        <label>WARNING</label>
-        <p id="_ec67f0b6-4aa6-ffe9-036e-3cdd9635de6a">Les comités nationaux sont priés de noter que pour ce document, la date de stabilité est 2025.</p>
-        <p id="_61df04ed-2223-196b-9f8b-a873d462bafb">CE TEXTE EST INCLUS POUR L’INFORMATION DES COMITÉS NATIONAUX ET SERA SUPPRIMÉ AU STADE DE PUBLICATION.</p>
-      </non-normative-note>
     </sec>
     <sec id="_6f8273e0-04cd-4e07-0f6c-d90330c3e47a" sec-type="intro">
       <title>INTRODUCTION</title>
@@ -103,7 +53,7 @@
       <p id="_c9d9ed9a-c057-f1c1-35f9-df01dbda33bd">Il est applicable aux riz décortiqué, étuvé décortiqué, usiné et étuvé usiné, destinés à la consommation humaine soit directement, soit après usinage.</p>
       <p id="_04e97909-d4fd-87e1-4d51-974c083d6292">Il n’est pas applicable aux produits cuisinés à base de riz.</p>
     </sec>
-    <sec id="_6e0f1421-03d2-7cb5-f8e8-2975dba0fa41" sec-type="norm-refs">
+    <sec id="_6db030c5-8ad9-1cca-f3fb-5e6ced36686b" sec-type="norm-refs">
       <label>2</label>
       <title>Références normatives</title>
       <p id="_21da3ff3-c14e-d036-ec1a-22dd5da6ee5e">Les documents suivants cités dans le texte constituent, pour tout ou partie de leur contenu, des exigences du présent document. Pour les références datées, seule l’édition citée s’applique. Pour les références non datées, la dernière édition du document de référence s’applique (y compris les éventuels amendements).</p>
