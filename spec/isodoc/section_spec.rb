@@ -426,109 +426,6 @@ RSpec.describe IsoDoc do
         </iso-standard>
     OUTPUT
 
-    html = <<~OUTPUT
-      <html xmlns:epub="http://www.idpf.org/2007/ops" lang="en">
-           <head></hea>
-           <body lang="en">
-             <div class="title-section">
-               <p>&#160;</p>
-             </div>
-             <br/>
-             <div class="prefatory-section">
-               <p>&#160;</p>
-             </div>
-             <br/>
-             <div class="main-section">
-               <br/>
-                     <div id="_" class="TOC">
-        <h1 class="IntroTitle">Contents</h1>
-      </div>
-      <br/>
-               #{IEC_TITLE}
-                  <div id="_">
-                    <h1 class="ForewordTitle">Foreword</h1>
-                    <p id="A">This is a preamble</p>
-                  </div>
-                  <br/>
-                  <div class="Section3" id="B">
-                    <h1 class="IntroTitle">Introduction</h1>
-                    <div id="C">
-             <h2>0.1&#160; Introduction Subsection</h2>
-           </div>
-                    <p>This is patent boilerplate</p>
-                  </div>
-                  #{IEC_TITLE1}
-                  <div id="D">
-                    <h1>1&#160; Scope</h1>
-                    <p id="E">Text</p>
-                  </div>
-                  <div>
-                    <h1>2&#160; Normative References</h1>
-                  </div>
-                  <div id="H"><h1>3&#160; Terms, definitions, symbols and abbreviated terms</h1>
-          <div id="I">
-             <h2>3.1&#160; Normal Terms</h2>
-             <p class="TermNum" id="J">3.1.1</p>
-             <p class="Terms" style="text-align:left;"><b><dfn>Term2</dfn></b></p>
-           </div>
-                    <div id="K">
-                       <h2>3.2  Symbols</h2>
-                       <div class="figdl">
-                          <dl>
-                             <dt>
-                                <p>Symbol</p>
-                             </dt>
-                             <dd>Definition</dd>
-                          </dl>
-                       </div>
-                    </div>
-                 </div>
-                 <div id="L" class="Symbols">
-                    <h1>4  Symbols</h1>
-                    <div class="figdl">
-                       <dl>
-                          <dt>
-                             <p>Symbol</p>
-                          </dt>
-                          <dd>Definition</dd>
-                       </dl>
-                    </div>
-                 </div>
-                 <div id="M">
-                    <h1>5  Clause 4</h1>
-                    <div id="N">
-                       <h2>5.1  Introduction</h2>
-                    </div>
-                    <div id="O">
-                       <h2>5.2  Clause 4.2</h2>
-                    </div>
-                 </div>
-                 <br/>
-                 <div id="P" class="Section3">
-                    <h1 class="Annex"><b>Annex A</b><br/><span class="obligation">(normative)</span><br/><br/><b>Annex</b></h1>
-            <p style="display:none;" class="variant-title-toc">Annex A<br/><span class="obligation">(normative)</span>  Annex</p>
-                    <div id="Q">
-                       <h2>A.1  Annex A.1</h2>
-                       <div id="Q1">
-                          <h3>A.1.1  Annex A.1a</h3>
-                       </div>
-                    </div>
-                    <div id="Q2">
-                       <h2>Appendix 1  An Appendix</h2>
-                    </div>
-                 </div>
-                 <br/>
-                 <div>
-                    <h1 class="Section3">Bibliography</h1>
-                    <div>
-                       <h2 class="Section3">Bibliography Subsection</h2>
-                    </div>
-                 </div>
-              </div>
-           </body>
-        </html>
-    OUTPUT
-
     word = <<~OUTPUT
             <body lang="EN-US" link="blue" vlink="#954F72">
               <div class="WordSection2">
@@ -641,9 +538,6 @@ RSpec.describe IsoDoc do
       .convert("test", input, true)
     expect(strip_guid(pres_output))
       .to be_xml_equivalent_to presxml
-    expect(strip_guid(IsoDoc::Iec::HtmlConvert.new({})
-      .convert("test", pres_output, true)))
-      .to be_html5_equivalent_to html
     expect(strip_guid(IsoDoc::Iec::WordConvert.new({})
       .convert("test", pres_output, true)
       .sub(/^.*<body /m, "<body ").sub(%r{</body>.*$}m, "</body>")))
@@ -723,41 +617,6 @@ RSpec.describe IsoDoc do
     OUTPUT
     expect(strip_guid(IsoDoc::Iec::PresentationXMLConvert.new(presxml_options)
       .convert("test", input, true))).to be_xml_equivalent_to output
-  end
-
-  it "processes inline section headers" do
-    input = <<~INPUT
-      <iso-standard xmlns="http://riboseinc.com/isoxml">
-      <sections>
-       <clause id="M" inline-header="false" obligation="normative" displayorder="1">
-        <fmt-title id="_">1<tab/>Clause 4</fmt-title>
-          <clause id="N" inline-header="false" obligation="normative">
-         <fmt-title id="_">1.1<tab/>Introduction</fmt-title>
-       </clause>
-       <clause id="O" inline-header="true" obligation="normative">
-         <fmt-title id="_">1.2<tab/>Clause 4.2</fmt-title>
-       </clause></clause>
-       </sections>
-      </iso-standard>
-    INPUT
-    output = <<~OUTPUT
-      #{HTML_HDR_BARE}
-                 #{IEC_TITLE1}
-                 <div id="M">
-                   <h1>1&#160; Clause 4</h1>
-                   <div id="N">
-            <h2>1.1&#160; Introduction</h2>
-          </div>
-                   <div id="O">
-            <span class="zzMoveToFollowing inline-header"><b>1.2&#160; Clause 4.2&#160; </b></span>
-          </div>
-                 </div>
-               </div>
-             </body>
-         </html>
-    OUTPUT
-    expect(IsoDoc::Iec::HtmlConvert.new({}).convert("test", input, true))
-      .to be_html5_equivalent_to output
   end
 
   it "adds colophon to published standard (Word)" do

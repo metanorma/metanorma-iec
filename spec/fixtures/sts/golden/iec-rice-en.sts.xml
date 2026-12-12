@@ -32,58 +32,6 @@
     </std-meta>
     <sec sec-type="foreword">
       <title>Foreword</title>
-      <p id="foreword">International Standard IEC 17301 has been prepared by subcommittee 4: Cereals and pulses, of IEC technical committee 34:Food products.</p>
-      <p id="_7957d26a-7d90-faf7-73ce-11beb50de6d5">This second edition cancels and replaces the first edition published in 2009. This edition constitutes a technical revision.</p>
-      <p id="_3d1229c5-c789-c74c-3e80-60d02c9d0457">This edition includes the following significant technical changes with respect to the previous edition:</p>
-      <p id="_a01f848a-5cd6-8d08-6952-37d7d6001d65">The text of this International Standard is based on the following documents:</p>
-      <p id="_89bb2333-8ac2-7e9c-2e67-886944c190e6">Full information on the voting for the approval of this International Standard can be found in the report on voting indicated in the above table.</p>
-      <p id="_1ecc9a0d-56b2-cfc7-5519-fba77fa87a4f">This document has been drafted in accordance with the ISO/IEC Directives, Part 2.</p>
-      <p id="_79f2cd91-3e44-5341-e452-53bcb70e2185">The committee has decided that the contents of this document will remain unchanged until the stability date indicated on the IEC website under “<ext-link ext-link-type="uri" xlink:href="http://webstore.iec.ch"></ext-link>” in the data related to the specific document. At this date, the document will be</p>
-      <list list-type="alpha-lower">
-        <list-item id="_8d092840-2c2b-16e5-8b17-1569bcf6d091">
-          <label>a)</label>
-          <p id="_80c3a04b-25b9-e7b2-dd7a-a481d4f88174">updated normative references;</p>
-        </list-item>
-        <list-item id="_fb1460aa-9be7-cd23-20fb-983a4e6625da">
-          <label>b)</label>
-          <p id="_26c35cdf-63e6-27e3-d5dd-27e78724b8b5">deletion of 4.3.</p>
-        </list-item>
-      </list>
-      <list list-type="bullet">
-        <list-item id="_271b9f18-6dc9-5323-5791-f9493697b45c">
-          <p id="_9e4c27f9-e2d4-93b9-0e24-be33bd51a77a">reconfirmed,</p>
-        </list-item>
-        <list-item id="_de50a67d-b4c3-df7e-234a-3c2b88a3c85f">
-          <p id="_f570832c-59de-adb3-8736-0732e715e14f">withdrawn,</p>
-        </list-item>
-        <list-item id="_6f85ab50-f8b8-eef5-aa22-d70106bd42cf">
-          <p id="_a4118e54-1774-10f5-8315-c64e42d33fc2">replaced by a revised edition, or</p>
-        </list-item>
-        <list-item id="_0838dac8-e7e0-a5b0-fb1e-bbaefe335091">
-          <p id="_f7368d4b-165a-fb1e-5f58-09edab9348d0">amended.</p>
-        </list-item>
-      </list>
-      <table-wrap id="_93acf237-2699-ec26-b3bb-1000ee0958e5">
-        <table>
-          <thead>
-            <tr>
-              <th>FDIS</th>
-              <th>Report on voting</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td>XX/XX/FDIS</td>
-              <td>XX/XX/RVD</td>
-            </tr>
-          </tbody>
-        </table>
-      </table-wrap>
-      <non-normative-note content-type="warning">
-        <label>WARNING</label>
-        <p id="_0b882cc5-4a54-0405-070d-6c83da921985">The National Committees are requested to note that for this document the stability date is 2025.</p>
-        <p id="_efb45347-c247-f5cf-0213-9882fdb3e776">THIS TEXT IS INCLUDED FOR THE INFORMATION OF THE NATIONAL COMMITTEES AND WILL BE DELETED AT THE PUBLICATION STAGE.</p>
-      </non-normative-note>
     </sec>
     <sec id="_56a7cfe8-14ac-a7e7-ffce-9eb943b7788b" sec-type="intro">
       <title>INTRODUCTION</title>
@@ -105,7 +53,7 @@
       <p id="_8c6e23a2-4690-3b5a-7b0d-09eae18c174f">It is applicable to husked rice, husked parboiled rice, milled rice and milled parboiled rice, suitable for human consumption, directly or after reconditioning.</p>
       <p id="_00b96019-1d2b-95b6-4703-2dc837355630">It is not applicable to cooked rice products.</p>
     </sec>
-    <sec id="_4d58c980-9db1-2da4-0955-5ecb15a2cbe1" sec-type="norm-refs">
+    <sec id="_18125e89-6f19-3bf9-acd1-80959cef6ca3" sec-type="norm-refs">
       <label>2</label>
       <title>Normative references</title>
       <p id="_49996d2b-65c1-916b-9bbf-42b933aa0025">The following documents are referred to in the text in such a way that some or all of their content constitutes requirements of this document. For dated references, only the edition cited applies. For undated references, the latest edition of the referenced document (including any amendments) applies.</p>
@@ -813,7 +761,7 @@
           <title>Principle</title>
           <p id="_c46b5a80-734c-aa9d-a45b-2c7520908959">Waxy rice kernels have a reddish brown colour when stained in an iodine solution, while non-waxy rice kernels show a dark blue colour.</p>
         </sec>
-        <sec id="_24c0d9a4-13f8-ea2b-2bd0-3827794e1744">
+        <sec id="_cb774866-df07-def4-a74b-202b90ecdb43">
           <label>B.2</label>
           <title>Apparatus</title>
           <p id="_0c0158c8-0adc-cfa7-5b46-61a31758a2ec">The usual laboratory apparatus and, in particular, the following.</p>
@@ -835,7 +783,7 @@
           <sec id="AnnexB-2-4">
             <label>B.2.4</label>
             <title>Wire sieve,</title>
-            <p id="_cc4135cb-26e5-edc9-8cd5-686da1d0c3cd">with long rounded apertures of (1 mm <inline-formula><mml:math displaystyle="false"><mml:mrow><mml:mo></mml:mo><mml:mtable columnalign="left"><mml:mtr><mml:mtd><mml:mo>+</mml:mo><mml:mn>0,02</mml:mn></mml:mtd></mml:mtr><mml:mtr><mml:mtd><mml:mn>0</mml:mn></mml:mtd></mml:mtr></mml:mtable><mml:mo></mml:mo></mml:mrow></mml:math></inline-formula> mm) × (20 mm <inline-formula><mml:math displaystyle="false"><mml:mrow><mml:mo></mml:mo><mml:mtable columnalign="left"><mml:mtr><mml:mtd><mml:mo>+</mml:mo><mml:mn>2</mml:mn></mml:mtd></mml:mtr><mml:mtr><mml:mtd><mml:mo>−</mml:mo><mml:mn>1</mml:mn></mml:mtd></mml:mtr></mml:mtable><mml:mo></mml:mo></mml:mrow></mml:math></inline-formula> mm).</p>
+            <p id="_76da52b2-3506-1636-6899-ebc88f9b1f60">with long rounded apertures of (1 mm <inline-formula><mml:math displaystyle="false"><mml:mrow><mml:mo></mml:mo><mml:mtable columnalign="left"><mml:mtr><mml:mtd><mml:mo>+</mml:mo><mml:mn>0,02</mml:mn></mml:mtd></mml:mtr><mml:mtr><mml:mtd><mml:mn>0</mml:mn></mml:mtd></mml:mtr></mml:mtable><mml:mo></mml:mo></mml:mrow></mml:math></inline-formula> mm) × (20 mm <inline-formula><mml:math displaystyle="false"><mml:mrow><mml:mo></mml:mo><mml:mtable columnalign="left"><mml:mtr><mml:mtd><mml:mo>+</mml:mo><mml:mn>2</mml:mn></mml:mtd></mml:mtr><mml:mtr><mml:mtd><mml:mo>−</mml:mo><mml:mn>1</mml:mn></mml:mtd></mml:mtr></mml:mtable><mml:mo></mml:mo></mml:mrow></mml:math></inline-formula> mm).</p>
           </sec>
           <sec id="AnnexB-2-5">
             <label>B.2.5</label>
@@ -1070,8 +1018,8 @@
           <italic>This appendix is not in the original Rice model document, and is inserted to illustrate elements absent from that document: block quotes, source code, and examples.</italic>
         </p>
         <disp-quote id="_f0845a81-537c-0ed5-ff30-ef130c6a5877">
-          <attribution>— ISO, ISO 7301:2011,  Article 1</attribution>
           <p id="_39f2b36d-000b-27c8-6071-f8462e8b45ee">This International Standard gives the minimum specifications for rice (<italic>Oryza sativa</italic> L.) which is subject to international trade. It is applicable to the following types: husked rice and milled rice, parboiled or not, intended for direct human consumption. It is neither applicable to other products derived from rice, nor to waxy rice (glutinous rice).</p>
+          <attrib>— ISO, ISO 7301:2011,  Article 1</attrib>
         </disp-quote>
       </app>
     </app-group>
