@@ -443,100 +443,11 @@ RSpec.describe IsoDoc do
        </iso-standard>
     OUTPUT
 
-    html = <<~OUTPUT
-      #{HTML_HDR}
-           <div id="_">
-             <h1 class="ForewordTitle">FOREWORD</h1>
-             <p id="A">This is a preamble</p>
-           </div>
-           <br/>
-           <div class="Section3" id="B">
-             <h1 class="IntroTitle">Introduction</h1>
-             <div id="C"><h2>0.1&#160; Introduction Subsection</h2>
-
-      </div>
-             <p>This is patent boilerplate</p>
-           </div>
-           #{IEC_TITLE1}
-                          <div id="D">
-                  <h1>1  Scope</h1>
-                  <p id="E">Text</p>
-               </div>
-               <div>
-                  <h1>2  Normative References</h1>
-               </div>
-               <div id="H">
-                  <h1>3  Terms, definitions, symbols and abbreviated terms</h1>
-                  <div id="I">
-                     <h2>3.1  Normal Terms</h2>
-                     <p class="TermNum" id="J">3.1.1</p>
-                     <p class="Terms" style="text-align:left;"><b><dfn>Term2</dfn></b></p>
-                  </div>
-                  <div id="K">
-                     <h2>3.2  Symbols</h2>
-                     <div class="figdl">
-                        <dl>
-                           <dt>
-                              <p>Symbol</p>
-                           </dt>
-                           <dd>Definition</dd>
-                        </dl>
-                     </div>
-                  </div>
-               </div>
-               <div id="L" class="Symbols">
-                  <h1>4  Symbols</h1>
-                  <div class="figdl">
-                     <dl>
-                        <dt>
-                           <p>Symbol</p>
-                        </dt>
-                        <dd>Definition</dd>
-                     </dl>
-                  </div>
-               </div>
-               <div id="M">
-                  <h1>5  Clause 4</h1>
-                  <div id="N">
-                     <h2>5.1  Introduction</h2>
-                  </div>
-                  <div id="O">
-                     <h2>5.2  Clause 4.2</h2>
-                  </div>
-               </div>
-               <br/>
-               <div id="P" class="Section3">
-                  <h1 class="Annex"><b>Annex A</b><br/><span class="obligation">(normative)</span><br/><br/><b>Annex</b></h1>
-           <p style="display:none;" class="variant-title-toc">Annex A<br/><span class="obligation">(normative)</span>  Annex</p>
-                  <div id="Q">
-                     <h2>A.1  Annex A.1</h2>
-                     <div id="Q1">
-                        <h3>A.1.1  Annex A.1a</h3>
-                     </div>
-                  </div>
-                  <div id="Q2">
-                     <h2>Appendix 1  An Appendix</h2>
-                  </div>
-               </div>
-               <br/>
-               <div>
-                  <h1 class="Section3">Bibliography</h1>
-                  <div>
-                     <h2 class="Section3">Bibliography Subsection</h2>
-                  </div>
-               </div>
-            </div>
-         </body>
-      </html>
-    OUTPUT
     pres_output = IsoDoc::Iec::PresentationXMLConvert.new(presxml_options)
       .convert("test", input, true)
     expect(strip_guid(pres_output
       .sub(%r{<localized-strings>.*</localized-strings>}m, "")))
       .to be_xml_equivalent_to presxml
-    expect(strip_guid(IsoDoc::Iec::HtmlConvert.new({})
-      .convert("test", pres_output, true)))
-      .to be_html5_equivalent_to html
   end
 
   it "defaults to English" do
@@ -1124,100 +1035,10 @@ RSpec.describe IsoDoc do
        </iso-standard>
     OUTPUT
 
-    html = <<~OUTPUT
-      #{HTML_HDR.sub('Contents', 'Sommaire').sub('INTERNATIONAL ELECTROTECHNICAL COMMISSION', 'COMMISSION ELECTROTECHNIQUE INTERNATIONALE')
-      .gsub('"en"', '"fr"')}
-               <div id="_">
-                 <h1 class="ForewordTitle">AVANT-PROPOS</h1>
-                 <p id="A">This is a preamble</p>
-               </div>
-               <br/>
-               <div class="Section3" id="B">
-                 <h1 class="IntroTitle">Introduction</h1>
-                 <div id="C"><h2>0.1&#160; Introduction Subsection</h2>
-
-          </div>
-                 <p>This is patent boilerplate</p>
-               </div>
-               #{IEC_TITLE1}
-                             <div id="D">
-                   <h1>1  Scope</h1>
-                   <p id="E">Text</p>
-                </div>
-                <div>
-                   <h1>2  Normative References</h1>
-                </div>
-                <div id="H">
-                   <h1>3  Terms, definitions, symbols and abbreviated terms</h1>
-                   <div id="I">
-                      <h2>3.1  Normal Terms</h2>
-                      <p class="TermNum" id="J">3.1.1</p>
-                      <p class="Terms" style="text-align:left;"><b><dfn>Term2</dfn></b></p>
-                   </div>
-                   <div id="K">
-                      <h2>3.2  Symboles</h2>
-                      <div class="figdl">
-                         <dl>
-                            <dt>
-                               <p>Symbol</p>
-                            </dt>
-                            <dd>Definition</dd>
-                         </dl>
-                      </div>
-                   </div>
-                </div>
-                <div id="L" class="Symbols">
-                   <h1>4  Symboles</h1>
-                   <div class="figdl">
-                      <dl>
-                         <dt>
-                            <p>Symbol</p>
-                         </dt>
-                         <dd>Definition</dd>
-                      </dl>
-                   </div>
-                </div>
-                <div id="M">
-                   <h1>5  Clause 4</h1>
-                   <div id="N">
-                      <h2>5.1  Introduction</h2>
-                   </div>
-                   <div id="O">
-                      <h2>5.2  Clause 4.2</h2>
-                   </div>
-                </div>
-                <br/>
-                <div id="P" class="Section3">
-                   <h1 class="Annex"><b>Annexe A</b><br/><span class="obligation">(normative)</span><br/><br/><b>Annex</b></h1>
-                    <p style="display:none;" class="variant-title-toc">Annexe A  Annex</p>
-                   <div id="Q">
-                      <h2>A.1  Annex A.1</h2>
-                      <div id="Q1">
-                         <h3>A.1.1  Annex A.1a</h3>
-                      </div>
-                   </div>
-                   <div id="Q2">
-                      <h2>Appendice 1  An Appendix</h2>
-                   </div>
-                </div>
-                <br/>
-                <div>
-                   <h1 class="Section3">Bibliography</h1>
-                   <div>
-                      <h2 class="Section3">Bibliography Subsection</h2>
-                   </div>
-                </div>
-             </div>
-          </body>
-       </html>
-    OUTPUT
     pres_output = IsoDoc::Iec::PresentationXMLConvert.new(presxml_options)
       .convert("test", input, true)
     expect(strip_guid(pres_output
       .sub(%r{<localized-strings>.*</localized-strings>}m, "")))
       .to be_xml_equivalent_to presxml
-    expect(strip_guid(IsoDoc::Iec::HtmlConvert.new({})
-      .convert("test", pres_output, true)))
-      .to be_html5_equivalent_to html
   end
 end

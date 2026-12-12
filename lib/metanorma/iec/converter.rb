@@ -16,12 +16,15 @@ module Metanorma
         end
       end
 
+      # HTML comes from the document-model engine (metanorma-core); the
+      # old IsoDoc HTML converter is removed.
       def html_converter(node)
-        if node.nil?
-          IsoDoc::Iec::HtmlConvert.new({})
-        else
-          IsoDoc::Iec::HtmlConvert.new(html_extract_attributes(node))
-        end
+        Metanorma::Core::Isodoc.create(
+          :iec, presxml: false, html_engine: :document,
+                lang: node&.attr("language") || "en",
+                script: (node && html_extract_attributes(node)[:script]) ||
+                  "Latn"
+        )
       end
 
       def doc_converter(node)
