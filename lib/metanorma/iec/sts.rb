@@ -1,22 +1,17 @@
 # frozen_string_literal: true
 
-require "ladl"
+require "kaleidl"
 require "metanorma/iec/sts/profile"
 
 module Metanorma
   module Iec
-    # IEC NISO STS through the shared engine (Metanorma::Document::Sts):
-    # the ISO/IEC shared 2.1 emitter/reader, parameterized by the IEC
-    # publisher profile. The IEC label style profile lives in this gem
-    # (canonical home per metanorma#694) and loads through the ladl
-    # engine.
     module Sts
       autoload :Profile, "metanorma/iec/sts/profile"
 
       LABEL_STYLE = File.expand_path("ladl/iec_label_style.lml", __dir__).freeze
 
       def self.label_profile
-        ::Ladl.load_profile(LABEL_STYLE)
+        ::Kaleidl.load_profile(LABEL_STYLE)
       end
 
       def self.convert(input)

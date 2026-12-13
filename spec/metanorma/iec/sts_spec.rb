@@ -96,8 +96,9 @@ RSpec.describe Metanorma::Iec::Sts do
       .to eq(Metanorma::Iso::Sts.validate(xml).errors.map(&:rule_id))
   end
 
-  it "loads the canonical IEC label style profile through the ladl engine" do
+  it "loads the canonical IEC label style profile through the kaleidl engine" do
     profile = described_class.label_profile
-    expect(profile).to be_a(Ladl::Profile)
+    style = profile["instances"].find { |i| i["type"] == "LabelStyle" }
+    expect(style["properties"]["name"]).to eq("Iec Label Style")
   end
 end
