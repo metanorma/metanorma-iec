@@ -597,7 +597,7 @@ RSpec.describe IsoDoc do
                        <semx element="autonum" source="D1">1</semx>
                     </fmt-xref-label>
                  </clause>
-                 <clause id="D2" obligation="normative">
+                 <clause id="D2" inline-header="true" obligation="normative">
                     <fmt-title id="_" depth="2">
                        <span class="fmt-caption-label">
                           <semx element="autonum" source="D">1</semx>
