@@ -1,6 +1,6 @@
 module Metanorma
   module Iec
-    VERSION = "2.9.13".freeze
+    VERSION = "2.9.14".freeze
   end
 end
 
