@@ -111,7 +111,7 @@ RSpec.describe Metanorma::Iec::Sts do
   end
 
   it "loads the canonical IEC label style profile through the kaleidl engine" do
-    profile = described_class.label_profile
+    profile = described_class.label_profile.to_h
     style = profile["instances"].find { |i| i["type"] == "LabelStyle" }
     expect(style["properties"]["name"]).to eq("Iec Label Style")
   end
