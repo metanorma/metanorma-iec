@@ -8,7 +8,7 @@ module Metanorma
     module Sts
       autoload :Profile, "metanorma/iec/sts/profile"
 
-      LABEL_STYLE = File.expand_path("ladl/iec_label_style.lml", __dir__).freeze
+      LABEL_STYLE = File.expand_path("label_style.lml", __dir__).freeze
 
       def self.label_profile
         ::Kaleidl.load_profile(LABEL_STYLE)
