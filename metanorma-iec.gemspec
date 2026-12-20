@@ -31,9 +31,8 @@ Gem::Specification.new do |spec|
   spec.required_ruby_version = Gem::Requirement.new(">= 3.3.0")
 
   spec.add_dependency "metanorma-iso", "~> 3.5.61"
-  spec.add_dependency "metanorma-document", "~> 0.5.34"
   spec.add_dependency "kaleidl", "~> 0.1.11"
-  spec.add_dependency "metanorma", "~> 3.5.54"
+  spec.add_dependency "metanorma", "~> 3.6.0"
   spec.add_dependency "metanorma-plugin-glossarist", "~> 0.5"
   spec.add_dependency "metanorma-plugin-lutaml", "~> 0.7", ">= 0.7.74"
   spec.add_dependency "metanorma-plugin-plantuml", "~> 1.0.0"
