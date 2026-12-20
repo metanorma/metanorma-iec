@@ -96,6 +96,13 @@ RSpec.describe Metanorma::Iec::Sts do
       .to eq(Metanorma::Iso::Sts.validate(xml).errors.map(&:rule_id))
   end
 
+  it "points LABEL_STYLE at the canonical label_style.lml and keeps no ladl/ duplicate" do
+    canonical = File.expand_path("../../../lib/metanorma/iec/label_style.lml", __dir__)
+    expect(described_class::LABEL_STYLE).to eq(canonical)
+    expect(File.exist?(canonical)).to be(true)
+    expect(File.exist?(File.join(File.dirname(canonical), "ladl", "iec_label_style.lml"))).to be(false)
+  end
+
   it "loads the canonical IEC label style profile through the kaleidl engine" do
     profile = described_class.label_profile
     style = profile["instances"].find { |i| i["type"] == "LabelStyle" }
