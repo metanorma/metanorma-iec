@@ -1,4 +1,5 @@
 require "metanorma/processor"
+require "metanorma/docx"
 
 module Metanorma
   module Iec
@@ -13,6 +14,7 @@ module Metanorma
         super.merge(
           html: "html",
           doc: "doc",
+          docx: "docx",
           pdf: "pdf",
           sts: "sts.xml",
         )
@@ -34,7 +36,7 @@ module Metanorma
       end
 
       def use_presentation_xml(ext)
-        return true if ext == :sts
+        return true if %i[sts docx].include?(ext)
 
         super
       end
@@ -54,6 +56,11 @@ module Metanorma
         when :doc
           IsoDoc::Iec::WordConvert.new(options)
             .convert(inname, isodoc_node, nil, outname)
+        when :docx
+          # Shared core DOCX converter; :doc stays on the legacy WordConvert.
+          Metanorma::Docx.convert(
+            presentation_xml_string(isodoc_node, inname), outname
+          )
         when :pdf
           IsoDoc::Iec::PdfConvert.new(options)
             .convert(inname, isodoc_node, nil, outname)
@@ -72,14 +79,19 @@ module Metanorma
 
       private
 
-      # The sts leg takes presentation XML: a String when the caller hands
-      # it over, otherwise the file path (isodoc_node nil).
-      def sts_xml(isodoc_node, inname)
+      # The sts and docx legs take presentation XML: a String when the
+      # caller hands it over, otherwise the file path (isodoc_node nil).
+      def presentation_xml_string(isodoc_node, inname)
         case isodoc_node
         when String then isodoc_node
         when nil then File.read(inname, encoding: "utf-8")
         else isodoc_node.to_xml
-        end.then { |xml| Metanorma::Iec::Sts.convert(xml) }
+        end
+      end
+
+      def sts_xml(isodoc_node, inname)
+        Metanorma::Iec::Sts.convert(presentation_xml_string(isodoc_node,
+                                                            inname))
       end
     end
   end

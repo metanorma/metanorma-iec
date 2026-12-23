@@ -13,7 +13,7 @@ RSpec.describe Metanorma::Iec::Processor do
     end
 
     enabled = routing.select { |_, presentation| presentation }.keys
-    expect(enabled).to contain_exactly(:html, :doc, :pdf)
+    expect(enabled).to contain_exactly(:html, :doc, :docx, :pdf)
   end
 
   describe "#output sts leg" do

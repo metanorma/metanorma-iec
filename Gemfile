@@ -2,6 +2,10 @@ source "https://rubygems.org"
 
 gemspec
 
+# Metanorma::Docx is not in a metanorma release yet (3.6.14 lacks it);
+# the gemspec must require the first release that ships it.
+gem "metanorma", github: "metanorma/metanorma", branch: "main"
+
 group :development, :test do
   gem "canon", "~> 0.3"
   gem "iev", "~> 0.3.0"
