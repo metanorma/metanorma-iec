@@ -111,7 +111,7 @@ RSpec.describe Metanorma::Iec::Processor do
 
   it "registers output formats against metanorma" do
     output = <<~OUTPUT
-      [[:doc, "doc"], [:html, "html"], [:pdf, "pdf"], [:presentation, "presentation.xml"], [:rxl, "rxl"], [:sts, "sts.xml"], [:xml, "xml"]]
+      [[:doc, "doc"], [:docx, "docx"], [:html, "html"], [:pdf, "pdf"], [:presentation, "presentation.xml"], [:rxl, "rxl"], [:sts, "sts.xml"], [:xml, "xml"]]
     OUTPUT
     expect(processor.output_formats.sort.to_s).to eq output.strip
   end
@@ -131,6 +131,35 @@ RSpec.describe Metanorma::Iec::Processor do
     OUTPUT
     expect(strip_guid(processor.input_to_isodoc(input, nil)))
       .to be_xml_equivalent_to output
+  end
+
+  context "with :docx output" do
+    let(:docx_out) { "test.docx" }
+
+    before do
+      FileUtils.rm_f "test.xml"
+      FileUtils.rm_f docx_out
+      File.write("test.xml", inputxml)
+      allow(IsoDoc::Iec::WordConvert).to receive(:new).and_call_original
+      processor.output(inputxml, "test.xml", docx_out, :docx)
+    end
+
+    after do
+      FileUtils.rm_f "test.xml"
+      FileUtils.rm_f docx_out
+    end
+
+    it "writes a DOCX zip" do
+      expect(File.binread(docx_out)).to start_with("PK")
+    end
+
+    it "does not instantiate the legacy WordConvert" do
+      expect(IsoDoc::Iec::WordConvert).not_to have_received(:new)
+    end
+  end
+
+  it "uses presentation XML for :docx" do
+    expect(processor.use_presentation_xml(:docx)).to be true
   end
 
   it "generates STS from Metanorma XML" do
