@@ -24,7 +24,7 @@ RSpec.describe Metanorma::Iec do
   end
 
   it "converts a blank document" do
-    FileUtils.rm_f "test.doc"
+    FileUtils.rm_f "test.docx"
     FileUtils.rm_f "test.html"
     FileUtils.rm_f "test.pdf"
     input = <<~INPUT
@@ -43,7 +43,7 @@ RSpec.describe Metanorma::Iec do
       .to be_xml_equivalent_to output
     expect(File.exist?("test.pdf")).to be true
     expect(File.exist?("test.html")).to be true
-    expect(File.exist?("test.doc")).to be true
+    expect(File.exist?("test.docx")).to be true
     expect(File.exist?("htmlstyle.css")).to be false
   end
 
@@ -822,9 +822,10 @@ RSpec.describe Metanorma::Iec do
     expect(html).to match(%r{<script>})
   end
 
-  it "strips MS-specific CSS" do
+  it "writes Word output as DOCX and no MS-specific CSS in HTML",
+     :aggregate_failures do
     FileUtils.rm_f "test.html"
-    FileUtils.rm_f "test.doc"
+    FileUtils.rm_f %w(test.doc test.docx)
     Asciidoctor.convert(<<~INPUT, *OPTIONS)
       = Document title
       Author
@@ -833,9 +834,9 @@ RSpec.describe Metanorma::Iec do
       :no-isobib:
       :no-pdf:
     INPUT
-    word = File.read("test.doc", encoding: "utf-8")
     html = File.read("test.html", encoding: "utf-8")
-    expect(word).to match(%r[mso-style-name: "Intro Title";]m)
+    expect(File.binread("test.docx", 2)).to eq("PK")
+    expect(File).not_to exist("test.doc")
     expect(html).not_to match(%r[mso-style-name: "Intro Title";]m)
   end
 end
