@@ -111,7 +111,7 @@ RSpec.describe Metanorma::Iec::Processor do
 
   it "registers output formats against metanorma" do
     output = <<~OUTPUT
-      [[:doc, "doc"], [:docx, "docx"], [:html, "html"], [:pdf, "pdf"], [:presentation, "presentation.xml"], [:rxl, "rxl"], [:sts, "sts.xml"], [:xml, "xml"]]
+      [[:doc, "docx"], [:docx, "docx"], [:html, "html"], [:pdf, "pdf"], [:presentation, "presentation.xml"], [:rxl, "rxl"], [:sts, "sts.xml"], [:xml, "xml"]]
     OUTPUT
     expect(processor.output_formats.sort.to_s).to eq output.strip
   end
@@ -133,33 +133,49 @@ RSpec.describe Metanorma::Iec::Processor do
       .to be_xml_equivalent_to output
   end
 
-  context "with :docx output" do
-    let(:docx_out) { "test.docx" }
-
+  shared_examples "native DOCX output" do |format, outname|
     before do
-      FileUtils.rm_f "test.xml"
-      FileUtils.rm_f docx_out
+      FileUtils.rm_f %w[test.xml test.doc test.docx]
       File.write("test.xml", inputxml)
-      allow(IsoDoc::Iec::WordConvert).to receive(:new).and_call_original
-      processor.output(inputxml, "test.xml", docx_out, :docx)
+      allow(IsoDoc::Iso::Docx::Adapter).to receive(:new).and_call_original
+      processor.output(inputxml, "test.xml", outname, format)
     end
 
-    after do
-      FileUtils.rm_f "test.xml"
-      FileUtils.rm_f docx_out
+    after { FileUtils.rm_f %w[test.xml test.doc test.docx] }
+
+    it "writes a DOCX zip to a .docx file" do
+      expect(File.binread("test.docx")).to start_with("PK")
     end
 
-    it "writes a DOCX zip" do
-      expect(File.binread(docx_out)).to start_with("PK")
+    it "writes no .doc file" do
+      expect(File.exist?("test.doc")).to be false
     end
 
-    it "does not instantiate the legacy WordConvert" do
-      expect(IsoDoc::Iec::WordConvert).not_to have_received(:new)
+    it "converts through IsoDoc::Iso::Docx::Adapter" do
+      expect(IsoDoc::Iso::Docx::Adapter).to have_received(:new)
+    end
+
+    it "does not define the legacy Word converter" do
+      expect(IsoDoc::Iec.const_defined?(:WordConvert, false)).to be(false)
     end
   end
 
-  it "uses presentation XML for :docx" do
-    expect(processor.use_presentation_xml(:docx)).to be true
+  context "with :docx output" do
+    it_behaves_like "native DOCX output", :docx, "test.docx"
+  end
+
+  context "with :doc output" do
+    it_behaves_like "native DOCX output", :doc, "test.doc"
+  end
+
+  it "names the :doc output file .docx" do
+    expect(processor.output_formats[:doc]).to eq "docx"
+  end
+
+  %i[doc docx].each do |format|
+    it "uses presentation XML for :#{format}" do
+      expect(processor.use_presentation_xml(format)).to be true
+    end
   end
 
   it "generates STS from Metanorma XML" do

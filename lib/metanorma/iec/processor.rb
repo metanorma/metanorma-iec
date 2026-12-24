@@ -1,5 +1,4 @@
 require "metanorma/processor"
-require "metanorma/docx"
 
 module Metanorma
   module Iec
@@ -13,7 +12,7 @@ module Metanorma
       def output_formats
         super.merge(
           html: "html",
-          doc: "doc",
+          doc: "docx",
           docx: "docx",
           pdf: "pdf",
           sts: "sts.xml",
@@ -36,12 +35,14 @@ module Metanorma
       end
 
       def use_presentation_xml(ext)
-        return true if %i[sts docx].include?(ext)
+        return true if %i[sts doc docx].include?(ext)
 
         super
       end
 
       def output(isodoc_node, inname, outname, format, options = {})
+        return if duplicate_doc_output?(format, options)
+
         options_preprocess(options)
         case format
         when :html
@@ -53,14 +54,10 @@ module Metanorma
                   script: options[:script] || "Latn",
                   fonts: fonts.empty? ? nil : fonts
           ).convert(inname, isodoc_node, nil, outname)
-        when :doc
-          IsoDoc::Iec::WordConvert.new(options)
-            .convert(inname, isodoc_node, nil, outname)
-        when :docx
-          # Shared core DOCX converter; :doc stays on the legacy WordConvert.
-          Metanorma::Docx.convert(
-            presentation_xml_string(isodoc_node, inname), outname
-          )
+        when :doc, :docx
+          # Native DOCX through the ISO uniword adapter; :doc is another
+          # name for :docx and also writes a .docx file.
+          output_word(isodoc_node, inname, outname)
         when :pdf
           IsoDoc::Iec::PdfConvert.new(options)
             .convert(inname, isodoc_node, nil, outname)
@@ -79,7 +76,15 @@ module Metanorma
 
       private
 
-      # The sts and docx legs take presentation XML: a String when the
+      # Compile supplies the source filename and filters output_formats to
+      # the requested jobs. Let :docx alone write their shared file. Direct
+      # calls can carry the full list of supported formats from extract_options.
+      def duplicate_doc_output?(format, options)
+        format == :doc && options[:sourcefilename] &&
+          options[:output_formats]&.key?(:docx)
+      end
+
+      # The STS leg takes presentation XML: a String when the
       # caller hands it over, otherwise the file path (isodoc_node nil).
       def presentation_xml_string(isodoc_node, inname)
         case isodoc_node
@@ -87,6 +92,13 @@ module Metanorma
         when nil then File.read(inname, encoding: "utf-8")
         else isodoc_node.to_xml
         end
+      end
+
+      def output_word(isodoc_node, inname, outname)
+        require "isodoc/iec/docx"
+
+        IsoDoc::Iec::Docx::Converter.new
+          .convert(inname, isodoc_node, nil, outname)
       end
 
       def sts_xml(isodoc_node, inname)

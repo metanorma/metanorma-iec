@@ -1,7 +1,10 @@
 require "spec_helper"
+require_relative "../support/docx_helper"
 
 RSpec.describe IsoDoc do
-  it "processes IsoXML terms" do
+  include DocxHelper
+
+  it "processes IsoXML terms", :aggregate_failures do
     input = <<~INPUT
           <iso-standard xmlns="http://riboseinc.com/isoxml">
           <sections>
@@ -393,95 +396,27 @@ RSpec.describe IsoDoc do
       </iso-standard>
     INPUT
 
-    word = <<~OUTPUT
-      <body lang="EN-US" link="blue" vlink="#954F72">
-         <div class="WordSection2">
-            <p class="page-break">
-               <br clear="all" style="mso-special-character:line-break;page-break-before:always"/>
-            </p>
-            <div id="_" class="TOC">
-               <p class="zzContents">Contents</p>
-            </div>
-            <p class="page-break">
-               <br clear="all" style="mso-special-character:line-break;page-break-before:always"/>
-            </p>
-            <p class="zzSTDTitle1">INTERNATIONAL ELECTROTECHNICAL COMMISSION</p>
-            <p class="zzSTDTitle1">____________</p>
-            <p class="zzSTDTitle1"> </p>
-            <p class="zzSTDTitle1"><b></b></p>
-            <p class="zzSTDTitle1"> </p>
-            <p> </p>
-         </div>
-         <p class="section-break">
-            <br clear="all" class="section"/>
-         </p>
-         <div class="WordSection3">
-            <div id="_">
-               <h1>1<span style="mso-tab-count:1">  </span>Terms and definitions</h1>
-               <p class="TermNum" id="paddy1">1.1</p>
-               <p class="Terms" style="text-align:left;"><b>paddy</b></p>
-               <p class="Definition" id="_">&lt;rice&gt;  rice retaining its husk after threshing</p>
-               <div id="_" class="example">
-                  <p><span class="example_label">EXAMPLE 1</span><span style="mso-tab-count:1">  </span>Foreign seeds, husks, bran, sand, dust.</p>
-                  <div class="ul_wrap">
-                     <ul>
-                        <li id="_">A</li>
-                     </ul>
-                  </div>
-               </div>
-               <div id="_" class="example">
-                  <p><span class="example_label">EXAMPLE 2</span><span style="mso-tab-count:1">  </span></p>
-                  <div class="ul_wrap">
-                     <ul>
-                        <li id="_">A</li>
-                     </ul>
-                  </div>
-               </div>
-               <p>[SOURCE: ISO 7301:2011, 3.1, modified —
-          The term "cargo rice" is shown as deprecated, and Note 1 to entry is not included here]</p>
-               <p class="TermNum" id="paddy">1.2</p>
-               <p class="Terms" style="text-align:left;"><b>paddy</b></p>
-               <p class="AltTerms" style="text-align:left;">paddy rice</p>
-               <p class="AltTerms" style="text-align:left;">rough rice</p>
-               <p class="DeprecatedTerms" style="text-align:left;">DEPRECATED: cargo rice</p>
-               <p class="Definition" id="_">rice retaining its husk after threshing</p>
-               <div id="_" class="example">
-                  <p><span class="example_label">EXAMPLE</span><span style="mso-tab-count:1">  </span></p>
-                  <div class="ul_wrap">
-                     <ul>
-                        <li id="_">A</li>
-                     </ul>
-                  </div>
-               </div>
-               <div id="_" class="Note">
-                  <p class="Note"><span class="termnote_label">Note 1 to entry: </span>The starch of waxy rice consists almost entirely of amylopectin. The kernels have a tendency to stick together after cooking.</p>
-               </div>
-               <div id="_" class="Note">
-                  <p class="Note"><span class="termnote_label">Note 2 to entry: </span></p>
-                  <div class="ul_wrap">
-                     <ul>
-                        <li id="_">A</li>
-                     </ul>
-                  </div>
-                  <p id="_">The starch of waxy rice consists almost entirely of amylopectin. The kernels have a tendency to stick together after cooking.</p>
-               </div>
-               <p>[SOURCE: ISO 7301:2011, 3.1]</p>
-            </div>
-         </div>
-         <br clear="all" style="page-break-before:left;mso-break-type:section-break"/>
-         <div class="colophon"></div>
-      </body>
-    OUTPUT
     pres_output = IsoDoc::Iec::PresentationXMLConvert
       .new(presxml_options)
       .convert("test", input, true)
     expect(strip_guid(pres_output))
       .to be_xml_equivalent_to presxml
-    expect(strip_guid(IsoDoc::Iec::WordConvert.new({})
-      .convert("test", pres_output, true)
-      .sub(%r{^.*<body}m, "<body")
-      .sub(%r{</body>.*$}m, "</body>")))
-      .to be_html4_equivalent_to word
+    doc = docx_part(pres_output)
+    expect(docx_paragraphs(doc, "TermNum")).to eq(%w[1.1 1.2])
+    expect(docx_paragraphs(doc, "Terms")).to eq(%w[paddy paddy])
+    expect(docx_paragraphs(doc, "TermsAdmitted"))
+      .to eq(["paddy rice", "rough rice", "DEPRECATED: cargo rice"])
+    definitions = [
+      "<rice> rice retaining its husk after threshing",
+      "rice retaining its husk after threshing",
+    ]
+    expect(docx_paragraphs(doc, "Definition")).to eq(definitions)
+    expect(docx_paragraphs(doc, "Example"))
+      .to eq(["EXAMPLE 1", "EXAMPLE 2", "EXAMPLE"])
+    expect(docx_paragraphs(doc, "Note").join)
+      .to include("Note 1 to entry:", "Note 2 to entry:", "amylopectin")
+    expect(docx_paragraphs(doc, "Source").first)
+      .to include("ISO 7301:2011, 3.1", "modified", "cargo rice")
   end
 
   it "renders generator errormsg in related in boldface" do

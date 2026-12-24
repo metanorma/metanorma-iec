@@ -1,7 +1,36 @@
 require "spec_helper"
+require_relative "../support/docx_helper"
 
 RSpec.describe IsoDoc do
-  it "processes section names" do
+  include DocxHelper
+
+  it "draws the IEC title block on the foreword page and before the clauses",
+     :aggregate_failures do
+    doc = docx_part(<<~INPUT)
+      <metanorma xmlns="https://www.metanorma.org/ns/standoc">
+      <bibdata/>
+      <preface>
+        <p class="zzSTDTitle1" displayorder="1">INTERNATIONAL ELECTROTECHNICAL COMMISSION</p>
+        <p class="zzSTDTitle1" displayorder="2"><strong>Cereals</strong></p>
+        <foreword id="F" displayorder="3"><fmt-title>FOREWORD</fmt-title><p id="A">Text</p></foreword>
+      </preface>
+      <sections>
+        <p class="zzSTDTitle1" displayorder="4"><strong>Cereals</strong></p>
+        <clause id="D" type="scope" displayorder="5"><fmt-title>Scope</fmt-title><p id="E">Text</p></clause>
+      </sections>
+      </metanorma>
+    INPUT
+    titles = doc.xpath("//w:p[w:pPr/w:pStyle/@w:val='MainTitle1']")
+    expect(titles.map(&:text))
+      .to eq(["INTERNATIONAL ELECTROTECHNICAL COMMISSION", "Cereals", "Cereals"])
+    expect(titles.xpath("./w:pPr/w:jc/@w:val").map(&:value).uniq).to eq(["center"])
+    expect(titles.xpath(".//w:rPr[not(w:caps)]|.//w:color")).to be_empty
+    heading = titles[1].at_xpath("./following-sibling::w:p[1]")
+    expect(heading.text).to eq("FOREWORD")
+    expect(heading.at_xpath("./w:pPr/w:pageBreakBefore/@w:val")&.value).to eq("false")
+  end
+
+  it "processes section names", :aggregate_failures do
     input = <<~INPUT
       <iso-standard xmlns="http://riboseinc.com/isoxml">
       <preface>
@@ -426,122 +455,34 @@ RSpec.describe IsoDoc do
         </iso-standard>
     OUTPUT
 
-    word = <<~OUTPUT
-            <body lang="EN-US" link="blue" vlink="#954F72">
-              <div class="WordSection2">
-                <p class="page-break"><br clear="all" style="mso-special-character:line-break;page-break-before:always"/></p>
-                    <div id="_" class="TOC">
-        <p class="zzContents">Contents</p>
-      </div>
-      <p class="page-break">
-        <br clear="all" style="mso-special-character:line-break;page-break-before:always"/>
-      </p>
-                #{IEC_TITLE}
-                <div id="_">
-                  <h1 class="ForewordTitle">Foreword</h1>
-                  <p id="A">This is a preamble</p>
-                </div>
-                <p class="page-break"><br clear="all" style="mso-special-character:line-break;page-break-before:always"/></p>
-                <div class="Section3" id="B">
-                  <h1 class="IntroTitle">Introduction</h1>
-                  <div id="C">
-           <h2>0.1<span style="mso-tab-count:1">&#160; </span>Introduction Subsection</h2>
-         </div>
-                  <p>This is patent boilerplate</p>
-                </div>
-                <p>&#160;</p>
-              </div>
-              <p class="section-break"><br clear="all" class="section"/></p>
-              <div class="WordSection3">
-              #{IEC_TITLE1}
-            <div id="D">
-                <h1>1<span style="mso-tab-count:1">  </span>Scope</h1>
-                <p id="E">Text</p>
-             </div>
-             <div>
-                <h1>2<span style="mso-tab-count:1">  </span>Normative References</h1>
-             </div>
-             <div id="H">
-                <h1>3<span style="mso-tab-count:1">  </span>Terms, definitions, symbols and abbreviated terms</h1>
-                <div id="I">
-                   <h2>3.1<span style="mso-tab-count:1">  </span>Normal Terms</h2>
-                   <p class="TermNum" id="J">3.1.1</p>
-                   <p class="Terms" style="text-align:left;"><b>Term2</b></p>
-                </div>
-                <div id="K">
-                   <h2>3.2<span style="mso-tab-count:1">  </span>Symbols</h2>
-                   <div align="left">
-                      <table class="dl">
-                         <tr>
-                            <td valign="top" align="left">
-                               <p align="left" style="margin-left:0pt;text-align:left;">Symbol</p>
-                            </td>
-                            <td valign="top">Definition</td>
-                         </tr>
-                      </table>
-                   </div>
-                </div>
-             </div>
-             <div id="L" class="Symbols">
-                <h1>4<span style="mso-tab-count:1">  </span>Symbols</h1>
-                <div align="left">
-                   <table class="dl">
-                      <tr>
-                         <td valign="top" align="left">
-                            <p align="left" style="margin-left:0pt;text-align:left;">Symbol</p>
-                         </td>
-                         <td valign="top">Definition</td>
-                      </tr>
-                   </table>
-                </div>
-             </div>
-             <div id="M">
-                <h1>5<span style="mso-tab-count:1">  </span>Clause 4</h1>
-                <div id="N">
-                   <h2>5.1<span style="mso-tab-count:1">  </span>Introduction</h2>
-                </div>
-                <div id="O">
-                   <h2>5.2<span style="mso-tab-count:1">  </span>Clause 4.2</h2>
-                </div>
-             </div>
-             <p class="page-break">
-                <br clear="all" style="mso-special-character:line-break;page-break-before:always"/>
-             </p>
-             <div id="P" class="Section3">
-                <h1 class="Annex"><b>Annex A</b><br/><span class="obligation">(normative)</span><br/><br/><b>Annex</b></h1>
-         <p style="display:none;" class="variant-title-toc">Annex A<br/><span class="obligation">(normative)</span><span style="mso-tab-count:1">  </span>Annex</p>
-                <div id="Q">
-                   <h2>A.1<span style="mso-tab-count:1">  </span>Annex A.1</h2>
-                   <div id="Q1">
-                      <h3>A.1.1<span style="mso-tab-count:1">  </span>Annex A.1a</h3>
-                   </div>
-                </div>
-                <div id="Q2">
-                   <h2>Appendix 1<span style="mso-tab-count:1">  </span>An Appendix</h2>
-                </div>
-             </div>
-             <p class="page-break">
-                <br clear="all" style="mso-special-character:line-break;page-break-before:always"/>
-             </p>
-             <div>
-                <h1 class="Section3">Bibliography</h1>
-                <div>
-                   <h2 class="Section3">Bibliography Subsection</h2>
-                </div>
-             </div>
-          </div>
-          <br clear="all" style="page-break-before:left;mso-break-type:section-break"/>
-          <div class="colophon"></div>
-       </body>
-    OUTPUT
     pres_output = IsoDoc::Iec::PresentationXMLConvert.new(presxml_options)
       .convert("test", input, true)
     expect(strip_guid(pres_output))
       .to be_xml_equivalent_to presxml
-    expect(strip_guid(IsoDoc::Iec::WordConvert.new({})
-      .convert("test", pres_output, true)
-      .sub(/^.*<body /m, "<body ").sub(%r{</body>.*$}m, "</body>")))
-      .to be_html4_equivalent_to word
+    doc = docx_part(pres_output)
+    expect(docx_paragraphs(doc, "ForewordTitle")).to eq(["Foreword"])
+    expect(docx_paragraphs(doc, "IntroTitle")).to eq(["Introduction"])
+    headings = [
+      "Scope",
+      "Normative References",
+      "Terms, definitions, symbols and abbreviated terms",
+      "Symbols",
+      "Clause 4",
+      "Bibliography",
+    ]
+    subheadings = [
+      "Normal Terms",
+      "Symbols",
+      "Introduction",
+      "Clause 4.2",
+      "Bibliography Subsection",
+    ]
+    expect(docx_paragraphs(doc, "Heading1")).to eq(headings)
+    expect(docx_paragraphs(doc, "Heading2")).to eq(subheadings)
+    expect(docx_paragraphs(doc, "ANNEX")).to eq(["(normative)Annex"])
+    expect(docx_paragraphs(doc, "a2"))
+      .to eq(["0.1Introduction Subsection", "Annex A.1", "An Appendix"])
+    expect(docx_paragraphs(doc, "a3")).to eq(["Annex A.1a"])
   end
 
   it "processes subclauses with and without titles" do
@@ -619,7 +560,7 @@ RSpec.describe IsoDoc do
       .convert("test", input, true))).to be_xml_equivalent_to output
   end
 
-  it "adds colophon to published standard (Word)" do
+  it "adds colophon to published standard (Word)", :aggregate_failures do
     input = <<~INPUT
       <iso-standard xmlns="http://riboseinc.com/isoxml">
       <bibdata>
@@ -630,28 +571,15 @@ RSpec.describe IsoDoc do
       </bibdata>
       <sections>
       </sections>
+      <colophon><clause><p>Published by IEC</p></clause></colophon>
       </iso-standard>
     INPUT
-    output = <<~OUTPUT
-      <body lang="EN-US" link="blue" vlink="#954F72">
-        <div class="WordSection2">
-          <p> </p>
-        </div>
-        <p class="section-break">
-          <br clear="all" class="section"/>
-        </p>
-        <div class="WordSection3">
-        </div>
-        <br clear="all" style="page-break-before:left;mso-break-type:section-break"/>
-        <div class="colophon"></div>
-      </body>
-    OUTPUT
-    expect(IsoDoc::Iec::WordConvert.new({}).convert("test", input, true)
-      .sub(/^.*<body /m, "<body ").sub(%r{</body>.*$}m, "</body>"))
-      .to be_html4_equivalent_to output
+    doc = docx_part(input)
+    expect(docx_paragraphs(doc, "zzCover")).to include("IS stage")
+    expect(doc.xpath("//w:t").last.text).to eq("Published by IEC")
   end
 
-  it "does not add colophon to draft standard (Word)" do
+  it "omits the colophon from draft DOCX", :aggregate_failures do
     input = <<~INPUT
       <iso-standard xmlns="http://riboseinc.com/isoxml">
       <bibdata>
@@ -664,23 +592,9 @@ RSpec.describe IsoDoc do
       </sections>
       </iso-standard>
     INPUT
-    output = <<~OUTPUT
-      <body lang="EN-US" link="blue" vlink="#954F72">
-           <div class="WordSection2">
-             <p> </p>
-           </div>
-           <p class="section-break">
-             <br clear="all" class="section"/>
-           </p>
-           <div class="WordSection3">
-           </div>
-         </body>
-    OUTPUT
-    expect(IsoDoc::Iec::WordConvert.new({})
-      .convert("test", input, true)
-      .sub(/^.*<body /m, "<body ")
-      .sub(%r{</body>.*$}m, "</body>"))
-      .to be_html4_equivalent_to output
+    doc = docx_part(input)
+    expect(docx_paragraphs(doc, "zzCover")).to include("CD stage")
+    expect(doc.xpath("//w:t").last.text).to eq("Contents")
   end
 
   it "adds boilerplate to foreword" do

@@ -28,12 +28,10 @@ module Metanorma
         )
       end
 
-      def doc_converter(node)
-        if node.nil?
-          IsoDoc::Iec::WordConvert.new({})
-        else
-          IsoDoc::Iec::WordConvert.new(doc_extract_attributes(node))
-        end
+      def doc_converter(_node)
+        require "isodoc/iec/docx"
+
+        IsoDoc::Iec::Docx::Converter.new
       end
 
       def pdf_converter(node)

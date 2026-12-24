@@ -1,7 +1,10 @@
 require "spec_helper"
+require_relative "../support/docx_helper"
 
 RSpec.describe IsoDoc::Iec do
-  it "processes formulae (Word)" do
+  include DocxHelper
+
+  it "processes formulae (Word)", :aggregate_failures do
     input = <<~INPUT
           <iso-standard xmlns="http://riboseinc.com/isoxml">
           <preface><foreword displayorder="1"><fmt-title id="_">FOREWORD</fmt-title>
@@ -26,59 +29,12 @@ RSpec.describe IsoDoc::Iec do
           </foreword></preface>
           </iso-standard>
     INPUT
-    output = <<~OUTPUT
-      <html xmlns:epub='http://www.idpf.org/2007/ops' lang='en'>
-               <head>
-               <meta content="text/html; charset=UTF-8" http-equiv="Content-Type"/>
-                 <style>
-                 </style>
-                 <style>
-                 </style>
-               </head>
-                <body lang="EN-US" link="blue" vlink="#954F72">
-                            <div class="WordSection2">
-                <div>
-                   <h1 class="ForewordTitle">FOREWORD</h1>
-                   <div id="_">
-                      <div class="formula">
-                         <p class="formula"><span style="mso-tab-count:1">  </span><span class="stem">(#(r = 1 %)#)</span></p>
-                      </div>
-               <div align="left">
-                  <table id="_" class="dl">
-                     <tr>
-                        <td valign="top" align="left">
-                           <p align="left" style="margin-left:0pt;text-align:left;"><span class="stem">(#(r)#)</span></p>
-                        </td>
-                        <td valign="top">
-                           <p id="_">is the repeatability limit.</p>
-                        </td>
-                     </tr>
-                  </table>
-               </div>
-                      <div id="_" class="Note">
-                         <p class="Note"><span class="note_label">NOTE<span style="mso-tab-count:1">  </span></span>[durationUnits] is essentially a duration statement without the "P" prefix. "P" is unnecessary because between "G" and "U" duration is always expressed. </p>
-                      </div>
-                   </div>
-                   <div id="_">
-                      <div class="formula">
-                         <p class="formula"><span style="mso-tab-count:1">  </span><span class="stem">(#(r = 1 %)#)</span><span style="mso-tab-count:1">  </span>(1)</p>
-                      </div>
-                   </div>
-                </div>
-                <p> </p>
-             </div>
-             <p class="section-break">
-                <br clear="all" class="section"/>
-             </p>
-             <div class="WordSection3"></div>
-           <br clear="all" style="page-break-before:left;mso-break-type:section-break"/>
-           <div class="colophon"></div>
-         </body>
-       </html>
-    OUTPUT
-    expect(strip_guid(IsoDoc::Iec::WordConvert.new({})
-      .convert("test", input, true)))
-      .to be_html4_equivalent_to output
+    doc = docx_part(input)
+    expect(docx_paragraphs(doc, "Formula")).to eq(["r = 1 %", "r = 1 %(1)"])
+    expect(docx_paragraphs(doc, "Tablebody"))
+      .to eq(["r", "is the repeatability limit."])
+    expect(docx_paragraphs(doc, "Note").first)
+      .to start_with("NOTE[durationUnits] is essentially a duration statement")
   end
 
   it "cross-references formulae" do
