@@ -98,7 +98,9 @@ module Metanorma
       # template carries the styles. A ".doc" outname is written as
       # ".docx": the adapter would otherwise save MHTML.
       def output_word(isodoc_node, inname, outname)
-        IsoDoc::Iso::Docx::Adapter.new
+        require "isodoc/iec/docx"
+
+        IsoDoc::Iec::Docx::Adapter.new
           .convert(presentation_xml_string(isodoc_node, inname),
                    docx_outname(outname))
       end
