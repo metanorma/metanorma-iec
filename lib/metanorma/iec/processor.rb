@@ -41,6 +41,8 @@ module Metanorma
       end
 
       def output(isodoc_node, inname, outname, format, options = {})
+        return if duplicate_doc_output?(format, options)
+
         options_preprocess(options)
         case format
         when :html
@@ -73,6 +75,14 @@ module Metanorma
       end
 
       private
+
+      # Compile supplies the source filename and filters output_formats to
+      # the requested jobs. Let :docx alone write their shared file. Direct
+      # calls can carry the full list of supported formats from extract_options.
+      def duplicate_doc_output?(format, options)
+        format == :doc && options[:sourcefilename] &&
+          options[:output_formats]&.key?(:docx)
+      end
 
       # The sts and docx legs take presentation XML: a String when the
       # caller hands it over, otherwise the file path (isodoc_node nil).

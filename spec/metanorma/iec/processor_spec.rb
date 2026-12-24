@@ -7,6 +7,14 @@ RSpec.describe Metanorma::Iec::Processor do
     expect(processor.use_presentation_xml(:sts)).to be true
   end
 
+  it "still writes :doc when called directly with all supported formats" do
+    adapter = instance_spy(IsoDoc::Iso::Docx::Adapter)
+    allow(IsoDoc::Iso::Docx::Adapter).to receive(:new).and_return(adapter)
+    options = processor.extract_options(ASCIIDOC_BLANK_HDR)
+    processor.output("<metanorma/>", "test.xml", "test.doc", :doc, options)
+    expect(adapter).to have_received(:convert).with("<metanorma/>", "test.docx")
+  end
+
   it "keeps the base presentation routing for every other format" do
     routing = (processor.output_formats.keys - [:sts]).to_h do |format|
       [format, processor.use_presentation_xml(format)]
