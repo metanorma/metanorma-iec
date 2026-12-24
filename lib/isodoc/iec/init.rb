@@ -11,8 +11,8 @@ module IsoDoc
       end
 
       def xref_init(lang, script, _klass, labels, options)
-        p = WordConvert.new(language: lang, script: script)
-        @xrefs = Xref.new(lang, script, p, labels, options)
+        host = XrefHost.new(language: lang, script: script)
+        @xrefs = Xref.new(lang, script, host, labels, options)
       end
 
       def i18n_init(lang, script, locale, i18nyaml = nil)
@@ -37,6 +37,12 @@ module IsoDoc
       def annotate_docid?(_id)
         false
       end
+    end
+
+    # Presentation XML also calls #info on the xref host for IEC metadata.
+    class XrefHost < IsoDoc::Convert
+      include IsoDoc::Iso::Init
+      include Init
     end
   end
 end

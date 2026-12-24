@@ -11,6 +11,7 @@ RSpec.describe Metanorma::Iec::Processor do
   let(:output) { File.join(dir, "doc1.docx") }
 
   before do
+    hide_const("IsoDoc::Iso::WordConvert")
     File.write(source, <<~ADOC)
       = Document title
       Author

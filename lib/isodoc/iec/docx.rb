@@ -5,15 +5,118 @@ require "isodoc/iso/docx"
 module IsoDoc
   module Iec
     module Docx
+      # The Asciidoctor output hook supplies an IsoDoc filename, optional
+      # presentation XML and a .doc destination. The adapter uses the
+      # destination extension to choose between MHTML and DOCX.
+      class Converter
+        def convert(filename, xml = nil, _debug = nil, output = nil)
+          output ||= "#{filename.sub(/(?:\.presentation)?\.xml\z/i, '')}.docx"
+          xml ||= File.read(filename, encoding: "UTF-8")
+          xml = xml.to_xml if xml.respond_to?(:to_xml)
+          Adapter.new.convert(xml, output.sub(/\.doc\z/i, ".docx"))
+        end
+      end
+
+      # IEC presentation XML puts a title block, as plain paragraphs, ahead of
+      # the foreword. The ISO preface model has no paragraphs.
+      class Preface < Metanorma::Iso::Document::Sections::IsoPreface
+        attribute :p, Metanorma::Document::Components::Paragraphs::ParagraphBlock,
+                  collection: true
+
+        xml do
+          element "preface"
+          ordered
+          map_element "p", to: :p
+        end
+      end
+
+      class Root < Metanorma::Iso::Document::Root
+        attribute :preface, Preface
+      end
+
       # Keep the ISO adapter's document rendering and template relationships.
       # IEC puts the copyright and PAGE field together in the running header.
       class Adapter < Iso::Docx::Adapter
         private
 
+        # Parses into the IEC root itself: released metanorma-iso adapters
+        # do not ask root_class and read the ISO root.
+        def parse_xml(source)
+          parse_model_with_ordering(root_class, flatten_number_stems(source))
+        end
+
+        def root_class
+          Root
+        end
+
         def visit_root(model, doc)
           renderer = HeaderFooterRenderer.new(@resolver, model.bibdata)
           @section_manager = SectionManager.new(@resolver, renderer)
           super
+        end
+
+        def build_zone_renderers
+          super
+          titles = TitleBlockRenderer.new(resolver: @resolver,
+                                          inline_renderer: @inline_renderer)
+          @middle_title_renderer = titles
+          @preface_renderer = new_renderer(PrefaceRenderer, titles: titles)
+        end
+      end
+
+      # The IEC titles as the presentation XML words them, in capitals and
+      # centered: ahead of the foreword and ahead of the first clause.
+      class TitleBlockRenderer
+        TITLE_CLASS = /\AzzSTDTitle\d?\z/
+
+        def initialize(resolver:, inline_renderer:)
+          @resolver = resolver
+          @inline_renderer = inline_renderer
+        end
+
+        # Stands in for the ISO middle title.
+        def render(model, doc)
+          render_paragraphs(model.sections, doc)
+        end
+
+        def render_paragraphs(container, doc)
+          titles = Array(container&.p).select do |paragraph|
+            TITLE_CLASS.match?(paragraph.class_attr.to_s)
+          end
+          titles.each { |paragraph| doc << title(paragraph) }
+        end
+
+        private
+
+        def title(paragraph)
+          para = Uniword::Builder::ParagraphBuilder.new
+          para.style = @resolver.paragraph_style(:main_title1)
+          para.align = "center"
+          @inline_renderer.render(paragraph, para)
+          para.build.runs.each do |run|
+            Uniword::Builder::RunBuilder.new(run).caps
+          end
+          para
+        end
+      end
+
+      class PrefaceRenderer < Iso::Docx::PrefaceRenderer
+        def initialize(titles:, **)
+          super(**)
+          @titles = titles
+        end
+
+        # The heading after the title block stays on its page: the heading
+        # styles start a new one.
+        def render(preface, doc)
+          drawn = @titles.render_paragraphs(preface, doc)
+          heading = doc.model.body.paragraphs.size
+          super
+          return if drawn.empty?
+
+          doc.model.body.paragraphs[heading]&.properties
+            &.page_break_before_wrapper =
+            Uniword::Properties::PageBreakBefore.new(value: false)
         end
       end
 

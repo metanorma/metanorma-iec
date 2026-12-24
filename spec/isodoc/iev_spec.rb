@@ -1,6 +1,9 @@
 require "spec_helper"
+require_relative "../support/docx_helper"
 
 RSpec.describe IsoDoc do
+  include DocxHelper
+
   it "processes introductions under IEV" do
     input = <<~INPUT
             <iso-standard xmlns="http://riboseinc.com/isoxml">
@@ -645,9 +648,7 @@ RSpec.describe IsoDoc do
       .to be_xml_equivalent_to presxml
   end
 
-  it "populates Word template with terms reference labels" do
-    FileUtils.rm_f "test.doc"
-    FileUtils.rm_f "test.html"
+  it "renders term reference labels in DOCX", :aggregate_failures do
     input = <<~INPUT
               <iso-standard xmlns="http://riboseinc.com/isoxml">
               <bibdata type='standard'>
@@ -786,27 +787,14 @@ RSpec.describe IsoDoc do
     expect(strip_guid(pres_output
       .sub(%r{<localized-strings>.*</localized-strings>}m, "")))
       .to be_xml_equivalent_to presxml
-    IsoDoc::Iec::WordConvert.new({}).convert("test", pres_output, false)
-    word = File.read("test.doc")
-      .sub(/^.*<div class="WordSection3">/m, '<div class="WordSection3">')
-      .sub(%r{<br clear="all" style="page-break-before:left;mso-break-type:section-break"/>.*$}m, "")
-    expect(strip_guid(word))
-      .to be_xml_equivalent_to <<~OUTPUT
-      <div class="WordSection3">
-            <div>
-              <a name="_" id="_"></a>
-              <h1 class="main">1<span style="mso-tab-count:1">&#xA0; </span>Terms and definitions</h1>
-              <p class="MsoNormal">
-                <br clear="all" style="mso-special-character:line-break;page-break-before:always"/>
-              </p>
-              <div><a name="_" id="_"></a><h2 class="zzSTDTitle2"><b>192-01 General</b></h2>
-      <p class="TermNum"><a name="paddy1" id="paddy1"></a>192-01-01</p><p class="Terms" style="text-align:left;"><b>paddy</b></p>
-      <p class="Definition" style="margin-top:12.0pt;"><a name="_" id="_"></a>rice retaining its husk after threshing</p>
-      <p class="MsoNormal">SOURCE: ISO 7301:2011, 3.1, modified &#x2014; The term "cargo rice" is shown as deprecated, and Note 1 to entry is not included here</p>
-      </div>
-            </div>
-          </div>
-      OUTPUT
+    doc = docx_part(pres_output)
+    expect(docx_paragraphs(doc, "TOC2").first).to start_with("192-01 General")
+    expect(docx_paragraphs(doc, "TermNum")).to eq(["192-01-01"])
+    expect(docx_paragraphs(doc, "Terms")).to eq(["paddy"])
+    expect(docx_paragraphs(doc, "Definition"))
+      .to eq(["rice retaining its husk after threshing"])
+    expect(docx_paragraphs(doc, "Source").first)
+      .to include("ISO 7301:2011, 3.1", "modified", "cargo rice")
   end
 
   it "convert termbase references to the current document to xrefs" do

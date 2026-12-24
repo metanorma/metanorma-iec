@@ -84,7 +84,7 @@ module Metanorma
           options[:output_formats]&.key?(:docx)
       end
 
-      # The sts and docx legs take presentation XML: a String when the
+      # The STS leg takes presentation XML: a String when the
       # caller hands it over, otherwise the file path (isodoc_node nil).
       def presentation_xml_string(isodoc_node, inname)
         case isodoc_node
@@ -94,21 +94,11 @@ module Metanorma
         end
       end
 
-      # No IEC Word reference file exists, so the adapter's default
-      # template carries the styles. A ".doc" outname is written as
-      # ".docx": the adapter would otherwise save MHTML.
       def output_word(isodoc_node, inname, outname)
         require "isodoc/iec/docx"
 
-        IsoDoc::Iec::Docx::Adapter.new
-          .convert(presentation_xml_string(isodoc_node, inname),
-                   docx_outname(outname))
-      end
-
-      def docx_outname(outname)
-        return outname unless File.extname(outname).casecmp?(".doc")
-
-        "#{outname.delete_suffix(File.extname(outname))}.docx"
+        IsoDoc::Iec::Docx::Converter.new
+          .convert(inname, isodoc_node, nil, outname)
       end
 
       def sts_xml(isodoc_node, inname)
