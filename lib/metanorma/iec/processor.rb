@@ -1,5 +1,4 @@
 require "metanorma/processor"
-require "metanorma/docx"
 
 module Metanorma
   module Iec
@@ -13,7 +12,7 @@ module Metanorma
       def output_formats
         super.merge(
           html: "html",
-          doc: "doc",
+          doc: "docx",
           docx: "docx",
           pdf: "pdf",
           sts: "sts.xml",
@@ -36,7 +35,7 @@ module Metanorma
       end
 
       def use_presentation_xml(ext)
-        return true if %i[sts docx].include?(ext)
+        return true if %i[sts doc docx].include?(ext)
 
         super
       end
@@ -53,14 +52,10 @@ module Metanorma
                   script: options[:script] || "Latn",
                   fonts: fonts.empty? ? nil : fonts
           ).convert(inname, isodoc_node, nil, outname)
-        when :doc
-          IsoDoc::Iec::WordConvert.new(options)
-            .convert(inname, isodoc_node, nil, outname)
-        when :docx
-          # Shared core DOCX converter; :doc stays on the legacy WordConvert.
-          Metanorma::Docx.convert(
-            presentation_xml_string(isodoc_node, inname), outname
-          )
+        when :doc, :docx
+          # Native DOCX through the ISO uniword adapter; :doc is another
+          # name for :docx and also writes a .docx file.
+          output_word(isodoc_node, inname, outname)
         when :pdf
           IsoDoc::Iec::PdfConvert.new(options)
             .convert(inname, isodoc_node, nil, outname)
@@ -87,6 +82,21 @@ module Metanorma
         when nil then File.read(inname, encoding: "utf-8")
         else isodoc_node.to_xml
         end
+      end
+
+      # No IEC Word reference file exists, so the adapter's default
+      # template carries the styles. A ".doc" outname is written as
+      # ".docx": the adapter would otherwise save MHTML.
+      def output_word(isodoc_node, inname, outname)
+        IsoDoc::Iso::Docx::Adapter.new
+          .convert(presentation_xml_string(isodoc_node, inname),
+                   docx_outname(outname))
+      end
+
+      def docx_outname(outname)
+        return outname unless File.extname(outname).casecmp?(".doc")
+
+        "#{outname.delete_suffix(File.extname(outname))}.docx"
       end
 
       def sts_xml(isodoc_node, inname)
