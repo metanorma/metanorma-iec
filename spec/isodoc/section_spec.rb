@@ -361,8 +361,6 @@ RSpec.describe IsoDoc do
             <span class="fmt-element-name">Annex</span>
             <semx element="autonum" source="P">A</semx>
          </span>
-         <br/>
-         <span class="fmt-obligation">(normative)</span>
          <span class="fmt-caption-delim">
             <tab/>
          </span>
