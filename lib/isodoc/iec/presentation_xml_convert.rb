@@ -64,6 +64,7 @@ module IsoDoc
         ins.next = <<~CLAUSE
           <clause type='boilerplate_legal' #{add_id_text}>#{to_xml(boilerplate.children)}</clause>
         CLAUSE
+        strip_duplicate_ids(nil, boilerplate, ins.next_element)
       end
 
       def insert_middle_title(docxml)

@@ -52,7 +52,7 @@ module IsoDoc
         obl = l10n("(#{@labels['inform_annex']})")
         clause["obligation"] == "normative" and
           obl = l10n("(#{@labels['norm_annex']})")
-        obl = "<span class='fmt-obligation'>#{l10n obl}</fmt>"
+        obl = "<span class='fmt-obligation'>#{l10n obl}</span>"
         s = labelled_autonum(@labels["annex"], num)
         l10n("<strong><span class='fmt-caption-label'>#{s}</span></strong><br/>#{obl}")
       end
