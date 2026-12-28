@@ -360,8 +360,6 @@ RSpec.describe IsoDoc::Iec do
         </ol>
         </li>
         </ol>
-        </li>
-      </ol>
       </foreword></preface>
       </iso-standard>
     INPUT

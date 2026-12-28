@@ -887,7 +887,7 @@ RSpec.describe IsoDoc do
           <terms id="_general" obligation="normative"><title>General</title>
       <term id="item" language="en" tag="item">
       <preferred><expression language="en"><name>system</name></expression><field-of-application>in dependability</field-of-application></preferred>
-      <preferred><expression language="de"><name>Betrachtungseinheit</name<grammar><gender>feminine</gender></grammar></expression></preferred>
+      <preferred><expression language="de"><name>Betrachtungseinheit</name><grammar><gender>feminine</gender></grammar></expression></preferred>
       <preferred><expression language="ja"><name>アイテム</name></expression></preferred>
       <preferred><expression language="de"><name>Einheit</name><grammar><gender>feminine</gender></grammar></expression></preferred>
       <preferred><expression language="zh"><name>&#20135;&#21697;</name></expression><field-of-application>在可靠性方面</field-of-application></preferred>
@@ -911,7 +911,7 @@ RSpec.describe IsoDoc do
         <modification>modified by extension to suit the dependability context</modification>
       </source></term>
       <term id="item-fr" language="fr" tag="item">
-      <preferred><expression language="fr"><name>entité</name<grammar><gender>masculine</gender></grammar></expression>
+      <preferred><expression language="fr"><name>entité</name><grammar><gender>masculine</gender></grammar></expression>
       <field-of-application>en sûreté de fonctionnement</field-of-application>
       </preferred>
       <related type='contrast'><preferred><expression><name>Designation cinquième</name></expression></preferred><xref target="paddy1"/></related>
