@@ -8,8 +8,10 @@ module IsoDoc
       def i18n_init(lang, script, locale, i18nyaml = nil)
         super
         @i18n_lg = {}
-        @i18n_lg["en"] = I18n.new("en", "Latn", i18nyaml: i18nyaml || @i18nyaml)
-        @i18n_lg["fr"] = I18n.new("fr", "Latn", i18nyaml: i18nyaml || @i18nyaml)
+        @i18n_lg["en"] = Metanorma::Iec::I18n
+          .new("en", "Latn", i18nyaml: i18nyaml || @i18nyaml)
+        @i18n_lg["fr"] = Metanorma::Iec::I18n
+          .new("fr", "Latn", i18nyaml: i18nyaml || @i18nyaml)
         @i18n_lg["default"] = @i18n
       end
 
@@ -28,8 +30,8 @@ module IsoDoc
                      horizontal_dict: ["./ext/horizontal", nil] }.freeze
 
       def bibdata_i18n(bib)
-        [{ lang: "en", i18n: IsoDoc::Iec::I18n.new("en", "Latn") },
-         { lang: "fr", i18n: IsoDoc::Iec::I18n.new("fr", "Latn") }].each do |v|
+        [{ lang: "en", i18n: Metanorma::Iec::I18n.new("en", "Latn") },
+         { lang: "fr", i18n: Metanorma::Iec::I18n.new("fr", "Latn") }].each do |v|
           DICT_PATHS.each do |lbl, xpath|
             hash_translate(bib, v[:i18n].get[lbl.to_s], xpath[0], xpath[1],
                            v[:lang])

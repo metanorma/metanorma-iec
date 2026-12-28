@@ -8,8 +8,8 @@ RSpec.describe Metanorma::Iec::Processor do
   end
 
   it "still writes :doc when called directly with all supported formats" do
-    adapter = instance_spy(IsoDoc::Iso::Docx::Adapter)
-    allow(IsoDoc::Iso::Docx::Adapter).to receive(:new).and_return(adapter)
+    adapter = instance_spy(Metanorma::Iso::Docx::Adapter)
+    allow(Metanorma::Iso::Docx::Adapter).to receive(:new).and_return(adapter)
     options = processor.extract_options(ASCIIDOC_BLANK_HDR)
     processor.output("<metanorma/>", "test.xml", "test.doc", :doc, options)
     expect(adapter).to have_received(:convert).with("<metanorma/>", "test.docx")
@@ -34,7 +34,6 @@ RSpec.describe Metanorma::Iec::Processor do
     before do
       File.write(presentation, "<iec-standard/>")
       allow(Metanorma::Iec::Sts).to receive(:convert).and_return("<standard/>")
-      allow(IsoDoc::Iso::StsConvert).to receive(:new)
       processor.output(nil, presentation, output, :sts)
     end
 
@@ -43,8 +42,8 @@ RSpec.describe Metanorma::Iec::Processor do
         .with("<iec-standard/>")
     end
 
-    it "does not instantiate the mnconvert adapter" do
-      expect(IsoDoc::Iso::StsConvert).not_to have_received(:new)
+    it "has no mnconvert adapter" do
+      expect(defined?(IsoDoc::Iso::StsConvert)).to be_nil
     end
 
     it "writes the transformed STS to the output file" do

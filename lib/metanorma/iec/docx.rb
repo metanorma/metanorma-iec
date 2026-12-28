@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
-require "isodoc/iso/docx"
+require "metanorma/iso/docx"
+require "metanorma/iso/document"
 
 module Metanorma
   module Iec
@@ -36,14 +37,8 @@ module Metanorma
 
       # Keep the ISO adapter's document rendering and template relationships.
       # IEC puts the copyright and PAGE field together in the running header.
-      class Adapter < IsoDoc::Iso::Docx::Adapter
+      class Adapter < Metanorma::Iso::Docx::Adapter
         private
-
-        # Parses into the IEC root itself: released metanorma-iso adapters
-        # do not ask root_class and read the ISO root.
-        def parse_xml(source)
-          parse_model_with_ordering(root_class, flatten_number_stems(source))
-        end
 
         def root_class
           Root
@@ -100,7 +95,7 @@ module Metanorma
         end
       end
 
-      class PrefaceRenderer < IsoDoc::Iso::Docx::PrefaceRenderer
+      class PrefaceRenderer < Metanorma::Iso::Docx::PrefaceRenderer
         def initialize(titles:, **)
           super(**)
           @titles = titles
@@ -120,7 +115,7 @@ module Metanorma
         end
       end
 
-      class SectionManager < IsoDoc::Iso::Docx::SectionManager
+      class SectionManager < Metanorma::Iso::Docx::SectionManager
         # WordSection1 uses the same running lines as the front matter.
         def insert_cover_section(doc)
           section = build_section(margins: COVER_MARGINS)
@@ -137,7 +132,7 @@ module Metanorma
         end
       end
 
-      class HeaderFooterRenderer < IsoDoc::Iso::Docx::HeaderFooterRenderer
+      class HeaderFooterRenderer < Metanorma::Iso::Docx::HeaderFooterRenderer
         def initialize(resolver, bibdata)
           super(resolver)
           @label = header_label(bibdata)
@@ -158,7 +153,7 @@ module Metanorma
         private
 
         def header_runs(parity)
-          page = page_number_runs(IsoDoc::Iso::Docx::PageScheme.arabic)
+          page = page_number_runs(Metanorma::Iso::Docx::PageScheme.arabic)
           runs = [center_margin_tab, text_run("– "), *page, text_run(" –")]
           if parity == :even
             runs.push(right_margin_tab, text_run(@label))
