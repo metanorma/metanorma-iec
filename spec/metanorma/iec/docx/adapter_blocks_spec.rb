@@ -5,8 +5,8 @@ require_relative "../../../support/docx_helper"
 RSpec.describe Metanorma::Iec::Docx::Adapter do
   include DocxHelper
 
-  def formulae_xml
-    <<~INPUT
+  it "processes formulae (Word)", :aggregate_failures do
+    input = <<~INPUT
           <iso-standard xmlns="http://riboseinc.com/isoxml">
           <preface><foreword displayorder="1"><fmt-title id="_">FOREWORD</fmt-title>
           <formula id="_be9158af-7e93-4ee2-90c5-26d31c181934" unnumbered="true">
@@ -30,18 +30,11 @@ RSpec.describe Metanorma::Iec::Docx::Adapter do
           </foreword></preface>
           </iso-standard>
     INPUT
-  end
-
-  def check_formula_key_and_note(doc)
+    doc = docx_part(input)
+    expect(docx_paragraphs(doc, "Formula")).to eq(["r = 1 %", "r = 1 %(1)"])
     expect(docx_paragraphs(doc, "Tablebody"))
       .to eq(["r", "is the repeatability limit."])
     expect(docx_paragraphs(doc, "Note").first)
       .to start_with("NOTE[durationUnits] is essentially a duration statement")
-  end
-
-  it "processes formulae (Word)", :aggregate_failures do
-    doc = docx_part(formulae_xml)
-    expect(docx_paragraphs(doc, "Formula")).to eq(["r = 1 %", "r = 1 %(1)"])
-    check_formula_key_and_note(doc)
   end
 end

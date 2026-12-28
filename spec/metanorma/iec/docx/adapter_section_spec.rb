@@ -5,13 +5,9 @@ require_relative "../../../support/docx_helper"
 RSpec.describe Metanorma::Iec::Docx::Adapter do
   include DocxHelper
 
-  let(:pres_output) do
-    IsoDoc::Iec::PresentationXMLConvert.new(presxml_options)
-      .convert("test", section_xml, true)
-  end
-
-  def title_xml
-    <<~INPUT
+  it "draws the IEC title block on the foreword page and before the clauses",
+     :aggregate_failures do
+    doc = docx_part(<<~INPUT)
       <metanorma xmlns="https://www.metanorma.org/ns/standoc">
       <bibdata/>
       <preface>
@@ -25,34 +21,18 @@ RSpec.describe Metanorma::Iec::Docx::Adapter do
       </sections>
       </metanorma>
     INPUT
-  end
-
-  def check_title_format(titles)
+    titles = doc.xpath("//w:p[w:pPr/w:pStyle/@w:val='MainTitle1']")
     expect(titles.map(&:text))
-      .to eq(["INTERNATIONAL ELECTROTECHNICAL COMMISSION", "Cereals",
-              "Cereals"])
-    expect(titles.xpath("./w:pPr/w:jc/@w:val").map(&:value).uniq)
-      .to eq(["center"])
-  end
-
-  def check_foreword_heading(titles)
+      .to eq(["INTERNATIONAL ELECTROTECHNICAL COMMISSION", "Cereals", "Cereals"])
+    expect(titles.xpath("./w:pPr/w:jc/@w:val").map(&:value).uniq).to eq(["center"])
+    expect(titles.xpath(".//w:rPr[not(w:caps)]|.//w:color")).to be_empty
     heading = titles[1].at_xpath("./following-sibling::w:p[1]")
     expect(heading.text).to eq("FOREWORD")
-    expect(heading.at_xpath("./w:pPr/w:pageBreakBefore/@w:val")&.value)
-      .to eq("false")
+    expect(heading.at_xpath("./w:pPr/w:pageBreakBefore/@w:val")&.value).to eq("false")
   end
 
-  it "draws the IEC title block on the foreword page and before the clauses",
-     :aggregate_failures do
-    doc = docx_part(title_xml)
-    titles = doc.xpath("//w:p[w:pPr/w:pStyle/@w:val='MainTitle1']")
-    check_title_format(titles)
-    expect(titles.xpath(".//w:rPr[not(w:caps)]|.//w:color")).to be_empty
-    check_foreword_heading(titles)
-  end
-
-  def section_xml
-    <<~INPUT
+  it "processes section names", :aggregate_failures do
+    input = <<~INPUT
       <iso-standard xmlns="http://riboseinc.com/isoxml">
       <preface>
       <foreword obligation="informative">
@@ -117,10 +97,8 @@ RSpec.describe Metanorma::Iec::Docx::Adapter do
        </bibliography>
        </iso-standard>
     INPUT
-  end
 
-  def expected_xml
-    <<~OUTPUT
+    presxml = <<~OUTPUT
        <iso-standard xmlns="http://riboseinc.com/isoxml" type="presentation">
        #{PREFACE}
                <foreword obligation="informative" displayorder="8" id="_">
@@ -475,14 +453,14 @@ RSpec.describe Metanorma::Iec::Docx::Adapter do
            </bibliography>
         </iso-standard>
     OUTPUT
-  end
 
-  def check_preface_titles(doc)
+    pres_output = IsoDoc::Iec::PresentationXMLConvert.new(presxml_options)
+      .convert("test", input, true)
+    expect(strip_guid(pres_output))
+      .to be_xml_equivalent_to presxml
+    doc = docx_part(pres_output)
     expect(docx_paragraphs(doc, "ForewordTitle")).to eq(["Foreword"])
     expect(docx_paragraphs(doc, "IntroTitle")).to eq(["Introduction"])
-  end
-
-  def check_section_headings(doc)
     headings = [
       "Scope",
       "Normative References",
@@ -500,25 +478,14 @@ RSpec.describe Metanorma::Iec::Docx::Adapter do
     ]
     expect(docx_paragraphs(doc, "Heading1")).to eq(headings)
     expect(docx_paragraphs(doc, "Heading2")).to eq(subheadings)
-  end
-
-  def check_annex_headings(doc)
     expect(docx_paragraphs(doc, "ANNEX")).to eq(["(normative)Annex"])
     expect(docx_paragraphs(doc, "a2"))
       .to eq(["0.1Introduction Subsection", "Annex A.1", "An Appendix"])
     expect(docx_paragraphs(doc, "a3")).to eq(["Annex A.1a"])
   end
 
-  it "processes section names", :aggregate_failures do
-    expect(strip_guid(pres_output)).to be_xml_equivalent_to expected_xml
-    doc = docx_part(pres_output)
-    check_preface_titles(doc)
-    check_section_headings(doc)
-    check_annex_headings(doc)
-  end
-
-  def published_xml
-    <<~INPUT
+  it "adds colophon to published standard (Word)", :aggregate_failures do
+    input = <<~INPUT
       <iso-standard xmlns="http://riboseinc.com/isoxml">
       <bibdata>
         <status>
@@ -531,16 +498,13 @@ RSpec.describe Metanorma::Iec::Docx::Adapter do
       <colophon><clause><p>Published by IEC</p></clause></colophon>
       </iso-standard>
     INPUT
-  end
-
-  it "adds colophon to published standard (Word)", :aggregate_failures do
-    doc = docx_part(published_xml)
+    doc = docx_part(input)
     expect(docx_paragraphs(doc, "zzCover")).to include("IS stage")
     expect(doc.xpath("//w:t").last.text).to eq("Published by IEC")
   end
 
-  def draft_xml
-    <<~INPUT
+  it "omits the colophon from draft DOCX", :aggregate_failures do
+    input = <<~INPUT
       <iso-standard xmlns="http://riboseinc.com/isoxml">
       <bibdata>
         <status>
@@ -552,10 +516,7 @@ RSpec.describe Metanorma::Iec::Docx::Adapter do
       </sections>
       </iso-standard>
     INPUT
-  end
-
-  it "omits the colophon from draft DOCX", :aggregate_failures do
-    doc = docx_part(draft_xml)
+    doc = docx_part(input)
     expect(docx_paragraphs(doc, "zzCover")).to include("CD stage")
     expect(doc.xpath("//w:t").last.text).to eq("Contents")
   end

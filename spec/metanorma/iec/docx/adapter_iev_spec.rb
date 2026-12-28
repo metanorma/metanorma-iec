@@ -5,13 +5,8 @@ require_relative "../../../support/docx_helper"
 RSpec.describe Metanorma::Iec::Docx::Adapter do
   include DocxHelper
 
-  let(:pres_output) do
-    IsoDoc::Iec::PresentationXMLConvert.new(presxml_options)
-      .convert("test", iev_xml, true)
-  end
-
-  def iev_xml
-    <<~INPUT
+  it "renders term reference labels in DOCX", :aggregate_failures do
+    input = <<~INPUT
               <iso-standard xmlns="http://riboseinc.com/isoxml">
               <bibdata type='standard'>
                  <docidentifier type='ISO'>IEC 60050-192 ED 1</docidentifier>
@@ -33,10 +28,7 @@ RSpec.describe Metanorma::Iec::Docx::Adapter do
       </sections>
       </iso-standard>
     INPUT
-  end
-
-  def expected_presentation_xml
-    <<~OUTPUT
+    presxml = <<~OUTPUT
          <iso-standard xmlns='http://riboseinc.com/isoxml' type="presentation">
        <bibdata type='standard'>
          <docidentifier type='ISO'>IEC 60050-192 ED 1</docidentifier>
@@ -147,30 +139,18 @@ RSpec.describe Metanorma::Iec::Docx::Adapter do
          </sections>
       </iso-standard>
     OUTPUT
-  end
-
-  def check_term_labels(doc)
+    pres_output = IsoDoc::Iec::PresentationXMLConvert.new(presxml_options)
+      .convert("test", input, true)
+    expect(strip_guid(pres_output
+      .sub(%r{<localized-strings>.*</localized-strings>}m, "")))
+      .to be_xml_equivalent_to presxml
+    doc = docx_part(pres_output)
     expect(docx_paragraphs(doc, "TOC2").first).to start_with("192-01 General")
     expect(docx_paragraphs(doc, "TermNum")).to eq(["192-01-01"])
     expect(docx_paragraphs(doc, "Terms")).to eq(["paddy"])
-  end
-
-  def check_definition_and_source(doc)
     expect(docx_paragraphs(doc, "Definition"))
       .to eq(["rice retaining its husk after threshing"])
     expect(docx_paragraphs(doc, "Source").first)
       .to include("ISO 7301:2011, 3.1", "modified", "cargo rice")
-  end
-
-  def without_localized_strings(xml)
-    xml.sub(%r{<localized-strings>.*</localized-strings>}m, "")
-  end
-
-  it "renders term reference labels in DOCX", :aggregate_failures do
-    expect(strip_guid(without_localized_strings(pres_output)))
-      .to be_xml_equivalent_to expected_presentation_xml
-    doc = docx_part(pres_output)
-    check_term_labels(doc)
-    check_definition_and_source(doc)
   end
 end

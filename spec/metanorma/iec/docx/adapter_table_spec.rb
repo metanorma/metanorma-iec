@@ -5,16 +5,8 @@ require_relative "../../../support/docx_helper"
 RSpec.describe Metanorma::Iec::Docx::Adapter do
   include DocxHelper
 
-  let(:pres_output) do
-    IsoDoc::Iec::PresentationXMLConvert
-      .new(presxml_options)
-      .convert("test", table_xml, true)
-  end
-
-  let(:doc) { docx_part(pres_output) }
-
-  def table_xml
-    <<~INPUT
+  it "processes IsoXML tables", :aggregate_failures do
+    input = <<~INPUT
             <iso-standard xmlns="http://riboseinc.com/isoxml">
             <preface>
             <foreword id="fwd">
@@ -126,19 +118,17 @@ RSpec.describe Metanorma::Iec::Docx::Adapter do
       </bibliography>
         </iso-standard>
     INPUT
-  end
 
-  def expected_presentation_xml
-    <<~OUTPUT
+    presxml = <<~OUTPUT
       <?xml version="1.0"?>
       <iso-standard xmlns="http://riboseinc.com/isoxml" type="presentation">
             <preface><clause type="toc" id="_" displayorder="1"><fmt-title depth="1" id="_">Contents</fmt-title></clause><pagebreak displayorder="2"/><p class="zzSTDTitle1" displayorder="3">INTERNATIONAL ELECTROTECHNICAL COMMISSION</p>
       <p class="zzSTDTitle1" displayorder="4">____________</p><p class="zzSTDTitle1" displayorder="5">&#xA0;</p>
       <p class="zzSTDTitle1" displayorder="6"><strong/></p>
-
+      
       <p class="zzSTDTitle1" displayorder="7">&#xA0;</p>
-
-
+      
+      
             <foreword id="fwd" displayorder="8"><title id="_">FOREWORD</title><fmt-title depth="1" id="_"><semx element="title" source="_">FOREWORD</semx></fmt-title>
               <table id="tableD-1" alt="tool tip" summary="long desc" width="70%" keep-with-next="true" keep-lines-together="true" autonum="1">
           <name id="_">Repeatability and reproducibility of <em>husked</em> rice yield<fn original-id="_" original-reference="1"><p>X</p></fn></name><fmt-name id="_"><span class="fmt-caption-label"><span class="fmt-element-name">Table</span> <semx element="autonum" source="tableD-1">1</semx></span><span class="fmt-caption-delim">&#xA0;&#x2014; </span><semx element="name" source="_">Repeatability and reproducibility of <em>husked</em> rice yield<fn reference="1" id="_" original-reference="1" target="_"><p>X</p><fmt-fn-label><span class="fmt-caption-label"><sup><semx element="autonum" source="_">1</semx><span class="fmt-label-delim">)</span></sup></span></fmt-fn-label></fn></semx></fmt-name><fmt-xref-label><span class="fmt-element-name">Table</span> <semx element="autonum" source="tableD-1">1</semx></fmt-xref-label>
@@ -259,39 +249,29 @@ RSpec.describe Metanorma::Iec::Docx::Adapter do
         </bibliography>
       <fmt-footnote-container><fmt-fn-body id="_" target="_" reference="1"><semx element="fn" source="_"><p><fmt-fn-label><span class="fmt-caption-label"><sup><semx element="autonum" source="_">1</semx></sup></span><span class="fmt-caption-delim"><tab/></span></fmt-fn-label>X</p></semx></fmt-fn-body></fmt-footnote-container></iso-standard>
     OUTPUT
-  end
 
-  def check_table_heading(doc)
+    pres_output = IsoDoc::Iec::PresentationXMLConvert
+      .new(presxml_options)
+      .convert("test", input, true)
+    expect(strip_guid(pres_output))
+      .to be_xml_equivalent_to presxml
+    doc = docx_part(pres_output)
     expect(docx_paragraphs(doc, "Tabletitle").first)
       .to include("Repeatability and reproducibility of husked rice yield")
     expect(docx_paragraphs(doc, "Tableheader"))
       .to eq(["Description", "Rice sample", "Arborio", "Dragoa",
               "Balillaa", "Thaibonnet"])
     expect(doc.at_xpath("//w:gridSpan/@w:val").text).to eq("4")
-  end
-
-  def check_table_rows(doc)
     expect(docx_paragraphs(doc, "Tablebody"))
       .to include("Mean value, g/100 g", "81,2", "82,0", "81,8", "77,7")
     expect(docx_paragraphs(doc, "Tablefooter"))
       .to include("2,89", "0,57", "2,26", "6,06", "Definition")
     expect(docx_paragraphs(doc, "Tablefootnote"))
       .to eq(["1 X", "a Parboiled rice."])
-  end
-
-  def check_table_notes_and_examples(doc)
     expect(docx_paragraphs(doc, "Note"))
       .to eq(["NOTEThis is a table about rice"])
     expect(docx_paragraphs(doc, "Definition"))
       .to eq(["Drago", "A type of rice"])
     expect(docx_paragraphs(doc, "Tablebody").last(3)).to eq(%w[A A B])
-  end
-
-  it "processes IsoXML tables", :aggregate_failures do
-    expect(strip_guid(pres_output))
-      .to be_xml_equivalent_to expected_presentation_xml
-    check_table_heading(doc)
-    check_table_rows(doc)
-    check_table_notes_and_examples(doc)
   end
 end

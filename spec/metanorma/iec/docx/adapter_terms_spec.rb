@@ -5,14 +5,8 @@ require_relative "../../../support/docx_helper"
 RSpec.describe Metanorma::Iec::Docx::Adapter do
   include DocxHelper
 
-  let(:pres_output) do
-    IsoDoc::Iec::PresentationXMLConvert
-      .new(presxml_options)
-      .convert("test", terms_xml, true)
-  end
-
-  def terms_xml
-    <<~INPUT
+  it "processes IsoXML terms", :aggregate_failures do
+    input = <<~INPUT
           <iso-standard xmlns="http://riboseinc.com/isoxml">
           <sections>
           <terms id="_terms_and_definitions" obligation="normative"><title>Terms and definitions</title>
@@ -64,10 +58,7 @@ RSpec.describe Metanorma::Iec::Docx::Adapter do
       </sections>
       </iso-standard>
     INPUT
-  end
-
-  def expected_xml
-    <<~INPUT
+    presxml = <<~INPUT
          <iso-standard xmlns="http://riboseinc.com/isoxml" type="presentation">
          #{PREFACE}</preface>
         <sections>
@@ -405,37 +396,27 @@ RSpec.describe Metanorma::Iec::Docx::Adapter do
          </sections>
       </iso-standard>
     INPUT
-  end
 
-  def check_term_names(doc)
+    pres_output = IsoDoc::Iec::PresentationXMLConvert
+      .new(presxml_options)
+      .convert("test", input, true)
+    expect(strip_guid(pres_output))
+      .to be_xml_equivalent_to presxml
+    doc = docx_part(pres_output)
     expect(docx_paragraphs(doc, "TermNum")).to eq(%w[1.1 1.2])
     expect(docx_paragraphs(doc, "Terms")).to eq(%w[paddy paddy])
     expect(docx_paragraphs(doc, "TermsAdmitted"))
       .to eq(["paddy rice", "rough rice", "DEPRECATED: cargo rice"])
-  end
-
-  def check_definitions(doc)
     definitions = [
       "<rice> rice retaining its husk after threshing",
       "rice retaining its husk after threshing",
     ]
     expect(docx_paragraphs(doc, "Definition")).to eq(definitions)
-  end
-
-  def check_examples_and_notes(doc)
     expect(docx_paragraphs(doc, "Example"))
       .to eq(["EXAMPLE 1", "EXAMPLE 2", "EXAMPLE"])
     expect(docx_paragraphs(doc, "Note").join)
       .to include("Note 1 to entry:", "Note 2 to entry:", "amylopectin")
     expect(docx_paragraphs(doc, "Source").first)
       .to include("ISO 7301:2011, 3.1", "modified", "cargo rice")
-  end
-
-  it "processes IsoXML terms", :aggregate_failures do
-    expect(strip_guid(pres_output)).to be_xml_equivalent_to expected_xml
-    doc = docx_part(pres_output)
-    check_term_names(doc)
-    check_definitions(doc)
-    check_examples_and_notes(doc)
   end
 end

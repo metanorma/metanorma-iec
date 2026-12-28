@@ -5,8 +5,8 @@ require_relative "../../../support/docx_helper"
 RSpec.describe Metanorma::Iec::Docx::Adapter do
   include DocxHelper
 
-  def style_xml
-    <<~INPUT
+  it "supplies Word styles for code, quotes and annexes", :aggregate_failures do
+    input = <<~INPUT
           <iso-standard xmlns="http://riboseinc.com/isoxml">
           <preface><foreword>
           <note>
@@ -15,18 +15,15 @@ RSpec.describe Metanorma::Iec::Docx::Adapter do
           </foreword></preface>
           </iso-standard>
     INPUT
-  end
-
-  it "supplies Word styles for code, quotes and annexes", :aggregate_failures do
-    styles = docx_part(style_xml, part: "styles")
+    styles = docx_part(input, part: "styles")
     code = styles.at_xpath("//w:style[@w:styleId='Code']//w:rFonts")
     expect(code["w:ascii"]).to eq("Courier New")
     expect(styles.xpath("//w:style/@w:styleId").map(&:text))
       .to include("Code", "Disp-quotep", "ANNEX")
   end
 
-  def example_xml
-    <<~INPUT
+  it "processes examples", :aggregate_failures do
+    input = <<~INPUT
           <iso-standard xmlns="http://riboseinc.com/isoxml">
           <preface><foreword displayorder="1"><fmt-title id="_">FOREWORD</fmt-title>
           <example id="samplecode">
@@ -36,17 +33,14 @@ RSpec.describe Metanorma::Iec::Docx::Adapter do
           </foreword></preface>
           </iso-standard>
     INPUT
-  end
-
-  it "processes examples", :aggregate_failures do
-    doc = docx_part(example_xml)
+    doc = docx_part(input)
     expect(docx_paragraphs(doc, "ForewordTitle")).to eq(["FOREWORD"])
     expect(docx_paragraphs(doc, "Example")).to eq(["EXAMPLEHello"])
     expect(doc.at_xpath("//w:bookmarkStart/@w:name").text).to eq("samplecode")
   end
 
-  def numbered_examples_xml
-    <<~INPUT
+  it "processes sequences of examples", :aggregate_failures do
+    input = <<~INPUT
           <iso-standard xmlns="http://riboseinc.com/isoxml">
           <preface><foreword displayorder="1"><fmt-title id="_">FOREWORD</fmt-title>
           <example id="samplecode">
@@ -60,10 +54,8 @@ RSpec.describe Metanorma::Iec::Docx::Adapter do
           </foreword></preface>
           </iso-standard>
     INPUT
-  end
 
-  it "processes sequences of examples", :aggregate_failures do
-    doc = docx_part(numbered_examples_xml)
+    doc = docx_part(input)
     expect(docx_paragraphs(doc, "Example"))
       .to eq(["EXAMPLE 1Hello", "EXAMPLE 2Hello"])
     expect(doc.xpath("//w:bookmarkStart/@w:name").map(&:text))
