@@ -170,20 +170,21 @@ module Metanorma
         def header_label(bib)
           return "" unless bib
 
-          number = bib.doc_identifier.find { |id| id.type == "ISO" }&.value
+          number = Array(bib.docidentifier)
+            .find { |id| id.type == "ISO" }&.content
           [number, copyright_label(bib)].compact.join(" ")
         end
 
         def copyright_label(bib)
-          year = bib.copyright.first&.from&.content
+          year = Array(bib.copyright).first&.from
           copyright = [agency(bib), year].compact.join(":")
           "© #{copyright}" unless copyright.empty?
         end
 
         # As in Metadata#agency1, list the publishers with ISO first.
         def agency(bib)
-          publishers = bib.contributor.filter_map do |entry|
-            next unless entry.role.any? { |role| role.type == "publisher" }
+          publishers = Array(bib.contributor).filter_map do |entry|
+            next unless Array(entry.role).any? { |role| role.type == "publisher" }
 
             publisher_name(entry.organization)
           end
@@ -195,12 +196,12 @@ module Metanorma
         def publisher_name(org)
           return unless org
 
-          name = org.name.first&.content&.join
+          name = Array(org.name).first&.content
           if name == "International Organization for Standardization"
             return "ISO"
           end
 
-          org.abbreviation || name
+          org.abbreviation&.content || name
         end
 
         def text_run(text)
