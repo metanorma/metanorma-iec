@@ -29,9 +29,9 @@ module Metanorma
       end
 
       def doc_converter(_node)
-        require "isodoc/iec/docx"
+        require "metanorma/iec/docx"
 
-        IsoDoc::Iec::Docx::Converter.new
+        Metanorma::Iec::Docx::Converter.new
       end
 
       def pdf_converter(node)

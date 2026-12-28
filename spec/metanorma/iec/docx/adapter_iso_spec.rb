@@ -1,11 +1,12 @@
 require "spec_helper"
-require_relative "../support/docx_helper"
+require "metanorma/iec/docx"
+require_relative "../../../support/docx_helper"
 
-RSpec.describe IsoDoc::Iec do
+RSpec.describe Metanorma::Iec::Docx::Adapter do
   include DocxHelper
 
-  it "supplies Word styles for code, quotes and annexes", :aggregate_failures do
-    input = <<~INPUT
+  def style_xml
+    <<~INPUT
           <iso-standard xmlns="http://riboseinc.com/isoxml">
           <preface><foreword>
           <note>
@@ -14,15 +15,18 @@ RSpec.describe IsoDoc::Iec do
           </foreword></preface>
           </iso-standard>
     INPUT
-    styles = docx_part(input, part: "styles")
+  end
+
+  it "supplies Word styles for code, quotes and annexes", :aggregate_failures do
+    styles = docx_part(style_xml, part: "styles")
     code = styles.at_xpath("//w:style[@w:styleId='Code']//w:rFonts")
     expect(code["w:ascii"]).to eq("Courier New")
     expect(styles.xpath("//w:style/@w:styleId").map(&:text))
       .to include("Code", "Disp-quotep", "ANNEX")
   end
 
-  it "processes examples", :aggregate_failures do
-    input = <<~INPUT
+  def example_xml
+    <<~INPUT
           <iso-standard xmlns="http://riboseinc.com/isoxml">
           <preface><foreword displayorder="1"><fmt-title id="_">FOREWORD</fmt-title>
           <example id="samplecode">
@@ -32,14 +36,17 @@ RSpec.describe IsoDoc::Iec do
           </foreword></preface>
           </iso-standard>
     INPUT
-    doc = docx_part(input)
+  end
+
+  it "processes examples", :aggregate_failures do
+    doc = docx_part(example_xml)
     expect(docx_paragraphs(doc, "ForewordTitle")).to eq(["FOREWORD"])
     expect(docx_paragraphs(doc, "Example")).to eq(["EXAMPLEHello"])
     expect(doc.at_xpath("//w:bookmarkStart/@w:name").text).to eq("samplecode")
   end
 
-  it "processes sequences of examples", :aggregate_failures do
-    input = <<~INPUT
+  def numbered_examples_xml
+    <<~INPUT
           <iso-standard xmlns="http://riboseinc.com/isoxml">
           <preface><foreword displayorder="1"><fmt-title id="_">FOREWORD</fmt-title>
           <example id="samplecode">
@@ -53,8 +60,10 @@ RSpec.describe IsoDoc::Iec do
           </foreword></preface>
           </iso-standard>
     INPUT
+  end
 
-    doc = docx_part(input)
+  it "processes sequences of examples", :aggregate_failures do
+    doc = docx_part(numbered_examples_xml)
     expect(docx_paragraphs(doc, "Example"))
       .to eq(["EXAMPLE 1Hello", "EXAMPLE 2Hello"])
     expect(doc.xpath("//w:bookmarkStart/@w:name").map(&:text))

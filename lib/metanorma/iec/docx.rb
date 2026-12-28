@@ -2,7 +2,7 @@
 
 require "isodoc/iso/docx"
 
-module IsoDoc
+module Metanorma
   module Iec
     module Docx
       # The Asciidoctor output hook supplies an IsoDoc filename, optional
@@ -36,7 +36,7 @@ module IsoDoc
 
       # Keep the ISO adapter's document rendering and template relationships.
       # IEC puts the copyright and PAGE field together in the running header.
-      class Adapter < Iso::Docx::Adapter
+      class Adapter < IsoDoc::Iso::Docx::Adapter
         private
 
         # Parses into the IEC root itself: released metanorma-iso adapters
@@ -100,7 +100,7 @@ module IsoDoc
         end
       end
 
-      class PrefaceRenderer < Iso::Docx::PrefaceRenderer
+      class PrefaceRenderer < IsoDoc::Iso::Docx::PrefaceRenderer
         def initialize(titles:, **)
           super(**)
           @titles = titles
@@ -120,7 +120,7 @@ module IsoDoc
         end
       end
 
-      class SectionManager < Iso::Docx::SectionManager
+      class SectionManager < IsoDoc::Iso::Docx::SectionManager
         # WordSection1 uses the same running lines as the front matter.
         def insert_cover_section(doc)
           section = build_section(margins: COVER_MARGINS)
@@ -137,7 +137,7 @@ module IsoDoc
         end
       end
 
-      class HeaderFooterRenderer < Iso::Docx::HeaderFooterRenderer
+      class HeaderFooterRenderer < IsoDoc::Iso::Docx::HeaderFooterRenderer
         def initialize(resolver, bibdata)
           super(resolver)
           @label = header_label(bibdata)
@@ -158,7 +158,7 @@ module IsoDoc
         private
 
         def header_runs(parity)
-          page = page_number_runs(Iso::Docx::PageScheme.arabic)
+          page = page_number_runs(IsoDoc::Iso::Docx::PageScheme.arabic)
           runs = [center_margin_tab, text_run("– "), *page, text_run(" –")]
           if parity == :even
             runs.push(right_margin_tab, text_run(@label))

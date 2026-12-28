@@ -1,11 +1,12 @@
 require "spec_helper"
 require "metanorma"
+require "metanorma/iec/docx"
 require "tmpdir"
 require "zip"
 
-RSpec.describe Metanorma::Iec::Processor do
+RSpec.describe Metanorma::Iec::Docx::Adapter do
   let(:compiler) { Metanorma::Compile.new }
-  let(:adapter) { IsoDoc::Iso::Docx::Adapter }
+  let(:adapter) { described_class }
   let(:dir) { Dir.mktmpdir }
   let(:source) { File.join(dir, "doc1.adoc") }
   let(:output) { File.join(dir, "doc1.docx") }
