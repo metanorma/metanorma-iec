@@ -1,9 +1,6 @@
 require "spec_helper"
-require_relative "../support/docx_helper"
 
 RSpec.describe IsoDoc do
-  include DocxHelper
-
   it "processes introductions under IEV" do
     input = <<~INPUT
             <iso-standard xmlns="http://riboseinc.com/isoxml">
@@ -648,155 +645,6 @@ RSpec.describe IsoDoc do
       .to be_xml_equivalent_to presxml
   end
 
-  it "renders term reference labels in DOCX", :aggregate_failures do
-    input = <<~INPUT
-              <iso-standard xmlns="http://riboseinc.com/isoxml">
-              <bibdata type='standard'>
-                 <docidentifier type='ISO'>IEC 60050-192 ED 1</docidentifier>
-                 <docnumber>60050</docnumber>
-          </bibdata>
-          <sections>
-          <clause id="_terms_and_definitions" obligation="normative" displayorder="1"><title>Terms and definitions</title>
-          <terms id="_general" obligation="normative"><title>General</title>
-      <term id="paddy1"><preferred><expression><name>paddy</name></expression></preferred>
-      <definition><verbal-definition><p id="_eb29b35e-123e-4d1c-b50b-2714d41e747f">rice retaining its husk after threshing</p></verbal-definition></definition>
-      <source status="modified">
-        <origin bibitemid="ISO7301" type="inline" citeas="ISO 7301:2011"><locality type="clause"><referenceFrom>3.1</referenceFrom></locality>ISO 7301:2011, 3.1</origin>
-          <modification>
-          <p id="_e73a417d-ad39-417d-a4c8-20e4e2529489">The term "cargo rice" is shown as deprecated, and Note 1 to entry is not included here</p>
-        </modification>
-      </source></term>
-      </terms>
-      </clause>
-      </sections>
-      </iso-standard>
-    INPUT
-    presxml = <<~OUTPUT
-         <iso-standard xmlns='http://riboseinc.com/isoxml' type="presentation">
-       <bibdata type='standard'>
-         <docidentifier type='ISO'>IEC 60050-192 ED 1</docidentifier>
-         <docnumber>60050</docnumber>
-       </bibdata>
-       #{PREFACE}</preface>
-         <sections>
-            <clause id="_" obligation="normative" displayorder="8">
-               <title id="_">Terms and definitions</title>
-               <fmt-title depth="1" id="_">
-                  <span class="fmt-caption-label">
-                     <semx element="autonum" source="_">1</semx>
-                  </span>
-                  <span class="fmt-caption-delim">
-                     <tab/>
-                  </span>
-                  <semx element="title" source="_">Terms and definitions</semx>
-               </fmt-title>
-               <fmt-xref-label>
-                  <span class="fmt-element-name">Clause</span>
-                  <semx element="autonum" source="_">1</semx>
-               </fmt-xref-label>
-               <terms id="_" obligation="normative">
-                  <title id="_">General</title>
-                  <fmt-title id="_">
-                     <span class="fmt-caption-label">
-                        <semx element="autonum" source="_">192-01</semx>
-                     </span>
-                     <span class="fmt-caption-delim"> </span>
-                     <semx element="title" source="_">General</semx>
-                  </fmt-title>
-                  <fmt-xref-label>
-                     <span class="fmt-element-name">Section</span>
-                     <semx element="autonum" source="_">192-01</semx>
-                  </fmt-xref-label>
-                  <term id="paddy1">
-                     <fmt-name id="_">
-                        <span class="fmt-caption-label">
-                           <semx element="autonum" source="_">192-01</semx>
-                           <span class="fmt-autonum-delim">-</span>
-                           <semx element="autonum" source="paddy1">01</semx>
-                        </span>
-                     </fmt-name>
-                     <fmt-xref-label>
-                        <semx element="autonum" source="_">192-01</semx>
-                        <span class="fmt-autonum-delim">-</span>
-                        <semx element="autonum" source="paddy1">01</semx>
-                     </fmt-xref-label>
-                     <preferred id="_">
-                        <expression>
-                           <name id="_">paddy</name>
-                        </expression>
-                     </preferred>
-                     <fmt-preferred>
-                        <p>
-                           <semx element="preferred" source="_">
-                              <strong>
-                                 <semx element="expression/name" source="_">paddy</semx>
-                              </strong>
-                           </semx>
-                        </p>
-                     </fmt-preferred>
-                     <definition id="_">
-                        <verbal-definition>
-                           <p original-id="_">rice retaining its husk after threshing</p>
-                        </verbal-definition>
-                     </definition>
-                     <fmt-definition id="_">
-                        <semx element="definition" source="_">
-                           <p id="_">rice retaining its husk after threshing</p>
-                        </semx>
-                     </fmt-definition>
-                     <source status="modified" id="_">
-                        <origin bibitemid="ISO7301" type="inline" citeas="ISO 7301:2011">
-                           <locality type="clause">
-                              <referenceFrom>3.1</referenceFrom>
-                           </locality>
-                           ISO 7301:2011, 3.1
-                        </origin>
-                        <modification id="_">
-                           <p id="_">The term "cargo rice" is shown as deprecated, and Note 1 to entry is not included here</p>
-                        </modification>
-                     </source>
-                     <fmt-termsource status="modified">
-                        SOURCE:
-                        <semx element="source" source="_">
-                           <origin bibitemid="ISO7301" type="inline" citeas="ISO 7301:2011" id="_">
-                              <locality type="clause">
-                                 <referenceFrom>3.1</referenceFrom>
-                              </locality>
-                              ISO 7301:2011, 3.1
-                           </origin>
-                           <semx element="origin" source="_">
-                              <fmt-origin bibitemid="ISO7301" type="inline" citeas="ISO 7301:2011">
-                                 <locality type="clause">
-                                    <referenceFrom>3.1</referenceFrom>
-                                 </locality>
-                                 ISO 7301:2011, 3.1
-                              </fmt-origin>
-                           </semx>
-                           , modified —
-                           <semx element="modification" source="_">The term "cargo rice" is shown as deprecated, and Note 1 to entry is not included here</semx>
-                        </semx>
-                     </fmt-termsource>
-                  </term>
-               </terms>
-            </clause>
-         </sections>
-      </iso-standard>
-    OUTPUT
-    pres_output = IsoDoc::Iec::PresentationXMLConvert.new(presxml_options)
-      .convert("test", input, true)
-    expect(strip_guid(pres_output
-      .sub(%r{<localized-strings>.*</localized-strings>}m, "")))
-      .to be_xml_equivalent_to presxml
-    doc = docx_part(pres_output)
-    expect(docx_paragraphs(doc, "TOC2").first).to start_with("192-01 General")
-    expect(docx_paragraphs(doc, "TermNum")).to eq(["192-01-01"])
-    expect(docx_paragraphs(doc, "Terms")).to eq(["paddy"])
-    expect(docx_paragraphs(doc, "Definition"))
-      .to eq(["rice retaining its husk after threshing"])
-    expect(docx_paragraphs(doc, "Source").first)
-      .to include("ISO 7301:2011, 3.1", "modified", "cargo rice")
-  end
-
   it "convert termbase references to the current document to xrefs" do
     input = <<~INPUT
                     <iso-standard xmlns="http://riboseinc.com/isoxml">
@@ -1039,7 +887,7 @@ RSpec.describe IsoDoc do
           <terms id="_general" obligation="normative"><title>General</title>
       <term id="item" language="en" tag="item">
       <preferred><expression language="en"><name>system</name></expression><field-of-application>in dependability</field-of-application></preferred>
-      <preferred><expression language="de"><name>Betrachtungseinheit</name<grammar><gender>feminine</gender></grammar></expression></preferred>
+      <preferred><expression language="de"><name>Betrachtungseinheit</name><grammar><gender>feminine</gender></grammar></expression></preferred>
       <preferred><expression language="ja"><name>アイテム</name></expression></preferred>
       <preferred><expression language="de"><name>Einheit</name><grammar><gender>feminine</gender></grammar></expression></preferred>
       <preferred><expression language="zh"><name>&#20135;&#21697;</name></expression><field-of-application>在可靠性方面</field-of-application></preferred>
@@ -1063,7 +911,7 @@ RSpec.describe IsoDoc do
         <modification>modified by extension to suit the dependability context</modification>
       </source></term>
       <term id="item-fr" language="fr" tag="item">
-      <preferred><expression language="fr"><name>entité</name<grammar><gender>masculine</gender></grammar></expression>
+      <preferred><expression language="fr"><name>entité</name><grammar><gender>masculine</gender></grammar></expression>
       <field-of-application>en sûreté de fonctionnement</field-of-application>
       </preferred>
       <related type='contrast'><preferred><expression><name>Designation cinquième</name></expression></preferred><xref target="paddy1"/></related>

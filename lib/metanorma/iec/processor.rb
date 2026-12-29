@@ -95,9 +95,9 @@ module Metanorma
       end
 
       def output_word(isodoc_node, inname, outname)
-        require "isodoc/iec/docx"
+        require "metanorma/iec/docx"
 
-        IsoDoc::Iec::Docx::Converter.new
+        Metanorma::Iec::Docx::Converter.new
           .convert(inname, isodoc_node, nil, outname)
       end
 
