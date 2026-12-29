@@ -5,8 +5,8 @@ require_relative "../../../support/docx_helper"
 RSpec.describe Metanorma::Iec::Docx::Adapter do
   include DocxHelper
 
-  it "generates Word output docs with null configuration" do
-    input = <<~INPUT
+  def note_xml
+    <<~INPUT
               <iso-standard xmlns="http://riboseinc.com/isoxml">
           <preface><foreword>
           <note>
@@ -15,7 +15,10 @@ RSpec.describe Metanorma::Iec::Docx::Adapter do
           </foreword></preface>
           </iso-standard>
     INPUT
-    doc = docx_part(input)
+  end
+
+  it "generates Word output docs with null configuration" do
+    doc = docx_part(note_xml)
     expect(docx_paragraphs(doc, "Note").first)
       .to include("a study carried out on three different types of kernel.")
   end
@@ -27,8 +30,8 @@ RSpec.describe Metanorma::Iec::Docx::Adapter do
       .to include("Specifications and test methods")
   end
 
-  it "renders term reference labels in DOCX", :aggregate_failures do
-    input = <<~INPUT
+  def term_xml
+    <<~INPUT
               <iso-standard xmlns="http://riboseinc.com/isoxml">
           <sections>
           <terms id="_terms_and_definitions" obligation="normative" displayorder="1">
@@ -44,10 +47,9 @@ RSpec.describe Metanorma::Iec::Docx::Adapter do
       </sections>
       </iso-standard>
     INPUT
-    doc = docx_part(input)
-    expect(docx_paragraphs(doc, "Heading1")).to eq(["1Terms and Definitions"])
-    expect(docx_paragraphs(doc, "TermNum")).to eq(["1.1"])
-    expect(docx_paragraphs(doc, "Terms")).to eq(["paddy"])
+  end
+
+  def check_definition_and_source(doc)
     expect(docx_paragraphs(doc, "Definition"))
       .to eq(["rice retaining its husk after threshing"])
     source = '[SOURCE: ISO 7301:2011, 3.1, modified — The term "cargo rice" ' \
@@ -55,8 +57,16 @@ RSpec.describe Metanorma::Iec::Docx::Adapter do
     expect(docx_paragraphs(doc, "Source")).to eq([source])
   end
 
-  it "keeps consecutive annex examples in separate Word paragraphs" do
-    input = <<~INPUT
+  it "renders term reference labels in DOCX", :aggregate_failures do
+    doc = docx_part(term_xml)
+    expect(docx_paragraphs(doc, "Heading1")).to eq(["1Terms and Definitions"])
+    expect(docx_paragraphs(doc, "TermNum")).to eq(["1.1"])
+    expect(docx_paragraphs(doc, "Terms")).to eq(["paddy"])
+    check_definition_and_source(doc)
+  end
+
+  def annex_xml
+    <<~INPUT
           <iso-standard xmlns="http://riboseinc.com/isoxml">
           <annex id="P" inline-header="false" obligation="normative" displayorder="1">
           <example id="_63112cbc-cde0-435f-9553-e0b8c4f5851c">
@@ -68,15 +78,18 @@ RSpec.describe Metanorma::Iec::Docx::Adapter do
           </annex>
           </iso-standard>
     INPUT
+  end
+
+  it "keeps consecutive annex examples in separate Word paragraphs" do
     examples = [
       "'1M', '01M', and '0001M' all describe the calendar month January.",
       "'2M', '02M', and '0002M' all describe the calendar month February.",
     ]
-    expect(docx_paragraphs(docx_part(input), "Example")).to eq(examples)
+    expect(docx_paragraphs(docx_part(annex_xml), "Example")).to eq(examples)
   end
 
-  it "processes source code in tables (Word)", :aggregate_failures do
-    input = <<~INPUT
+  def code_table_xml
+    <<~INPUT
           <iso-standard xmlns="http://riboseinc.com/isoxml">
               <annex id="P" inline-header="false" obligation="normative" displayorder="1">
           <sourcecode lang="ruby" id="A">puts "Hello, world."</sourcecode>
@@ -90,7 +103,10 @@ RSpec.describe Metanorma::Iec::Docx::Adapter do
           </annex>
           </iso-standard>
     INPUT
-    doc = docx_part(input)
+  end
+
+  it "processes source code in tables (Word)", :aggregate_failures do
+    doc = docx_part(code_table_xml)
     code = 'puts "Hello, world."'
     expect(docx_paragraphs(doc, "Code")).to eq([code, code])
     expect(doc.xpath("//w:tc//w:t").text).to eq(code)
