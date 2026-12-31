@@ -688,7 +688,7 @@ RSpec.describe Metanorma::Iec::CitationStyle do
   def renderer
     Metanorma::Iec::CitationStyle
       .new("language" => "en", "script" => "Latn",
-           "i18nhash" => IsoDoc::Iec::PresentationXMLConvert.new({})
+           "i18nhash" => Metanorma::Iec::Presentation::XMLConvert.new({})
       .i18n_init("en", "Latn", nil).get)
   end
 end

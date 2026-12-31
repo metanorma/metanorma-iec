@@ -1,6 +1,6 @@
 require "spec_helper"
 
-RSpec.describe IsoDoc::Iec::PresentationXMLConvert do
+RSpec.describe Metanorma::Iec::Presentation::XMLConvert do
   def presentation(xml)
     conv = described_class.new({})
     repeated = nil

@@ -1,6 +1,6 @@
 require "spec_helper"
 
-RSpec.describe IsoDoc::Iec do
+RSpec.describe Metanorma::Iec do
   it "processes IsoXML bibliographies" do
     input = <<~INPUT
           <iso-standard xmlns="http://riboseinc.com/isoxml">
@@ -254,7 +254,7 @@ RSpec.describe IsoDoc::Iec do
 
     OUTPUT
 
-    pres_output = IsoDoc::Iec::PresentationXMLConvert
+    pres_output = Metanorma::Iec::Presentation::XMLConvert
       .new(presxml_options)
       .convert("test", input, true)
     expect(strip_guid(pres_output
@@ -735,7 +735,7 @@ RSpec.describe IsoDoc::Iec do
          </terms>
       </sections>
     OUTPUT
-    xml = Nokogiri::XML(IsoDoc::Iec::PresentationXMLConvert
+    xml = Nokogiri::XML(Metanorma::Iec::Presentation::XMLConvert
       .new(presxml_options)
       .convert("test", input, true))
     xml = xml.at("//xmlns:sections")

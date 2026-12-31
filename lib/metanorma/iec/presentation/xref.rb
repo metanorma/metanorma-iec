@@ -1,6 +1,7 @@
-module IsoDoc
+module Metanorma
   module Iec
-    class Xref < IsoDoc::Iso::Xref
+    module Presentation
+    class Xref < Metanorma::Iso::Presentation::Xref
       def parse(docxml)
         id = docxml&.at(ns("//bibdata/docnumber"))&.text
         @is_iev = id == "60050"
@@ -58,4 +59,5 @@ module IsoDoc
       end
     end
   end
+end
 end

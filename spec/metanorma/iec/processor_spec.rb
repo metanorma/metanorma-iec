@@ -43,7 +43,7 @@ RSpec.describe Metanorma::Iec::Processor do
     end
 
     it "has no mnconvert adapter" do
-      expect(defined?(IsoDoc::Iso::StsConvert)).to be_nil
+      expect(defined?(Metanorma::Iso::Presentation::StsConvert)).to be_nil
     end
 
     it "writes the transformed STS to the output file" do

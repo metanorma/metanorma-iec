@@ -1,9 +1,10 @@
-require "isodoc"
+require "metanorma/presentation"
 require "metanorma-iso"
 
-module IsoDoc
+module Metanorma
   module Iec
-    class Metadata < IsoDoc::Iso::Metadata
+    module Presentation
+    class Metadata < Metanorma::Iso::Presentation::Metadata
       def docstatus(isoxml, _out)
         docstatus = isoxml.at(ns("//bibdata/status/stage"))
         substage = isoxml.at(ns("//bibdata/status/substage"))
@@ -59,4 +60,5 @@ module IsoDoc
       end
     end
   end
+end
 end

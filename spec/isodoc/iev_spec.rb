@@ -52,7 +52,7 @@ RSpec.describe IsoDoc do
       </iso-standard>
     OUTPUT
 
-    pres_output = IsoDoc::Iec::PresentationXMLConvert.new(presxml_options)
+    pres_output = Metanorma::Iec::Presentation::XMLConvert.new(presxml_options)
       .convert("test", input, true)
     expect(strip_guid(pres_output
       .sub(%r{<localized-strings>.*</localized-strings>}m, "")))
@@ -224,7 +224,7 @@ RSpec.describe IsoDoc do
           </bibliography>
        </iec-standard>
     OUTPUT
-    pres_output = IsoDoc::Iec::PresentationXMLConvert.new(presxml_options)
+    pres_output = Metanorma::Iec::Presentation::XMLConvert.new(presxml_options)
       .convert("test", input, true)
     expect(strip_guid(pres_output
       .sub(%r{<localized-strings>.*</localized-strings>}m, "")))
@@ -638,7 +638,7 @@ RSpec.describe IsoDoc do
       </iso-standard>
     INPUT
 
-    pres_output = IsoDoc::Iec::PresentationXMLConvert.new(presxml_options)
+    pres_output = Metanorma::Iec::Presentation::XMLConvert.new(presxml_options)
       .convert("test", input, true)
     expect(strip_guid(pres_output
       .sub(%r{<localized-strings>.*</localized-strings>}m, "")))
@@ -868,7 +868,7 @@ RSpec.describe IsoDoc do
          </sections>
       </iso-standard>
     PRESXML
-    expect(strip_guid(IsoDoc::Iec::PresentationXMLConvert
+    expect(strip_guid(Metanorma::Iec::Presentation::XMLConvert
       .new(presxml_options)
       .convert("test", input, true)
       .sub(%r{<localized-strings>.*</localized-strings>}m, "")))
@@ -1542,7 +1542,7 @@ RSpec.describe IsoDoc do
          </sections>
       </iso-standard>
     PRESXML
-    pres_output = IsoDoc::Iec::PresentationXMLConvert.new(presxml_options)
+    pres_output = Metanorma::Iec::Presentation::XMLConvert.new(presxml_options)
       .convert("test", input, true)
     expect(strip_guid(pres_output
       .sub(%r{<localized-strings>.*</localized-strings>}m, "")))

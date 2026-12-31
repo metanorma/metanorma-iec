@@ -1,10 +1,11 @@
-require "isodoc"
+require "metanorma/presentation"
 require_relative "metadata"
 require_relative "xref"
-require_relative "../../metanorma/iec/i18n"
+require_relative "../i18n"
 
-module IsoDoc
+module Metanorma
   module Iec
+    module Presentation
     module Init
       def metadata_init(lang, script, locale, labels)
         @meta = Metadata.new(lang, script, locale, labels)
@@ -21,7 +22,7 @@ module IsoDoc
       end
 
       def bibrenderer
-        require_relative "../../metanorma/iec/citation_style"
+        require_relative "../citation_style"
 
         Metanorma::Iec::CitationStyle
           .new(options.merge(language: @lang, script: @script,
@@ -40,9 +41,10 @@ module IsoDoc
     end
 
     # Presentation XML also calls #info on the xref host for IEC metadata.
-    class XrefHost < IsoDoc::Convert
-      include IsoDoc::Iso::Init
+    class XrefHost < Metanorma::Presentation::Convert
+      include Metanorma::Iso::Presentation::Init
       include Init
     end
   end
+end
 end

@@ -1,4 +1,4 @@
-require_relative "./iec/processor"
+require_relative "iec/processor"
 require "metanorma/iec/document"
 
 module Metanorma

@@ -1,10 +1,15 @@
 require_relative "init"
-require "isodoc"
+require "metanorma/presentation"
 require_relative "presentation_terms"
 
-module IsoDoc
+module Metanorma
   module Iec
-    class PresentationXMLConvert < IsoDoc::Iso::PresentationXMLConvert
+    module Presentation
+    class XMLConvert < Metanorma::Iso::Presentation::XMLConvert
+
+      def presentation_xml_converter
+        self.class.new(language: @lang, script: @script)
+      end
       def i18n_init(lang, script, locale, i18nyaml = nil)
         super
         @i18n_lg = {}
@@ -18,7 +23,7 @@ module IsoDoc
       def clause1(elem)
         if elem.name == "terms" && @is_iev then iev_termclause1(elem)
         else
-          IsoDoc::PresentationXMLConvert.instance_method(:clause1).bind(self)
+          Metanorma::Presentation::XMLConvert.instance_method(:clause1).bind(self)
             .call(elem)
         end
       end
@@ -118,4 +123,5 @@ module IsoDoc
       include Init
     end
   end
+end
 end

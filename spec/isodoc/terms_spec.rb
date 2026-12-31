@@ -14,7 +14,7 @@ RSpec.describe IsoDoc do
       </sections>
       </iso-standard>
     INPUT
-    pres_output = IsoDoc::Iec::PresentationXMLConvert
+    pres_output = Metanorma::Iec::Presentation::XMLConvert
       .new(presxml_options)
       .convert("test", input, true)
     xml = Nokogiri::XML(pres_output)

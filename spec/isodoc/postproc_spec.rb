@@ -4,7 +4,7 @@ require "fileutils"
 RSpec.describe IsoDoc do
   it "generates Pdf output docs with null configuration from file" do
     FileUtils.rm_f "spec/assets/iso.pdf"
-    IsoDoc::Iec::PdfConvert
+    Metanorma::Iec::PdfConvert
       .new({ wordstylesheet: "spec/assets/word.css",
              htmlstylesheet: "spec/assets/html.css" })
       .convert("spec/assets/iso.xml", nil, false)
