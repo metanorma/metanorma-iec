@@ -45,6 +45,14 @@ RSpec.describe "Metanorma::Iec::Html::Renderer" do
     expect(page.at('[aria-label="ISO logo"]')).to be_nil
   end
 
+  it "prints the legal notes once, in the foreword", :aggregate_failures do
+    page = Nokogiri::HTML(Metanorma::Html::Generator.generate(rice_model))
+    note = "La Commission Electrotechnique Internationale (IEC) est"
+
+    expect(page.at("body").text.scan(note).size).to eq(1)
+    expect(page.at(".boilerplate-copyright").text).not_to include(note)
+  end
+
   it "honors an explicit theme override" do
     theme = Metanorma::Html::Theme.load(:iec)
     theme.primary = "#123456"
