@@ -11,7 +11,6 @@ gem "metanorma-iso", github: "metanorma/metanorma-iso",
     branch: "feat/mxg-stack"
 gem "metanorma-plugin-lutaml", github: "metanorma/metanorma-plugin-lutaml",
     branch: "main"
-gem "metanorma-utils", "~> 2.0"
 gem "relaton", "~> 3.0"
 gem "relaton-cli", "~> 3.0"
 gem "pubid", "~> 2.0"
