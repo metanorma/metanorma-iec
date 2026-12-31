@@ -1,6 +1,6 @@
 require "spec_helper"
 
-RSpec.describe IsoDoc do
+RSpec.describe Metanorma::Presentation do
   it "processes subclauses with and without titles" do
     input = <<~INPUT
             <iso-standard xmlns="http://riboseinc.com/isoxml">
@@ -72,7 +72,7 @@ RSpec.describe IsoDoc do
            </sections>
         </iso-standard>
     OUTPUT
-    expect(strip_guid(IsoDoc::Iec::PresentationXMLConvert.new(presxml_options)
+    expect(strip_guid(Metanorma::Iec::Presentation::XMLConvert.new(presxml_options)
       .convert("test", input, true))).to be_xml_equivalent_to output
   end
 
@@ -130,7 +130,7 @@ RSpec.describe IsoDoc do
          </sections>
       </iso-standard>
     OUTPUT
-    expect(strip_guid(IsoDoc::Iec::PresentationXMLConvert.new(presxml_options)
+    expect(strip_guid(Metanorma::Iec::Presentation::XMLConvert.new(presxml_options)
       .convert("test", input, true)
     .sub(%r{<localized-strings>.*</localized-strings>}m, "")))
       .to be_xml_equivalent_to output
@@ -176,7 +176,7 @@ RSpec.describe IsoDoc do
         <sections/>
       </iso-standard>
     OUTPUT
-    expect(strip_guid(IsoDoc::Iec::PresentationXMLConvert.new(presxml_options)
+    expect(strip_guid(Metanorma::Iec::Presentation::XMLConvert.new(presxml_options)
       .convert("test", input, true)
     .sub(%r{<localized-strings>.*</localized-strings>}m, "")))
       .to be_xml_equivalent_to output
@@ -213,7 +213,7 @@ RSpec.describe IsoDoc do
         <sections/>
       </iso-standard>
     OUTPUT
-    expect(strip_guid(IsoDoc::Iec::PresentationXMLConvert.new(presxml_options)
+    expect(strip_guid(Metanorma::Iec::Presentation::XMLConvert.new(presxml_options)
       .convert("test", input, true)
     .sub(%r{<localized-strings>.*</localized-strings>}m, "")))
       .to be_xml_equivalent_to output
@@ -256,7 +256,7 @@ RSpec.describe IsoDoc do
           <sections/>
         </iso-standard>
     OUTPUT
-    expect(strip_guid(IsoDoc::Iec::PresentationXMLConvert.new(presxml_options)
+    expect(strip_guid(Metanorma::Iec::Presentation::XMLConvert.new(presxml_options)
       .convert("test", input, true)
     .sub(%r{<localized-strings>.*</localized-strings>}m, "")))
       .to be_xml_equivalent_to output

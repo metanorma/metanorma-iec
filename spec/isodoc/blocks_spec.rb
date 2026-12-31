@@ -1,6 +1,6 @@
 require "spec_helper"
 
-RSpec.describe IsoDoc::Iec do
+RSpec.describe Metanorma::Iec do
   it "cross-references formulae" do
     input = <<~INPUT
                   <iso-standard xmlns="http://riboseinc.com/isoxml">
@@ -176,7 +176,7 @@ RSpec.describe IsoDoc::Iec do
           </sections>
        </iso-standard>
     OUTPUT
-    expect(strip_guid(IsoDoc::Iec::PresentationXMLConvert.new(presxml_options)
+    expect(strip_guid(Metanorma::Iec::Presentation::XMLConvert.new(presxml_options)
       .convert("test", input, true)
       .gsub(%r{^.*<body}m, "<body")
       .gsub(%r{</body>.*}m, "</body>")))
@@ -232,7 +232,7 @@ RSpec.describe IsoDoc::Iec do
           </preface>
        </iso-standard>
     INPUT
-    expect(strip_guid(IsoDoc::Iec::PresentationXMLConvert.new(presxml_options)
+    expect(strip_guid(Metanorma::Iec::Presentation::XMLConvert.new(presxml_options)
       .convert("test", input, true)))
       .to be_xml_equivalent_to presxml
   end
@@ -321,7 +321,7 @@ RSpec.describe IsoDoc::Iec do
           </preface>
        </iso-standard>
     INPUT
-    expect(strip_guid(IsoDoc::Iec::PresentationXMLConvert.new(presxml_options)
+    expect(strip_guid(Metanorma::Iec::Presentation::XMLConvert.new(presxml_options)
       .convert("test", input, true)))
       .to be_xml_equivalent_to presxml
   end
@@ -431,7 +431,7 @@ RSpec.describe IsoDoc::Iec do
          </preface>
       </iso-standard>
     INPUT
-    expect(strip_guid(IsoDoc::Iec::PresentationXMLConvert.new(presxml_options)
+    expect(strip_guid(Metanorma::Iec::Presentation::XMLConvert.new(presxml_options)
       .convert("test", input, true)))
       .to be_xml_equivalent_to presxml
   end

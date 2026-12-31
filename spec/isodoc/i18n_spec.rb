@@ -1,6 +1,6 @@
 require "spec_helper"
 
-RSpec.describe IsoDoc do
+RSpec.describe Metanorma::Presentation do
   it "processes English" do
     input = <<~INPUT
       <iso-standard xmlns="http://riboseinc.com/isoxml">
@@ -441,7 +441,7 @@ RSpec.describe IsoDoc do
        </iso-standard>
     OUTPUT
 
-    pres_output = IsoDoc::Iec::PresentationXMLConvert.new(presxml_options)
+    pres_output = Metanorma::Iec::Presentation::XMLConvert.new(presxml_options)
       .convert("test", input, true)
     expect(strip_guid(pres_output
       .sub(%r{<localized-strings>.*</localized-strings>}m, "")))
@@ -586,7 +586,7 @@ RSpec.describe IsoDoc do
              </appendix>
           </annex>
     OUTPUT
-    expect(strip_guid(Nokogiri::XML(IsoDoc::Iec::PresentationXMLConvert
+    expect(strip_guid(Nokogiri::XML(Metanorma::Iec::Presentation::XMLConvert
       .new(presxml_options)
       .convert("test", input, true))
       .at("//xmlns:annex").to_xml))
@@ -1031,7 +1031,7 @@ RSpec.describe IsoDoc do
        </iso-standard>
     OUTPUT
 
-    pres_output = IsoDoc::Iec::PresentationXMLConvert.new(presxml_options)
+    pres_output = Metanorma::Iec::Presentation::XMLConvert.new(presxml_options)
       .convert("test", input, true)
     expect(strip_guid(pres_output
       .sub(%r{<localized-strings>.*</localized-strings>}m, "")))

@@ -1,22 +1,29 @@
 require_relative "init"
-require "isodoc"
+require "metanorma/presentation"
 require_relative "presentation_terms"
 
-module IsoDoc
+module Metanorma
   module Iec
-    class PresentationXMLConvert < IsoDoc::Iso::PresentationXMLConvert
+    module Presentation
+    class XMLConvert < Metanorma::Iso::Presentation::XMLConvert
+
+      def presentation_xml_converter
+        self.class.new(language: @lang, script: @script)
+      end
       def i18n_init(lang, script, locale, i18nyaml = nil)
         super
         @i18n_lg = {}
-        @i18n_lg["en"] = I18n.new("en", "Latn", i18nyaml: i18nyaml || @i18nyaml)
-        @i18n_lg["fr"] = I18n.new("fr", "Latn", i18nyaml: i18nyaml || @i18nyaml)
+        @i18n_lg["en"] = Metanorma::Iec::I18n
+          .new("en", "Latn", i18nyaml: i18nyaml || @i18nyaml)
+        @i18n_lg["fr"] = Metanorma::Iec::I18n
+          .new("fr", "Latn", i18nyaml: i18nyaml || @i18nyaml)
         @i18n_lg["default"] = @i18n
       end
 
       def clause1(elem)
         if elem.name == "terms" && @is_iev then iev_termclause1(elem)
         else
-          IsoDoc::PresentationXMLConvert.instance_method(:clause1).bind(self)
+          Metanorma::Presentation::XMLConvert.instance_method(:clause1).bind(self)
             .call(elem)
         end
       end
@@ -28,8 +35,8 @@ module IsoDoc
                      horizontal_dict: ["./ext/horizontal", nil] }.freeze
 
       def bibdata_i18n(bib)
-        [{ lang: "en", i18n: IsoDoc::Iec::I18n.new("en", "Latn") },
-         { lang: "fr", i18n: IsoDoc::Iec::I18n.new("fr", "Latn") }].each do |v|
+        [{ lang: "en", i18n: Metanorma::Iec::I18n.new("en", "Latn") },
+         { lang: "fr", i18n: Metanorma::Iec::I18n.new("fr", "Latn") }].each do |v|
           DICT_PATHS.each do |lbl, xpath|
             hash_translate(bib, v[:i18n].get[lbl.to_s], xpath[0], xpath[1],
                            v[:lang])
@@ -116,4 +123,5 @@ module IsoDoc
       include Init
     end
   end
+end
 end

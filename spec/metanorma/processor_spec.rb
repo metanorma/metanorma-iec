@@ -137,7 +137,7 @@ RSpec.describe Metanorma::Iec::Processor do
     before do
       FileUtils.rm_f %w[test.xml test.doc test.docx]
       File.write("test.xml", inputxml)
-      allow(IsoDoc::Iso::Docx::Adapter).to receive(:new).and_call_original
+      allow(Metanorma::Iso::Docx::Adapter).to receive(:new).and_call_original
       processor.output(inputxml, "test.xml", outname, format)
     end
 
@@ -151,12 +151,13 @@ RSpec.describe Metanorma::Iec::Processor do
       expect(File.exist?("test.doc")).to be false
     end
 
-    it "converts through IsoDoc::Iso::Docx::Adapter" do
-      expect(IsoDoc::Iso::Docx::Adapter).to have_received(:new)
+    it "converts through Metanorma::Iso::Docx::Adapter" do
+      expect(Metanorma::Iso::Docx::Adapter).to have_received(:new)
     end
 
     it "does not define the legacy Word converter" do
-      expect(IsoDoc::Iec.const_defined?(:WordConvert, false)).to be(false)
+      expect(Metanorma::Iec::Docx.const_defined?(:WordConvert, false))
+        .to be(false)
     end
   end
 

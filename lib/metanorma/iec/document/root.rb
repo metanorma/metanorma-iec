@@ -1,5 +1,6 @@
 # frozen_string_literal: true
 
+require "relaton/iec"
 require "metanorma/standoc"
 module Metanorma
   module Iec::Document
@@ -10,8 +11,7 @@ module Metanorma
         :iec_document
       end
 
-      attribute :bibdata,
-                Metanorma::Iso::Document::Metadata::IsoBibliographicItem
+      attribute :bibdata, ::Relaton::Iec::Bibdata
       attribute :preface, Metanorma::Iso::Document::Sections::IsoPreface
       attribute :sections, Metanorma::Iso::Document::Sections::IsoSections
       attribute :annex, Metanorma::Iso::Document::Sections::IsoAnnexSection,

@@ -1,6 +1,7 @@
-module IsoDoc
+module Metanorma
   module Iec
-    class PresentationXMLConvert < IsoDoc::Iso::PresentationXMLConvert
+    module Presentation
+    class XMLConvert < Metanorma::Iso::Presentation::XMLConvert
       def iev_termclause1(elem)
         @suppressheadingnumbers || elem["unnumbered"] or
           lbl = @xrefs.anchor(elem["id"], :label, true)
@@ -221,4 +222,5 @@ module IsoDoc
       end
     end
   end
+end
 end

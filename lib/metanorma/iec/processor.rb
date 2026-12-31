@@ -6,7 +6,7 @@ module Metanorma
       def initialize # rubocop:disable Lint/MissingSuper
         @short = :iec
         @input_format = :asciidoc
-        @asciidoctor_backend = :iec
+        @converter_backend = :iec
       end
 
       def output_formats
@@ -59,15 +59,15 @@ module Metanorma
           # name for :docx and also writes a .docx file.
           output_word(isodoc_node, inname, outname)
         when :pdf
-          IsoDoc::Iec::PdfConvert.new(options)
+          Metanorma::Iec::PdfConvert.new(options)
             .convert(inname, isodoc_node, nil, outname)
         when :sts
           # Native metanorma-document STS transformer on the shared engine
           # (metanorma-iso#1760, metanorma-document#165 "iec via iso"); the
-          # mnconvert leg (IsoDoc::Iso::StsConvert) is no longer used.
+          # mnconvert leg (Metanorma::Iso::Presentation::StsConvert) is no longer used.
           File.write(outname, sts_xml(isodoc_node, inname), encoding: "utf-8")
         when :presentation
-          IsoDoc::Iec::PresentationXMLConvert.new(options)
+          Metanorma::Iec::Presentation::XMLConvert.new(options)
             .convert(inname, isodoc_node, nil, outname)
         else
           super

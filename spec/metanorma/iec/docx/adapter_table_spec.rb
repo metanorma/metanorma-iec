@@ -6,7 +6,7 @@ RSpec.describe Metanorma::Iec::Docx::Adapter do
   include DocxHelper
 
   let(:pres_output) do
-    IsoDoc::Iec::PresentationXMLConvert
+    Metanorma::Iec::Presentation::XMLConvert
       .new(presxml_options)
       .convert("test", table_xml, true)
   end

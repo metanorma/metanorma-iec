@@ -1,4 +1,3 @@
-require "asciidoctor"
 require "metanorma-iso"
 require "metanorma/iso/converter"
 require_relative "front"
@@ -38,17 +37,17 @@ module Metanorma
         return if node.attr("no-pdf")
 
         if node.nil?
-          IsoDoc::Iec::PdfConvert.new({})
+          Metanorma::Iec::PdfConvert.new({})
         else
-          IsoDoc::Iec::PdfConvert.new(pdf_extract_attributes(node))
+          Metanorma::Iec::PdfConvert.new(pdf_extract_attributes(node))
         end
       end
 
       def presentation_xml_converter(node)
         if node.nil?
-          IsoDoc::Iec::PresentationXMLConvert.new({})
+          Metanorma::Iec::Presentation::XMLConvert.new({})
         else
-          IsoDoc::Iec::PresentationXMLConvert
+          Metanorma::Iec::Presentation::XMLConvert
             .new(doc_extract_attributes(node)
             .merge(output_formats: ::Metanorma::Iec::Processor
               .new.output_formats))
