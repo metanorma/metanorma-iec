@@ -29,7 +29,13 @@ module Metanorma
       def content_validate(doc)
         super
         doctype_validate(doc)
-        schema_validate(formattedstr_strip(doc.dup), schema_location)
+        # The schema validates the serialized document; declare the
+        # document namespace on the unqualified tree first, as the
+        # Standoc validation entry does.
+        stripped = formattedstr_strip(doc.dup)
+        add_validation_namespace(doc)
+        add_validation_namespace(stripped)
+        schema_validate(stripped, schema_location)
       end
 
       # IEC reports doctype/function findings as IEC_2/IEC_3; suppress the
