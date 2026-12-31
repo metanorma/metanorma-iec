@@ -1,4 +1,3 @@
-require "asciidoctor" unless defined? Asciidoctor::Converter
 require_relative "metanorma/iec/converter"
 require_relative "metanorma/iec/cleanup"
 require_relative "metanorma/iec/validate"

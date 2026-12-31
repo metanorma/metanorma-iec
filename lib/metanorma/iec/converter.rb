@@ -1,4 +1,3 @@
-require "asciidoctor"
 require "metanorma-iso"
 require "metanorma/iso/converter"
 require_relative "front"
