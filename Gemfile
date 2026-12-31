@@ -9,14 +9,9 @@ gemspec
 gem "metanorma", github: "metanorma/metanorma", branch: "feat/mxg-stack"
 gem "metanorma-iso", github: "metanorma/metanorma-iso",
     branch: "feat/mxg-stack"
-gem "metanorma-core", github: "metanorma/metanorma-core",
-    branch: "feat/flavor-table"
 gem "metanorma-plugin-lutaml", github: "metanorma/metanorma-plugin-lutaml",
     branch: "main"
 gem "metanorma-utils", "~> 2.0"
-gem "metanorma-standoc", "~> 3.5.1.pre.alpha"
-gem "metanorma-document", "~> 0.5.2.pre.alpha"
-gem "isodoc", "~> 3.7.4.pre.alpha"
 gem "relaton", "~> 3.0"
 gem "relaton-cli", "~> 3.0"
 gem "pubid", "~> 2.0"
