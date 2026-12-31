@@ -1,7 +1,7 @@
 require "spec_helper"
 require "fileutils"
 
-RSpec.describe IsoDoc do
+RSpec.describe Metanorma::Presentation do
   it "generates Pdf output docs with null configuration from file" do
     FileUtils.rm_f "spec/assets/iso.pdf"
     Metanorma::Iec::PdfConvert
