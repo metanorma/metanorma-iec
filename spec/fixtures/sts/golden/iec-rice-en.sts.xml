@@ -40,26 +40,26 @@
       <p id="_1ecc9a0d-56b2-cfc7-5519-fba77fa87a4f">This document has been drafted in accordance with the ISO/IEC Directives, Part 2.</p>
       <p id="_79f2cd91-3e44-5341-e452-53bcb70e2185">The committee has decided that the contents of this document will remain unchanged until the stability date indicated on the IEC website under “<ext-link ext-link-type="uri" xlink:href="http://webstore.iec.ch"></ext-link>” in the data related to the specific document. At this date, the document will be</p>
       <list list-type="alpha-lower">
-        <list-item id="_8d092840-2c2b-16e5-8b17-1569bcf6d091">
+        <list-item id="_09a3a51a-b581-f99f-3d67-836105ebae92">
           <label>a)</label>
           <p id="_80c3a04b-25b9-e7b2-dd7a-a481d4f88174">updated normative references;</p>
         </list-item>
-        <list-item id="_fb1460aa-9be7-cd23-20fb-983a4e6625da">
+        <list-item id="_9c7c3216-9e8f-edcf-3797-fd16246643f2">
           <label>b)</label>
           <p id="_26c35cdf-63e6-27e3-d5dd-27e78724b8b5">deletion of 4.3.</p>
         </list-item>
       </list>
       <list list-type="bullet">
-        <list-item id="_271b9f18-6dc9-5323-5791-f9493697b45c">
+        <list-item id="_5e33ccb2-7e28-d156-ed33-d76148a4276a">
           <p id="_9e4c27f9-e2d4-93b9-0e24-be33bd51a77a">reconfirmed,</p>
         </list-item>
-        <list-item id="_de50a67d-b4c3-df7e-234a-3c2b88a3c85f">
+        <list-item id="_97883d63-e3a0-8013-b7b0-7437b67cf67f">
           <p id="_f570832c-59de-adb3-8736-0732e715e14f">withdrawn,</p>
         </list-item>
-        <list-item id="_6f85ab50-f8b8-eef5-aa22-d70106bd42cf">
+        <list-item id="_95598870-6075-29de-5e54-c581d5a214fe">
           <p id="_a4118e54-1774-10f5-8315-c64e42d33fc2">replaced by a revised edition, or</p>
         </list-item>
-        <list-item id="_0838dac8-e7e0-a5b0-fb1e-bbaefe335091">
+        <list-item id="_c70f228d-e40c-e77a-46f7-6b58f2718aa6">
           <p id="_f7368d4b-165a-fb1e-5f58-09edab9348d0">amended.</p>
         </list-item>
       </list>
@@ -173,20 +173,20 @@
       <p id="_dcc01114-4d03-3550-1347-4ba901bda94c">For the purposes of this document, the following terms and definitions apply.</p>
       <p id="_77b51957-be19-38cb-071e-3d7f60e4a0a3">ISO and IEC maintain terminological databases for use in standardization at the following addresses:</p>
       <list list-type="bullet">
-        <list-item id="_2312160d-aa4d-0ebe-aa37-e8674feb3c56">
+        <list-item id="_d0d2f809-322b-88f8-af40-613a62097e35">
           <p id="_aab5b2be-801d-c67a-1ee1-27d7b707c32f">IEC Electropedia: available at <ext-link ext-link-type="uri" xlink:href="http://www.electropedia.org"></ext-link></p>
         </list-item>
-        <list-item id="_5cb5c7e9-f94a-1342-7360-8d0afe3c053f">
+        <list-item id="_8c420c92-3159-8c8d-c986-eee54d6c319d">
           <p id="_e5ff82a8-30af-8ff4-7a0b-b9352906c4e5">ISO Online browsing platform: available at <ext-link ext-link-type="uri" xlink:href="http://www.iso.org/obp"></ext-link></p>
         </list-item>
       </list>
       <p id="_9bcb5fe1-17a6-d4fc-01b8-bd4cfa278b0e">For the purposes of this document, the following terms and definitions apply.</p>
       <p id="_1287d0cd-c30b-1dd5-3a13-dddae92ab869">ISO and IEC maintain terminological databases for use in standardization at the following addresses:</p>
       <list list-type="bullet">
-        <list-item id="_dc3c066e-862b-2ec0-a86c-8e0f5bb9a10a">
+        <list-item id="_c85bc2ce-002a-a250-9bb9-c888e997697d">
           <p id="_11088179-93c0-ea59-ea92-9930eb789f8a">ISO Online browsing platform: available at <ext-link ext-link-type="uri" xlink:href="http://www.iso.org/obp"></ext-link></p>
         </list-item>
-        <list-item id="_c23c9e18-a456-72f4-d7fa-654830734a1d">
+        <list-item id="_fc4f7d55-2936-6e93-f69a-190fe757477d">
           <p id="_16ae05f7-b516-eef1-cafb-ad97cd00665f">IEC Electropedia: available at <ext-link ext-link-type="uri" xlink:href="http://www.electropedia.org"></ext-link></p>
         </list-item>
       </list>
@@ -215,7 +215,7 @@
         <label>3.2</label>
         <tbx:termEntry id="term_3.2">
           <tbx:langSet xml:lang="en">
-            <tbx:definition> (<italic>paddy</italic>) from which the husk only has been removed<xref ref-type="custom" custom-type="term-entry" rid="term_3.1">3.1</xref></tbx:definition>
+            <tbx:definition><italic>paddy</italic> (<xref ref-type="custom" custom-type="term-entry" rid="term_3.1">3.1</xref>) from which the husk only has been removed</tbx:definition>
             <tbx:source>ISO 7301:2011</tbx:source>
             <tbx:tig>
               <tbx:term>husked rice</tbx:term>
@@ -232,7 +232,7 @@
         <label>3.3</label>
         <tbx:termEntry id="term_3.3">
           <tbx:langSet xml:lang="en">
-            <tbx:definition> (<italic>husked rice</italic>) from which almost all of the bran and embryo have been removed by milling<xref ref-type="custom" custom-type="term-entry" rid="term_3.2">3.2</xref></tbx:definition>
+            <tbx:definition><italic>husked rice</italic> (<xref ref-type="custom" custom-type="term-entry" rid="term_3.2">3.2</xref>) from which almost all of the bran and embryo have been removed by milling</tbx:definition>
             <tbx:source>ISO 7301:2011</tbx:source>
             <tbx:tig>
               <tbx:term>milled rice</tbx:term>
@@ -249,7 +249,7 @@
         <label>3.4</label>
         <tbx:termEntry id="term_3.4">
           <tbx:langSet xml:lang="en">
-            <tbx:definition>rice whose starch has been fully gelatinized by soaking <italic>paddy</italic> (<italic>husked rice</italic>) rice or <xref ref-type="custom" custom-type="term-entry" rid="term_3.1">3.1</xref> (<xref ref-type="custom" custom-type="term-entry" rid="term_3.2">3.2</xref>) in water followed by a heat treatment and a drying process</tbx:definition>
+            <tbx:definition>rice whose starch has been fully gelatinized by soaking <italic>paddy</italic> (<xref ref-type="custom" custom-type="term-entry" rid="term_3.1">3.1</xref>) rice or <italic>husked rice</italic> (<xref ref-type="custom" custom-type="term-entry" rid="term_3.2">3.2</xref>) in water followed by a heat treatment and a drying process</tbx:definition>
             <tbx:tig>
               <tbx:term>parboiled rice</tbx:term>
             </tbx:tig>
@@ -385,8 +385,7 @@
         <label>3.14</label>
         <tbx:termEntry id="term_3.14">
           <tbx:langSet xml:lang="en">
-            <tbx:definition>
-  <italic>gel state</italic>time necessary for 90 % of the kernels to pass from their natural state to the <xref ref-type="custom" custom-type="term-entry" rid="term_3.13">3.13</xref> (<inline-formula><mml:math displaystyle="false"><mml:msub><mml:mi>t</mml:mi><mml:mn>90</mml:mn></mml:msub></mml:math></inline-formula>)</tbx:definition>
+            <tbx:definition><inline-formula><mml:math displaystyle="false"><mml:msub><mml:mi>t</mml:mi><mml:mn>90</mml:mn></mml:msub></mml:math></inline-formula>time necessary for 90 % of the kernels to pass from their natural state to the <italic>gel state</italic> (<xref ref-type="custom" custom-type="term-entry" rid="term_3.13">3.13</xref>)</tbx:definition>
             <tbx:source>ISO 14864:1998</tbx:source>
             <tbx:tig>
               <tbx:term>gelatinization time</tbx:term>
@@ -656,35 +655,35 @@
       <title>Test report</title>
       <p id="_4769478e-e607-a5a9-e382-8bed770bb5ec">For each test method, the test report shall specify the following:</p>
       <list list-type="alpha-lower">
-        <list-item id="_b5247e17-67ea-94da-c75f-2cd3b849b54c">
+        <list-item id="_c49b778c-7617-3481-ffc3-b345bb7fc1af">
           <label>a)</label>
           <p id="_c6fea1a8-9ffd-6847-c478-af58d8b4203f">all information necessary for the complete identification of the sample;</p>
         </list-item>
-        <list-item id="_d234a438-466a-c224-3b1f-3a1df48d11b0">
+        <list-item id="_9d490a99-befc-2db7-3bcd-17cb72fb7533">
           <label>b)</label>
           <p id="_380f8a13-ccbe-b928-e8eb-3a9be412fe12">a reference to this document (i.e. ISO 17301-1);</p>
         </list-item>
-        <list-item id="_786e0cff-d7b9-1aab-c3aa-ec537f85a745">
+        <list-item id="_c23f1324-9f2b-7d67-a1c8-809ea04ff2f5">
           <label>c)</label>
           <p id="_7c5b8b23-4a40-85fc-5b0d-4b5358b84608">the sampling method used;</p>
         </list-item>
-        <list-item id="_926ea8ab-e528-fd75-c98f-669e29fb45f8">
+        <list-item id="_99e66934-c540-74c7-6a32-4c27bf763b53">
           <label>d)</label>
           <p id="_37ae48eb-68bc-16a6-acc6-ead30ea4c801">the test method used;</p>
         </list-item>
-        <list-item id="_755eb2ff-edf6-5702-57cd-d7f20524007c">
+        <list-item id="_f1a07298-8caa-58f9-7706-18848efc346d">
           <label>e)</label>
           <p id="_52eb5767-23dd-56dc-189a-a7f7b77fdf3b">the test result(s) obtained or, if the repeatability has been checked, the final quoted result obtained;</p>
         </list-item>
-        <list-item id="_792c36d9-2a6e-a187-7200-734e7f3968ba">
+        <list-item id="_cd4c47ab-1d76-229b-8e3b-74f34b3e2714">
           <label>f)</label>
           <p id="_278c159f-e1d3-f358-c677-4b0c38b978e1">all operating details not specified in this document, or regarded as optional, together with details of any incidents which may have influenced the test result(s);</p>
         </list-item>
-        <list-item id="_5b6743a4-7f56-1c17-e40a-727e0657e25f">
+        <list-item id="_1fef0b80-9de5-2f7b-fcfd-a2cf763acb08">
           <label>g)</label>
           <p id="_d173bc21-c02a-bff9-2689-9b948e4d212d">any unusual features (anomalies) observed during the test;</p>
         </list-item>
-        <list-item id="_10337ac9-c2b1-a875-108f-444af7ebf29a">
+        <list-item id="_299ef2b8-07fa-6a57-658e-fb6815cb4a40">
           <label>h)</label>
           <p id="_b4d0d862-48f8-6cbc-b4d9-bdd568844524">the date of the test.</p>
         </list-item>
