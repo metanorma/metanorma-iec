@@ -27,6 +27,26 @@ module Metanorma
           html.sub("<p>#{escape_html(abbreviation)} stage</p>",
                    "<p>#{escape_html(stage)} stage</p>")
         end
+
+        # Presentation XML copies the legal statement into the foreword,
+        # where IEC prints it, and keeps the original in the boilerplate.
+        def render_boilerplate_section(doc)
+          @legal_in_foreword =
+            legal_in_foreword?(doc) ? doc.boilerplate&.legal_statement : nil
+          super
+        end
+
+        def render_boilerplate_items(items)
+          super unless @legal_in_foreword && items.equal?(@legal_in_foreword)
+        end
+
+        private
+
+        def legal_in_foreword?(doc)
+          Array(safe_attr(safe_attr(doc, :preface), :foreword))
+            .flat_map { |foreword| Array(safe_attr(foreword, :subsection)) }
+            .any? { |clause| clause.type == "boilerplate_legal" }
+        end
       end
     end
   end

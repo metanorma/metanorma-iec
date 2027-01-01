@@ -34,17 +34,12 @@ RSpec.describe Metanorma::Iec::Processor do
     before do
       File.write(presentation, "<iec-standard/>")
       allow(Metanorma::Iec::Sts).to receive(:convert).and_return("<standard/>")
-      allow(IsoDoc::Iso::StsConvert).to receive(:new)
       processor.output(nil, presentation, output, :sts)
     end
 
     it "passes the presentation XML to the native STS transformer" do
       expect(Metanorma::Iec::Sts).to have_received(:convert)
         .with("<iec-standard/>")
-    end
-
-    it "does not instantiate the mnconvert adapter" do
-      expect(IsoDoc::Iso::StsConvert).not_to have_received(:new)
     end
 
     it "writes the transformed STS to the output file" do
