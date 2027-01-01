@@ -1,4 +1,4 @@
-<standard xmlns:mml="http://www.w3.org/1998/Math/MathML" xmlns:tbx="urn:iso:std:iso:30042:ed-1" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xml:lang="fr" dtd-version="1.0">
+<standard xmlns:mml="http://www.w3.org/1998/Math/MathML" xmlns:tbx="urn:iso:std:iso:30042:ed-1" xmlns:xlink="http://www.w3.org/1999/xlink" xml:lang="fr" dtd-version="1.0">
   <processing-meta tagset-family="sts" base-tagset="interchange" table-model="xhtml" mathml-version="3.0" math-representation="mathml" terminology-model="tbx"><custom-meta-group><custom-meta><meta-name>iec_iso_coding_guidelines_edition</meta-name><meta-value>2.1</meta-value></custom-meta></custom-meta-group></processing-meta>
   <front>
     <std-meta>
@@ -40,24 +40,24 @@
       <p id="_b19dddae-949e-73b3-de26-6d1bbdea3553">Ce document a été rédigé conformément aux Directives ISO/IEC, Partie 2.</p>
       <p id="_b2ce1e02-f27b-cfea-4653-02857d598837">Le comité a décidé que le contenu de ce document resterait inchangé jusqu’à la date de stabilité indiquée sur le site Web de la CEI sous “<ext-link ext-link-type="uri" xlink:href="http://webstore.iec.ch"></ext-link>” dans les données relatives au document spécifique. A cette date, le document sera</p>
       <list list-type="bullet">
-        <list-item id="_06ec88ae-50aa-409b-67a9-f7c0b91ccea2">
+        <list-item id="_4ccb1fb2-1432-e43b-cc17-9549d367a961">
           <p id="_b420ae8a-9e09-ca23-2974-9f7df94c691a">mise à jour des références normatives;</p>
         </list-item>
-        <list-item id="_d9bc271a-9bf8-d5fa-90d3-f612087bff83">
+        <list-item id="_a3077ef5-c5ce-ab6b-b49e-e71c4d8b5336">
           <p id="_ac008bd1-22ea-dc77-425c-715109b3e83a">suppression de 4.3.</p>
         </list-item>
       </list>
       <list list-type="bullet">
-        <list-item id="_4f028c8f-6922-34a1-e782-74ec5e70cb8e">
+        <list-item id="_5aac29af-f5e4-fb6b-e80b-fd56f408a3ae">
           <p id="_521bb658-8bf7-51e2-18bb-9ccdf0d55132">reconfirmé,</p>
         </list-item>
-        <list-item id="_fbf562d4-bc1c-2ad7-81dd-d6b591ecb12a">
+        <list-item id="_0160970c-145a-dc2f-f089-5b6d75d86558">
           <p id="_2f1660ae-4c14-ef97-0667-0da4424e7224">retiré,</p>
         </list-item>
-        <list-item id="_284f60e4-60a0-b9d9-3cb1-e17d29494501">
+        <list-item id="_72c9e293-da6d-ec05-93ba-a98574ee2c19">
           <p id="_efd157ea-996e-ff82-8c8b-c04dcd810abf">remplacé par une édition révisée, ou</p>
         </list-item>
-        <list-item id="_5a7c9e16-86cd-facf-b5fe-5a8c3ac92d6d">
+        <list-item id="_df8eb06e-b05a-f0da-3a79-4ac5d8054325">
           <p id="_d5321a66-f25e-dca3-eaea-1e251553c6f6">modifié.</p>
         </list-item>
       </list>
@@ -171,20 +171,20 @@
       <p id="_c4b7a416-b746-e6f5-6645-669e6cd231a4">Pour les besoins du présent document, les termes et définitions de <std type="undated"><std-ref type="undated">ISO 712</std-ref><std-id std-id-link-type="urn" std-id-type="undated">urn:iso:std:iso:712:stage-95.99</std-id></std> et <std type="dated"><std-ref type="dated">ISO 24333:2009</std-ref><std-id std-id-link-type="urn" std-id-type="dated">urn:iso:std:iso:24333:stage-90.92</std-id></std> ainsi que les suivants, s’appliquent.</p>
       <p id="_0d6eed34-0ff4-38c0-07c5-7286d45eb35f">L’ISO et l’IEC tiennent à jour des bases de données terminologiques destinées à être utilisées en normalisation, consultables aux adresses suivantes :</p>
       <list list-type="bullet">
-        <list-item id="_c01bda6d-ff04-7685-c3d5-5d1dbefbf124">
+        <list-item id="_6f4ff85e-9893-be61-8652-a57319229cc3">
           <p id="_8d5c431c-88b3-397d-04f1-d765bf02b249">IEC Electropedia : disponible à l’adresse <ext-link ext-link-type="uri" xlink:href="http://www.electropedia.org"></ext-link></p>
         </list-item>
-        <list-item id="_10dce684-9bc4-ac25-8aa9-67a8b92f7b8d">
+        <list-item id="_c1f6c24c-1e26-d56c-7dde-1252d8686061">
           <p id="_11a4b23e-b894-2a93-0c46-52a04919b04b">ISO Online browsing platform : disponible à l’adresse <ext-link ext-link-type="uri" xlink:href="http://www.iso.org/obp"></ext-link></p>
         </list-item>
       </list>
       <p id="_1f7a54fb-770a-b2bb-453c-a1893da6fdad">Pour les besoins du présent document, les termes et définitions suivants s’appliquent.</p>
       <p id="_65dc95f9-209c-86f8-e6ee-654041a1ca4e">L’ISO et l’IEC tiennent à jour des bases de données terminologiques destinées à être utilisées en normalisation, consultables aux adresses suivantes:</p>
       <list list-type="bullet">
-        <list-item id="_5c84877f-0162-b014-d9fa-378075608a75">
+        <list-item id="_3a33d839-51bc-b829-4ab9-5ec635daea54">
           <p id="_de4782ca-f3a8-977b-4ae2-b6108ab66abc">ISO Online browsing platform: disponible à l’adresse <ext-link ext-link-type="uri" xlink:href="http://www.iso.org/obp"></ext-link></p>
         </list-item>
-        <list-item id="_ebd57e77-4927-7ec5-fe8e-cd3d1a74d2c0">
+        <list-item id="_0810f0b3-0c23-a6a5-e80e-88af53e42e45">
           <p id="_37ebd2c9-90ce-5cf1-3c90-e0589324b8a3">IEC Electropedia: disponible à l’adresse <ext-link ext-link-type="uri" xlink:href="http://www.electropedia.org/"></ext-link></p>
         </list-item>
       </list>
@@ -209,7 +209,7 @@
         <label>3.2</label>
         <tbx:termEntry id="term_3.2">
           <tbx:langSet xml:lang="fr">
-            <tbx:definition> (<italic>riz paddy</italic>) dont la balle seule a été éliminée<xref ref-type="custom" custom-type="term-entry" rid="term_3.1">3.1</xref></tbx:definition>
+            <tbx:definition><italic>riz paddy</italic> (<xref ref-type="custom" custom-type="term-entry" rid="term_3.1">3.1</xref>) dont la balle seule a été éliminée</tbx:definition>
             <tbx:source>ISO 7301:2011</tbx:source>
             <tbx:tig>
               <tbx:term>husked rice</tbx:term>
@@ -238,7 +238,7 @@
         <label>3.4</label>
         <tbx:termEntry id="term_3.4">
           <tbx:langSet xml:lang="fr">
-            <tbx:definition>riz dont l’amidon a été entièrement gélatinisé par trempage dans l’eau du <italic>riz paddy</italic> (<italic>riz décortiqué</italic>) ou du <xref ref-type="custom" custom-type="term-entry" rid="term_3.1">3.1</xref> (<xref ref-type="custom" custom-type="term-entry" rid="term_3.2">3.2</xref>) suivi d’un traitement à la chaleur, puis d’une opération de séchage</tbx:definition>
+            <tbx:definition>riz dont l’amidon a été entièrement gélatinisé par trempage dans l’eau du <italic>riz paddy</italic> (<xref ref-type="custom" custom-type="term-entry" rid="term_3.1">3.1</xref>) ou du <italic>riz décortiqué</italic> (<xref ref-type="custom" custom-type="term-entry" rid="term_3.2">3.2</xref>) suivi d’un traitement à la chaleur, puis d’une opération de séchage</tbx:definition>
             <tbx:tig>
               <tbx:term>parboiled rice</tbx:term>
               <tbx:normativeAuthorization value="preferredTerm"/>
@@ -391,8 +391,7 @@
         <label>3.15</label>
         <tbx:termEntry id="term_3.15">
           <tbx:langSet xml:lang="fr">
-            <tbx:definition>
-  <italic>état gélatinisé</italic>temps nécessaire pour faire passer 90 % des grains de leur état naturel à l’ <xref ref-type="custom" custom-type="term-entry" rid="term_3.14">3.14</xref> (<inline-formula><mml:math displaystyle="false"><mml:msub><mml:mi>t</mml:mi><mml:mn>90</mml:mn></mml:msub></mml:math></inline-formula>)</tbx:definition>
+            <tbx:definition><inline-formula><mml:math displaystyle="false"><mml:msub><mml:mi>t</mml:mi><mml:mn>90</mml:mn></mml:msub></mml:math></inline-formula>temps nécessaire pour faire passer 90 % des grains de leur état naturel à l’ <italic>état gélatinisé</italic> (<xref ref-type="custom" custom-type="term-entry" rid="term_3.14">3.14</xref>)</tbx:definition>
             <tbx:source>ISO 14864:1998</tbx:source>
             <tbx:tig>
               <tbx:term>gelatinization time</tbx:term>
@@ -662,35 +661,35 @@
       <title>Rapport d’essai</title>
       <p id="_1720ad1b-0210-cbce-3941-913cc05a6fdb">Pour chaque méthode d’essai, le rapport d’essai doit spécifier ce qui suit:</p>
       <list list-type="alpha-lower">
-        <list-item id="_fed64ef7-7f45-a27b-01f8-b8b6949547fa">
+        <list-item id="_2197f9a5-7512-05e3-bff4-85686934eef9">
           <label>a)</label>
           <p id="_e732c333-5f2e-ba69-f308-711132b4d5cf">tous les renseignements nécessaires à l’identification complète de l’échantillon</p>
         </list-item>
-        <list-item id="_234916bd-e6c9-af96-65b3-4877aa923815">
+        <list-item id="_2e13b8c2-ecec-6374-5f3f-f868901703e7">
           <label>b)</label>
           <p id="_ed5702c8-9efc-4b33-3bdf-88866af31ecc">une référence au présent document (c’est-à-dire ISO 17301-1);</p>
         </list-item>
-        <list-item id="_f9857b55-50f4-e206-df7b-af8379d679f1">
+        <list-item id="_66ebba73-a629-a60a-7b72-d47eaee5ded1">
           <label>c)</label>
           <p id="_c82934cf-c037-9663-e6ac-7dec8a09944e">la méthode d’échantillonnage utilisée;</p>
         </list-item>
-        <list-item id="_fa967798-6459-23ff-1929-363b13e7b444">
+        <list-item id="_413b94ad-bc97-3be5-9e83-8b125b8d5488">
           <label>d)</label>
           <p id="_bd22b8f4-c960-6594-e0a1-d57a1fb42bf7">la méthode d’essai utilisée;</p>
         </list-item>
-        <list-item id="_21e11ffe-4de5-8383-c083-1058c291173d">
+        <list-item id="_4807631a-e88d-61bf-1b35-a2299187bfa6">
           <label>e)</label>
           <p id="_3d54b164-84f4-1978-210c-e7f26c20b927">le(s) résultat(s) d’essai obtenu(s) ou, si la répétabilité a été vérifiée, le résultat final cité qui a été obtenu;</p>
         </list-item>
-        <list-item id="_e077251f-c23d-eafa-3c45-6f3f1d8c3118">
+        <list-item id="_02696279-567e-d704-6961-f02625422c8e">
           <label>f)</label>
           <p id="_553390ff-ef19-116d-46a4-1a9e038421d4">tous les détails opératoires non prévus dans le présent document, ou considérés comme facultatifs, ainsi que les détails sur les incidents éventuels susceptibles d’avoir influé sur le (les) résultat(s);</p>
         </list-item>
-        <list-item id="_370ee0bb-47b0-31a1-ae51-9b5bf8157e1b">
+        <list-item id="_e7d96d7e-4f92-74b9-dec4-7d764aae232e">
           <label>g)</label>
           <p id="_003227de-c499-626a-4dd6-c99f0f496103">tout élément inhabituel (anomalie) constaté durant l’essai;</p>
         </list-item>
-        <list-item id="_5d5eb102-c532-6b33-6fd5-730d04b6abe2">
+        <list-item id="_124b0033-49b3-b267-bb9a-c18505f86203">
           <label>h)</label>
           <p id="_9266697f-fd63-fbcf-8ad7-a0d220abc26a">la date de l’essai.</p>
         </list-item>
@@ -807,19 +806,19 @@
           <p id="_358d29fe-e543-682a-afc8-8c945e88d503">où</p>
           <def-list id="_54aa0cdf-0829-b72f-ef85-63bfb0f31109">
             <def-item>
-              <term xsi:nil="true"/>
+              <term>w</term>
               <def>
                 <p id="_19353a33-ffe1-70b6-2f0f-3ce14d449dd2">est la fraction massique de grains comportant un défaut particulier dans l’échantillon pour essai;</p>
               </def>
             </def-item>
             <def-item>
-              <term xsi:nil="true"/>
+              <term>mD</term>
               <def>
                 <p id="_de9b4977-5aca-dea9-d350-59ba1d2a9a03">est la masse, en grammes, de grains comportant ce défaut;</p>
               </def>
             </def-item>
             <def-item>
-              <term xsi:nil="true"/>
+              <term>mS</term>
               <def>
                 <p id="_a9d3f524-9a39-3c05-9229-9a4bc647da2b">est la masse, en grammes, de l’échantillon pour essai.</p>
               </def>
@@ -971,13 +970,13 @@ potassium dans de l’eau déionisée, par exemple Lugols<fn id="_2164abaa-fc3a-
           <p id="_a65a7ccb-17f9-cfca-07fc-47ea0e468a58">où</p>
           <def-list id="_470ca15a-880d-2d38-568b-4c0e2de59cec">
             <def-item>
-              <term xsi:nil="true"/>
+              <term>m1</term>
               <def>
                 <p id="_fa052b6d-6e2e-6f62-4f00-a6567530a31f">est la masse, exprimée en grammes, de la portion de riz gluant;</p>
               </def>
             </def-item>
             <def-item>
-              <term xsi:nil="true"/>
+              <term>m2</term>
               <def>
                 <p id="_d9c7713a-eeaf-08d7-a4c9-6c767a71433e">est la masse, exprimée en grammes, de la portion de riz non gluant.</p>
               </def>
