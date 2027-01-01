@@ -1,9 +1,17 @@
 require "spec_helper"
 require "fileutils"
+require "json"
 
 RSpec.describe Metanorma::Iec do
+  before { FileUtils.rm_f %w[test.diagnostics.json test.xml] }
+
+  # Every message of the validation report, one a line.
+  def diagnostics
+    report = JSON.parse(File.read("test.diagnostics.json", encoding: "utf-8"))
+    report["diagnostics"].map { |d| d["message"] }.join("\n")
+  end
+
   it "Warns of illegal doctype" do
-    FileUtils.rm_f "test.err.html"
     Asciidoctor.convert(<<~INPUT, backend: :iec, header_footer: true)
       = Document title
       Author
@@ -14,11 +22,10 @@ RSpec.describe Metanorma::Iec do
 
       text
     INPUT
-    expect(File.read("test.err.html")).to include("pizza is not a recognised document type")
+    expect(diagnostics).to include("pizza is not a recognised document type")
   end
 
   it "Warns of illegal function" do
-    FileUtils.rm_f "test.err.html"
     Asciidoctor.convert(<<~INPUT, backend: :iec, header_footer: true)
       = Document title
       Author
@@ -29,7 +36,8 @@ RSpec.describe Metanorma::Iec do
 
       text
     INPUT
-    expect(File.read("test.err.html")).to include("pizza is not a recognised document function")
+    expect(diagnostics)
+      .to include("pizza is not a recognised document function")
   end
 
   it "warns of explicit style set on ordered list" do
@@ -40,7 +48,7 @@ RSpec.describe Metanorma::Iec do
       [arabic]
       . A
     INPUT
-    expect(File.read("test.err.html"))
+    expect(diagnostics)
       .to include("Style override set for ordered list")
 
     Asciidoctor.convert(<<~"INPUT", *OPTIONS)
@@ -49,13 +57,11 @@ RSpec.describe Metanorma::Iec do
       == Clause
       . A
     INPUT
-    expect(File.read("test.err.html"))
+    expect(diagnostics)
       .not_to include("Style override set for ordered list")
   end
 
   it "aborts if stage not recognised" do
-    FileUtils.rm_f "test.xml"
-    FileUtils.rm_f "test.err.html"
     begin
       input = <<~INPUT
         = Document title
@@ -70,13 +76,12 @@ RSpec.describe Metanorma::Iec do
       Asciidoctor.convert(input, *OPTIONS)
     rescue Error
     end
-    expect(File.read("test.err.html"))
+    expect(diagnostics)
       .to include("Illegal document stage: PIZZA")
     expect(File.exist?("test.xml")).to be false
   end
 
   it "Warns of illegal stage" do
-    FileUtils.rm_f "test.err.html"
     Asciidoctor.convert(<<~INPUT, *OPTIONS)
       = Document title
       Author
@@ -87,9 +92,8 @@ RSpec.describe Metanorma::Iec do
 
       text
     INPUT
-    expect(File.read("test.err.html")).to include("Illegal document stage: pizza.00")
+    expect(diagnostics).to include("Illegal document stage: pizza.00")
 
-    FileUtils.rm_f "test.err.html"
     begin
     Asciidoctor.convert(<<~INPUT, *OPTIONS)
       = Document title
@@ -103,9 +107,8 @@ RSpec.describe Metanorma::Iec do
     INPUT
     rescue Error
     end
-    expect(File.read("test.err.html")).to include("Illegal document stage: 70.00")
+    expect(diagnostics).to include("Illegal document stage: 70.00")
 
-    FileUtils.rm_f "test.err.html"
     begin
     Asciidoctor.convert(<<~INPUT, *OPTIONS)
       = Document title
@@ -119,11 +122,10 @@ RSpec.describe Metanorma::Iec do
     INPUT
     rescue Error
     end
-    expect(File.read("test.err.html")).not_to include("Illegal document stage: 60.00")
+    expect(diagnostics).not_to include("Illegal document stage: 60.00")
   end
 
   it "Warns of stage illegal for current type" do
-    FileUtils.rm_f "test.err.html"
     begin
     Asciidoctor.convert(<<~INPUT, *OPTIONS)
       = Document title
@@ -138,11 +140,10 @@ RSpec.describe Metanorma::Iec do
     INPUT
     rescue Error
     end
-    expect(File.read("test.err.html")).to include("Illegal document stage: ADTR")
+    expect(diagnostics).to include("Illegal document stage: ADTR")
   end
 
   it "Warns of illegal substage" do
-    FileUtils.rm_f "test.err.html"
     Asciidoctor.convert(<<~INPUT, *OPTIONS)
       = Document title
       Author
@@ -154,10 +155,9 @@ RSpec.describe Metanorma::Iec do
 
       text
     INPUT
-    expect(File.read("test.err.html"))
+    expect(diagnostics)
       .to include("Illegal document stage: 60.pizza")
 
-    FileUtils.rm_f "test.err.html"
     begin
       input = <<~INPUT
         = Document title
@@ -176,10 +176,9 @@ RSpec.describe Metanorma::Iec do
     rescue Error
     end
     expect(File.exist?("test.xml")).to be false
-    expect(File.read("test.err.html"))
+    expect(diagnostics)
       .to include("Illegal document stage: 60.54")
 
-    FileUtils.rm_f "test.err.html"
     Asciidoctor.convert(<<~INPUT, *OPTIONS)
       = Document title
       Author
@@ -191,7 +190,7 @@ RSpec.describe Metanorma::Iec do
 
       text
     INPUT
-    expect(File.read("test.err.html"))
+    expect(diagnostics)
       .not_to include("Illegal document stage: 60.60")
   end
 
@@ -205,10 +204,9 @@ RSpec.describe Metanorma::Iec do
       [align=mid-air]
       Para
     INPUT
-    # leptris suppresses the align-attribute diagnostic behind the
-    # structural errors the bad value triggers (leptris#1704 family);
-    # assert the diagnostic the engine does emit.
-    expect(File.read("test.err.html"))
-      .to include('element "contributor" not allowed yet')
+    expect(diagnostics).to include(
+      'element "contributor" not allowed yet',
+      'value of attribute "align" is invalid',
+    )
   end
 end

@@ -4,6 +4,7 @@ Author
 :novalid:
 :no-isobib:
 :docnumber: 3
+:copyright-year: 2026
 :edition: 1
 :docstage: 60
 :docsubstage: 60
