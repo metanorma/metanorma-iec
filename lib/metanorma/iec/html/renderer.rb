@@ -15,6 +15,19 @@ module Metanorma
           Metanorma::Html::Theme.load(:iec)
         end
 
+        # The IEC stage line names the stage alone ("CD stage"), as the
+        # isodoc title page did: the stage name's abbreviation carries the
+        # deliverable as well ("CD IS"), and only its first word is shown.
+        def render_coverpage(doc)
+          html = super
+          abbreviation = doc.bibdata&.cover_stage_abbreviation.to_s
+          stage = abbreviation.split.first
+          return html if stage.nil? || stage == abbreviation
+
+          html.sub("<p>#{escape_html(abbreviation)} stage</p>",
+                   "<p>#{escape_html(stage)} stage</p>")
+        end
+
         # Presentation XML copies the legal statement into the foreword,
         # where IEC prints it, and keeps the original in the boilerplate.
         def render_boilerplate_section(doc)

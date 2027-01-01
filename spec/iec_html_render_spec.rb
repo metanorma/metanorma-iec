@@ -45,6 +45,12 @@ RSpec.describe "Metanorma::Iec::Html::Renderer" do
     expect(page.at('[aria-label="ISO logo"]')).to be_nil
   end
 
+  it "names the stage alone on the cover of a draft" do
+    page = Nokogiri::HTML(Metanorma::Html::Generator.generate(rice_model))
+
+    expect(page.at(".cover-stage").text.strip).to eq("CD stage")
+  end
+
   it "prints the legal notes once, in the foreword", :aggregate_failures do
     page = Nokogiri::HTML(Metanorma::Html::Generator.generate(rice_model))
     note = "La Commission Electrotechnique Internationale (IEC) est"
