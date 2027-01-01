@@ -29,13 +29,13 @@ RSpec.describe Metanorma::Iec do
           <name>International Electrotechnical Commission</name>
           <abbreviation>IEC</abbreviation></organization></contributor><contributor><role type="publisher"/><organization>
           <name>International Electrotechnical Commission</name>
-          <abbreviation>IEC</abbreviation></organization></contributor><language>en</language><script>Latn</script><status><stage>60</stage><substage>60</substage></status><copyright><from>2026</from><owner><organization>
+          <abbreviation>IEC</abbreviation></organization></contributor><language>en</language><script>Latn</script><status><stage>60</stage><substage>60</substage></status><copyright><from>#{Date.today.year}</from><owner><organization>
           <name>International Electrotechnical Commission</name>
           <abbreviation>IEC</abbreviation></organization></owner></copyright><ext><doctype>standard</doctype><flavor>iec</flavor><stagename abbreviation="IS">International Standard</stagename></ext></bibdata><metanorma-extension><semantic-metadata><stage-published>true</stage-published></semantic-metadata>
           <presentation-metadata><toc-heading-levels>2</toc-heading-levels><html-toc-heading-levels>2</html-toc-heading-levels><doc-toc-heading-levels>3</doc-toc-heading-levels><pdf-toc-heading-levels>3</pdf-toc-heading-levels></presentation-metadata></metanorma-extension>
           <boilerplate><copyright-statement>
           
-          <clause id="_" inline-header="false" obligation="normative"><p id="_" anchor="boilerplate-year">Copyright © 2026 IEC, Geneva, Switzerland</p>
+          <clause id="_" inline-header="false" obligation="normative"><p id="_" anchor="boilerplate-year">Copyright © #{Date.today.year} IEC, Geneva, Switzerland</p>
           
           <p id="_" anchor="boilerplate-message">All rights reserved. Unless otherwise specified, no part of this publication may be reproduced or utilized in any form or by any means, electronic or mechanical, including photocopying and microfilm, without permission in writing from either IEC or IEC’s member National Committee in the country of the requester. If you have any questions about IEC copyright or have an enquiry about obtaining additional rights to this publication, please contact the address below or your local IEC member National Committee for further information.</p>
           
@@ -189,13 +189,13 @@ RSpec.describe Metanorma::Iec do
       <name>International Electrotechnical Commission</name>
       <abbreviation>IEC</abbreviation></organization></contributor><contributor><role type="publisher"/><organization>
       <name>International Electrotechnical Commission</name>
-      <abbreviation>IEC</abbreviation></organization></contributor><language>en</language><script>Latn</script><status><stage>60</stage><substage>60</substage></status><copyright><from>2026</from><owner><organization>
+      <abbreviation>IEC</abbreviation></organization></contributor><language>en</language><script>Latn</script><status><stage>60</stage><substage>60</substage></status><copyright><from>#{Date.today.year}</from><owner><organization>
       <name>International Electrotechnical Commission</name>
       <abbreviation>IEC</abbreviation></organization></owner></copyright><ext><doctype>standard</doctype><flavor>iec</flavor><stagename abbreviation="IS">International Standard</stagename></ext></bibdata><metanorma-extension><semantic-metadata><stage-published>true</stage-published></semantic-metadata>
       <presentation-metadata><toc-heading-levels>2</toc-heading-levels><html-toc-heading-levels>2</html-toc-heading-levels><doc-toc-heading-levels>3</doc-toc-heading-levels><pdf-toc-heading-levels>3</pdf-toc-heading-levels></presentation-metadata></metanorma-extension>
       <boilerplate><copyright-statement>
       
-      <clause id="_" inline-header="false" obligation="normative"><p id="_" anchor="boilerplate-year">Copyright © 2026 IEC, Geneva, Switzerland</p>
+      <clause id="_" inline-header="false" obligation="normative"><p id="_" anchor="boilerplate-year">Copyright © #{Date.today.year} IEC, Geneva, Switzerland</p>
       
       <p id="_" anchor="boilerplate-message">All rights reserved. Unless otherwise specified, no part of this publication may be reproduced or utilized in any form or by any means, electronic or mechanical, including photocopying and microfilm, without permission in writing from either IEC or IEC’s member National Committee in the country of the requester. If you have any questions about IEC copyright or have an enquiry about obtaining additional rights to this publication, please contact the address below or your local IEC member National Committee for further information.</p>
       
